@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infrastructure &amp; Platform Engineering Portfolio</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & STRICT 16PX+ (12PT+) TYPOGRAPHY SYSTEM
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      /* Warm Editorial Light Surfaces */
+      --bg-page: #F5F5F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FAF9F6;
+      --bg-hover: #EFECE6;
+      --border-line: #DEDBD4;
+      --border-strong: #C4C0B7;
+
+      /* Ink Colors */
+      --ink-primary: #1F2328;
+      --ink-secondary: #434950;
+      --ink-muted: #656C75;
+
+      /* Project 1: Slate Blue (Zabbix) */
+      --p1-bg: #EDF2F7;
+      --p1-border: #94AECB;
+      --p1-ink: #2F5278;
+
+      /* Project 2: Sage Green (Kubernetes) */
+      --p2-bg: #ECF3EF;
+      --p2-border: #8FB6A1;
+      --p2-ink: #2E5E48;
+
+      /* Project 3: Warm Sand (FastAPI) */
+      --p3-bg: #F6F0E6;
+      --p3-border: #C9AA7E;
+      --p3-ink: #7C5626;
+
+      /* Project 4: Soft Lavender (ELK & Prometheus) */
+      --p4-bg: #F0EEF7;
+      --p4-border: #A9A1C9;
+      --p4-ink: #4E447A;
+
+      /* Foundation Layer: Warm Stone / Charcoal */
+      --base-bg: #EAE8E3;
+      --base-border: #B5B1A8;
+      --base-ink: #26292E;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-soft: 0 2px 6px rgba(31, 35, 40, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px; /* Base 12pt (16px) */
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    /* ==========================================================================
+       2. FHD (1920x1080) WIDESCREEN SHELL & HEADER
+       ========================================================================== */
+    .app-shell {
+      max-width: 1840px;
+      margin: 0 auto;
+      padding: 18px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 16px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .portfolio-title {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .profile-meta-line {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ctrl {
+      appearance: none;
+      border: 1px solid var(--border-line);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-ctrl:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ctrl.btn-dark {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-ctrl.btn-dark:hover {
+      background: #333942;
+    }
+
+    /* ==========================================================================
+       3. MAIN NAVIGATION TABS (ALL >= 16PX)
+       ========================================================================== */
+    .main-tabs {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .main-tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .main-tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .main-tab-btn[aria-selected="true"] {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       4. WORKSPACE 2-COLUMN SPLIT (65% CANVAS / 35% RESUME SUMMARY)
+       ========================================================================== */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 65fr) minmax(380px, 35fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .workspace-grid.is-expanded {
+      grid-template-columns: 1fr;
+    }
+
+    /* Left Flowchart Card */
+    .canvas-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .canvas-topbar {
+      padding: 12px 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subtab-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .subtab-btn {
+      appearance: none;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subtab-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+
+    .subtab-btn[aria-selected="true"] {
+      background: var(--p1-bg);
+      border-color: var(--p1-border);
+      color: var(--p1-ink);
+    }
+
+    /* Theme-tinted active subtabs per project */
+    [data-theme-scope="p2"] .subtab-btn[aria-selected="true"] {
+      background: var(--p2-bg);
+      border-color: var(--p2-border);
+      color: var(--p2-ink);
+    }
+    [data-theme-scope="p3"] .subtab-btn[aria-selected="true"] {
+      background: var(--p3-bg);
+      border-color: var(--p3-border);
+      color: var(--p3-ink);
+    }
+    [data-theme-scope="p4"] .subtab-btn[aria-selected="true"] {
+      background: var(--p4-bg);
+      border-color: var(--p4-border);
+      color: var(--p4-ink);
+    }
+
+    .expand-toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .expand-toggle-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Dot-Grid SVG Stage */
+    .svg-stage {
+      flex: 1;
+      background-color: #FCFBF9;
+      background-image: radial-gradient(#E5E2DC 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 560px;
+    }
+
+    .subdiagram-pane {
+      display: none;
+      width: 100%;
+    }
+
+    .subdiagram-pane.active {
+      display: block;
+    }
+
+    .subdiagram-pane svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Interactive SVG Nodes */
+    .flow-node {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .flow-node:hover rect {
+      stroke-width: 2.6px;
+      filter: drop-shadow(0 3px 6px rgba(31, 35, 40, 0.09));
+    }
+
+    .clickable-col {
+      cursor: pointer;
+    }
+
+    .clickable-col:hover .col-frame {
+      stroke-width: 2.5px;
+    }
+
+    /* Bottom Node Inspector Bar (>= 16px) */
+    .inspector-bar {
+      padding: 13px 18px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      color: var(--ink-primary);
+    }
+
+    .inspector-badge {
+      background: var(--base-bg);
+      border: 1px solid var(--base-border);
+      color: var(--base-ink);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .inspector-text {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       5. RIGHT RESUME SUMMARY PANEL (1:1 WORDING MATCH, ALL >= 16PX)
+       ========================================================================== */
+    .resume-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-heading-box {
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-main-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .project-meta-text {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .stack-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .stack-badge {
+      font-size: 16px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      color: var(--ink-primary);
+    }
+
+    .resume-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .resume-block-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .resume-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .resume-bullets li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+
+    .resume-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .resume-bullets li strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .retro-surface {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    /* Overview Right Project Index Cards */
+    .overview-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ov-project-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      border-left-width: 5px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .ov-project-card:hover {
+      background: var(--bg-hover);
+      transform: translateX(2px);
+    }
+
+    .ov-card-p1 { border-left-color: var(--p1-border); }
+    .ov-card-p2 { border-left-color: var(--p2-border); }
+    .ov-card-p3 { border-left-color: var(--p3-border); }
+    .ov-card-p4 { border-left-color: var(--p4-border); }
+
+    .ov-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .ov-card-meta {
+      font-size: 16px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .ov-card-outcome {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       6. PROFILE EDIT MODAL (ALL >= 16PX, NO ALERT)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 35, 40, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-row label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .form-row input {
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .form-row input:focus {
+      outline: 2px solid var(--p1-border);
+      background: var(--bg-card);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .print-only-heading {
+      display: none;
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE & PRINT (A4 LANDSCAPE)
+       ========================================================================== */
+    @media (max-width: 1320px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .svg-stage {
+        min-height: 440px;
+      }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .main-tabs,
+      .header-actions,
+      .expand-toggle-btn,
+      .modal-overlay {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 16px;
+      }
+      .tab-panel:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-only-heading {
+        display: block;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 8px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid var(--ink-primary);
+      }
+      .workspace-grid {
+        grid-template-columns: 63fr 37fr !important;
+        gap: 14px;
+      }
+      .svg-stage {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared SVG Arrowhead Markers -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#4F5660" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="arr-p1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#2F5278" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="arr-p2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#2E5E48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="arr-p3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#7C5626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="arr-p4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#4E447A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- ==================== GENERAL PORTFOLIO HEADER ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <h1 class="portfolio-title">Infrastructure &amp; Platform Engineering Portfolio</h1>
+        <p class="profile-meta-line" id="profileDisplay">
+          홍길동 · System &amp; Platform Engineer · email@example.com · github.com/username
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ctrl" id="btnOpenProfile">프로필 편집</button>
+        <button type="button" class="btn-ctrl btn-dark" id="btnPrintPdf">PDF / 인쇄</button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN TABS (5 TABS) ==================== -->
+    <nav class="main-tabs" role="tablist" aria-label="포트폴리오 프로젝트 탭">
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="true" data-tab-btn="0">Overview</button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab-btn="1">01. Zabbix 모니터링·알람</button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab-btn="2">02. Kubernetes·AI 배포</button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab-btn="3">03. FastAPI 운영 자동화</button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab-btn="4">04. ELK·Prometheus</button>
+    </nav>
+
+    <!-- ===================================================================
+         TAB 0: OVERVIEW (4 PROJECT FLOWS + BOTTOM CMDB/INFRA FOUNDATION)
+         =================================================================== -->
+    <section class="tab-panel active" data-tab-panel="0">
+      <h2 class="print-only-heading">Overview — 프로젝트별 흐름 및 공통 인프라 기반</h2>
+
+      <div class="workspace-grid">
+        <!-- Left 65%: Overview Flowcharts -->
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div class="subtab-bar" role="tablist" aria-label="Overview 다이어그램 전환">
+              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="ov-sub-a">프로젝트별 요약</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="ov-sub-b">목차별 요약</button>
+            </div>
+            <button type="button" class="expand-toggle-btn" data-expand-btn>다이어그램 확대</button>
+          </div>
+
+          <div class="svg-stage">
+            <!-- OVERVIEW SUBTAB A: 4 Project Columns + Bottom CMDB/Infra Foundation -->
+            <div class="subdiagram-pane active" id="ov-sub-a">
+              <svg viewBox="0 0 1120 650" xmlns="http://www.w3.org/2000/svg">
+                <!-- COLUMN 1: ZABBIX (x: 16..276, center: 146) -->
+                <g class="clickable-col" data-jump-tab="1">
+                  <rect class="col-frame" x="16" y="16" width="260" height="432" rx="12" fill="#FFFFFF" stroke="#94AECB" stroke-width="1.6"/>
+                  <rect x="16" y="16" width="260" height="62" rx="12" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
+                  <text x="146" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">01. Zabbix 자동화된 모니터링</text>
+                  <text x="146" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">체계 및 알람 구축</text>
+                </g>
+
+                <g class="flow-node" data-desc="[01. Zabbix] CMDB 규칙 기반 스케줄링 Python 스크립트로 수집 불일치를 최소화하고, N/W·OS Master를 분리(ACL 격리)했습니다.">
+                  <rect x="28" y="94" width="236" height="90" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
+                  <text x="146" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">Python 스케줄링 수집</text>
+                  <text x="146" y="157" text-anchor="middle" font-size="16" fill="#434950">N/W · OS Master 분리</text>
+                </g>
+                <line x1="146" y1="184" x2="146" y2="212" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+
+                <g class="flow-node" data-desc="[01. Zabbix] 20대·30초·100개 난수 벤치마크 후 TimescaleDB를 도입하여 2년치 메트릭을 12TB에서 3~4TB로 압축했습니다.">
+                  <rect x="28" y="216" width="236" height="90" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
+                  <text x="146" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">TimescaleDB 압축</text>
+                  <text x="146" y="279" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">2년치 12TB → 3~4TB</text>
+                </g>
+                <line x1="146" y1="306" x2="146" y2="334" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+
+                <g class="flow-node" data-desc="[01. Zabbix] Slack 알람 빈도를 기존의 60% 수준으로 감축·통합하고, 부서별 Grouping Grafana 대시보드를 제공했습니다.">
+                  <rect x="28" y="338" width="236" height="92" rx="9" fill="#FAF9F6" stroke="#94AECB" stroke-width="1.6"/>
+                  <text x="146" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">Slack 알람 (60% 수준)</text>
+                  <text x="146" y="402" text-anchor="middle" font-size="16" fill="#434950">부서별 Grafana 제공</text>
+                </g>
+
+                <!-- COLUMN 2: KUBERNETES (x: 292..552, center: 422) -->
+                <g class="clickable-col" data-jump-tab="2">
+                  <rect class="col-frame" x="292" y="16" width="260" height="432" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <rect x="292" y="16" width="260" height="62" rx="12" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <text x="422" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">02. K8s Cluster 및 AI</text>
+                  <text x="422" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">커스텀 이미지 배포환경</text>
+                </g>
+
+                <g class="flow-node" data-desc="[02. Kubernetes] 비개발 부서 Vibe Coding 요청을 MCP 통일 ImageBase 위에서 작업하도록 구성해 보안조치를 자동 반영했습니다.">
+                  <rect x="304" y="94" width="236" height="90" rx="9" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <text x="422" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">MCP 통일 ImageBase</text>
+                  <text x="422" y="157" text-anchor="middle" font-size="16" fill="#434950">보안조치 · 설정 분리</text>
+                </g>
+                <line x1="422" y1="184" x2="422" y2="212" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+                <g class="flow-node" data-desc="[02. Kubernetes] 관리 클러스터(ArgoCD·Vault)와 서비스 클러스터를 분리하여 단방향 자동 배포 및 운영 안정성을 확보했습니다.">
+                  <rect x="304" y="216" width="236" height="90" rx="9" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <text x="422" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">관리 K8s (ArgoCD·Vault)</text>
+                  <text x="422" y="279" text-anchor="middle" font-size="16" fill="#1F2328">→ 서비스 K8s 일방 배포</text>
+                </g>
+                <line x1="422" y1="306" x2="422" y2="334" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+                <g class="flow-node" data-desc="[02. Kubernetes] Cilium LB·L2·Egress GW로 Ingress/Egress 단일 대표 IP를 통일하고 제공 시간을 최대 3일에서 수 시간 내로 단축했습니다.">
+                  <rect x="304" y="338" width="236" height="92" rx="9" fill="#FAF9F6" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <text x="422" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">Cilium 단일 대표 IP</text>
+                  <text x="422" y="402" text-anchor="middle" font-size="16" fill="#434950">3일→수 시간 (8개 운영)</text>
+                </g>
+
+                <!-- COLUMN 3: FASTAPI (x: 568..828, center: 698) -->
+                <g class="clickable-col" data-jump-tab="3">
+                  <rect class="col-frame" x="568" y="16" width="260" height="432" rx="12" fill="#FFFFFF" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <rect x="568" y="16" width="260" height="62" rx="12" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="698" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#7C5626">03. Python FastAPI 인프라</text>
+                  <text x="698" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#7C5626">운영 자동화 플랫폼</text>
+                </g>
+
+                <g class="flow-node" data-desc="[03. FastAPI] 수기 BAU 업무 순서를 분해·로직화하고 PostgreSQL 작업 감사로그와 비동기 작업 상태 확인 View를 구현했습니다.">
+                  <rect x="580" y="94" width="236" height="90" rx="9" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="698" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">업무 절차 분해·로직화</text>
+                  <text x="698" y="157" text-anchor="middle" font-size="16" fill="#434950">감사로그 · 비동기 View</text>
+                </g>
+                <line x1="698" y1="184" x2="698" y2="212" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+
+                <g class="flow-node" data-desc="[03. FastAPI] 멀티 플랫폼 VM 생성을 5분 내로 단축하고, CrossCert 연동으로 연 100건+ 인증서 발급·갱신을 자동화했습니다.">
+                  <rect x="580" y="216" width="236" height="90" rx="9" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="698" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#7C5626">멀티 VM 생성 (5분 내)</text>
+                  <text x="698" y="279" text-anchor="middle" font-size="16" fill="#1F2328">CrossCert (연 100건+)</text>
+                </g>
+                <line x1="698" y1="306" x2="698" y2="334" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+
+                <g class="flow-node" data-desc="[03. FastAPI] 비표준 물리 H/W 서버 상태를 별도 표준화 규칙으로 DB화하고 실시간 부품 재고 통계를 제공합니다.">
+                  <rect x="580" y="338" width="236" height="92" rx="9" fill="#FAF9F6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="698" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">비표준 H/W 규칙 설계</text>
+                  <text x="698" y="402" text-anchor="middle" font-size="16" fill="#434950">부품 재고 실시간 DB화</text>
+                </g>
+
+                <!-- COLUMN 4: ELK & PROMETHEUS (x: 844..1104, center: 974) -->
+                <g class="clickable-col" data-jump-tab="4">
+                  <rect class="col-frame" x="844" y="16" width="260" height="432" rx="12" fill="#FFFFFF" stroke="#A9A1C9" stroke-width="1.6"/>
+                  <rect x="844" y="16" width="260" height="62" rx="12" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.6"/>
+                  <text x="974" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#4E447A">04. ELK 운영·업그레이드</text>
+                  <text x="974" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#4E447A">및 Prometheus 도입 PoC</text>
+                </g>
+
+                <g class="flow-node" data-desc="[04. ELK·Prom] 테스트 환경 Deprecation·HTTPS 검증 후 운영 3개 클러스터(총 20대) Rolling Upgrade 전환을 완료했습니다.">
+                  <rect x="856" y="94" width="236" height="90" rx="9" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.6"/>
+                  <text x="974" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">ELK 7.17 → 8.19 전환</text>
+                  <text x="974" y="157" text-anchor="middle" font-size="16" fill="#434950">운영 3개 클러스터(20대)</text>
+                </g>
+                <line x1="974" y1="184" x2="974" y2="212" stroke="#4E447A" stroke-width="2" marker-end="url(#arr-p4)"/>
+
+                <g class="flow-node" data-desc="[04. ELK·Prom] ES API 기반 Shard·Document 주기적 추적 및 Beats 설정 관리로 일 평균 600GB, 3,000개 인덱스를 운영합니다.">
+                  <rect x="856" y="216" width="236" height="90" rx="9" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.6"/>
+                  <text x="974" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#4E447A">일 600GB · 3,000 인덱스</text>
+                  <text x="974" y="279" text-anchor="middle" font-size="16" fill="#1F2328">API Shard · Beats 관리</text>
+                </g>
+                <line x1="974" y1="306" x2="974" y2="334" stroke="#4E447A" stroke-width="2" marker-end="url(#arr-p4)"/>
+
+                <g class="flow-node" data-desc="[04. ELK·Prom] dpkg 표준 패키징 배포와 Prometheus Agent → Central 구조로 Application Metric 수집을 검증했습니다.">
+                  <rect x="856" y="338" width="236" height="92" rx="9" fill="#FAF9F6" stroke="#A9A1C9" stroke-width="1.6"/>
+                  <text x="974" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">dpkg 설정 표준 배포</text>
+                  <text x="974" y="402" text-anchor="middle" font-size="16" fill="#434950">Prom Agent → Central</text>
+                </g>
+
+                <!-- CONNECTION ZONE (y: 448..504) -->
+                <line x1="146" y1="498" x2="146" y2="452" stroke="#2F5278" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
+                <text x="146" y="480" text-anchor="middle" font-size="16" font-weight="600" fill="#2F5278">수집 기준 동기화</text>
+
+                <line x1="422" y1="448" x2="422" y2="498" stroke="#2E5E48" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p2)"/>
+                <text x="422" y="480" text-anchor="middle" font-size="16" font-weight="600" fill="#2E5E48">대표 IP 1개 등록</text>
+
+                <line x1="698" y1="448" x2="698" y2="498" stroke="#7C5626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p3)"/>
+                <text x="698" y="480" text-anchor="middle" font-size="16" font-weight="600" fill="#7C5626">VM·인증서·H/W DB화</text>
+
+                <line x1="974" y1="498" x2="974" y2="452" stroke="#4E447A" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p4)"/>
+                <text x="974" y="480" text-anchor="middle" font-size="16" font-weight="600" fill="#4E447A">로그·App 메트릭 수집</text>
+
+                <!-- BOTTOM FOUNDATION LAYER 1: CMDB & POSTGRESQL (y: 506..564) -->
+                <g class="flow-node" data-desc="[공통 기준·데이터 기반] 전사 모니터링 수집 규칙과 K8s 단일 대표 IP가 등록되는 CMDB 및 자동화 운영 PostgreSQL DB입니다.">
+                  <rect x="16" y="506" width="1088" height="58" rx="10" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="560" y="541" text-anchor="middle" font-size="17" font-weight="700" fill="#26292E">
+                    공통 기준 · 데이터 기반 : CMDB (전사 장비 · K8s 대표 IP · 수집 기준)  |  PostgreSQL (감사로그 · 인증서 · H/W 재고 DB)
+                  </text>
+                </g>
+
+                <!-- BOTTOM FOUNDATION LAYER 2: HYBRID INFRASTRUCTURE (y: 574..634) -->
+                <g class="flow-node" data-desc="[공통 대상 인프라] 4개 국가 IDC 및 5개 지역 Azure에 구성된 약 3,000대 규모의 서버, 가상화 VM, 네트워크, 애플리케이션 환경입니다.">
+                  <rect x="16" y="574" width="1088" height="58" rx="10" fill="#E2DFD7" stroke="#A6A196" stroke-width="1.8"/>
+                  <text x="560" y="609" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">
+                    공통 대상 인프라 : 4개국 IDC · 5개 지역 Azure 하이브리드 환경 (약 3,000대 물리 H/W · Proxmox/VMware/Azure VM · N/W · App)
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- OVERVIEW SUBTAB B: Resume 1:1 Side-by-Side Swimlanes + Bottom Foundation -->
+            <div class="subdiagram-pane" id="ov-sub-b">
+              <svg viewBox="0 0 1120 650" xmlns="http://www.w3.org/2000/svg">
+                <!-- Column Headers -->
+                <text x="148" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#656C75">프로젝트명 (경력기술서)</text>
+                <text x="418" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#656C75">1. 배경 및 목적</text>
+                <text x="696" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#656C75">2. 설계 및 실행</text>
+                <text x="972" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#656C75">3. 정량 성과</text>
+
+                <!-- Row 1: Zabbix -->
+                <g class="flow-node" data-desc="01. Zabbix 자동화된 모니터링 체계 및 알람 구축 (2023.03 - 2024.06 / 주 담당)">
+                  <rect x="16" y="52" width="260" height="104" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
+                  <text x="146" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">01. Zabbix 자동화된</text>
+                  <text x="146" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">모니터링 체계·알람 구축</text>
+                </g>
+                <rect x="296" y="52" width="244" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="418" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">수기 수집 설정 불일치</text>
+                <text x="418" y="122" text-anchor="middle" font-size="16" fill="#434950">Master 비효율 · 과다 알람</text>
+
+                <rect x="560" y="52" width="272" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="696" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">CMDB Python · Master 분리</text>
+                <text x="696" y="122" text-anchor="middle" font-size="16" fill="#434950">난수 벤치마크 · TimescaleDB</text>
+
+                <rect x="852" y="52" width="252" height="104" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
+                <text x="978" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">12TB → 3~4TB 압축</text>
+                <text x="978" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">알람 빈도 60% 수준 감축</text>
+
+                <line x1="276" y1="104" x2="292" y2="104" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="540" y1="104" x2="556" y2="104" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="832" y1="104" x2="848" y2="104" stroke="#2F5278" stroke-width="1.8" marker-end="url(#arr-p1)"/>
+
+                <!-- Row 2: Kubernetes -->
+                <g class="flow-node" data-desc="02. Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축 (2026.08 - 현재)">
+                  <rect x="16" y="176" width="260" height="104" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <text x="146" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">02. K8s Cluster 및 AI</text>
+                  <text x="146" y="246" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">커스텀 이미지 배포환경</text>
+                </g>
+                <rect x="296" y="176" width="244" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="418" y="220" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">반복 OS EOS · HA 최적화</text>
+                <text x="418" y="246" text-anchor="middle" font-size="16" fill="#434950">비개발 Vibe Coding 수용</text>
+
+                <rect x="560" y="176" width="272" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="696" y="220" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">관리·서비스 K8s 분리</text>
+                <text x="696" y="246" text-anchor="middle" font-size="16" fill="#434950">Cilium 단일 대표 IP 통일</text>
+
+                <rect x="852" y="176" width="252" height="104" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
+                <text x="978" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">최대 3일 → 수 시간 내</text>
+                <text x="978" y="246" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">RAM 4G→100M (8개 운영)</text>
+
+                <line x1="276" y1="228" x2="292" y2="228" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="540" y1="228" x2="556" y2="228" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="832" y1="228" x2="848" y2="228" stroke="#2E5E48" stroke-width="1.8" marker-end="url(#arr-p2)"/>
+
+                <!-- Row 3: FastAPI -->
+                <g class="flow-node" data-desc="03. Python FastAPI를 통한 인프라 운영 자동화 플랫폼(웹 콘솔) 구축 (상시)">
+                  <rect x="16" y="300" width="260" height="104" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="146" y="344" text-anchor="middle" font-size="17" font-weight="700" fill="#7C5626">03. Python FastAPI</text>
+                  <text x="146" y="370" text-anchor="middle" font-size="16" font-weight="700" fill="#7C5626">운영 자동화 웹 콘솔</text>
+                </g>
+                <rect x="296" y="300" width="244" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="418" y="344" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">VM · 인증서 · H/W 재고</text>
+                <text x="418" y="370" text-anchor="middle" font-size="16" fill="#434950">수기 BAU 작업 편차 해소</text>
+
+                <rect x="560" y="300" width="272" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="696" y="344" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">절차 로직화 · 감사로그</text>
+                <text x="696" y="370" text-anchor="middle" font-size="16" fill="#434950">CrossCert · H/W 규칙 DB화</text>
+
+                <rect x="852" y="300" width="252" height="104" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.6"/>
+                <text x="978" y="344" text-anchor="middle" font-size="17" font-weight="700" fill="#7C5626">VM 5분 내 생성 단축</text>
+                <text x="978" y="370" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">연 100건+ 인증서 무누락</text>
+
+                <line x1="276" y1="352" x2="292" y2="352" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="540" y1="352" x2="556" y2="352" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="832" y1="352" x2="848" y2="352" stroke="#7C5626" stroke-width="1.8" marker-end="url(#arr-p3)"/>
+
+                <!-- Row 4: ELK & Prometheus -->
+                <g class="flow-node" data-desc="04. ELK Stack 운영·업그레이드 및 Prometheus 도입 PoC (ELK 24.03~ / Prom 26.02~)">
+                  <rect x="16" y="424" width="260" height="104" rx="10" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.6"/>
+                  <text x="146" y="468" text-anchor="middle" font-size="17" font-weight="700" fill="#4E447A">04. ELK 운영·업그레이드</text>
+                  <text x="146" y="494" text-anchor="middle" font-size="16" font-weight="700" fill="#4E447A">및 Prometheus PoC</text>
+                </g>
+                <rect x="296" y="424" width="244" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="418" y="468" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">ELK 7.17 보안·버전 전환</text>
+                <text x="418" y="494" text-anchor="middle" font-size="16" fill="#434950">Zabbix 외 App 지표 보완</text>
+
+                <rect x="560" y="424" width="272" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
+                <text x="696" y="468" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">20대 Rolling Upgrade</text>
+                <text x="696" y="494" text-anchor="middle" font-size="16" fill="#434950">Prom Agent · dpkg 표준화</text>
+
+                <rect x="852" y="424" width="252" height="104" rx="10" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.6"/>
+                <text x="978" y="468" text-anchor="middle" font-size="17" font-weight="700" fill="#4E447A">일 600GB · 3,000 인덱스</text>
+                <text x="978" y="494" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">App 레벨 수집 검증 완료</text>
+
+                <line x1="276" y1="476" x2="292" y2="476" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="540" y1="476" x2="556" y2="476" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+                <line x1="832" y1="476" x2="848" y2="476" stroke="#4E447A" stroke-width="1.8" marker-end="url(#arr-p4)"/>
+
+                <!-- Bottom Common Foundation Bar -->
+                <g class="flow-node" data-desc="4개 프로젝트 전체의 기준 자산 데이터베이스(CMDB)와 4개국 IDC · 5개 지역 Azure 약 3,000대 규모의 하이브리드 인프라 기반입니다.">
+                  <rect x="16" y="554" width="1088" height="78" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="560" y="587" text-anchor="middle" font-size="17" font-weight="700" fill="#26292E">
+                    공통 아키텍처 기반 : CMDB (자산·수집 기준 및 K8s 단일 대표 IP)  ·  PostgreSQL 운영 DB
+                  </text>
+                  <text x="560" y="615" text-anchor="middle" font-size="16" font-weight="600" fill="#434950">
+                    4개 국가 IDC · 5개 지역 Azure 하이브리드 인프라 (약 3,000대 서버 · N/W · 멀티 하이퍼바이저 VM)
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="inspector-bar">
+            <span class="inspector-badge">노드 설명</span>
+            <p class="inspector-text" data-default-desc="각 프로젝트 박스나 노드에 마우스를 올리면 상세 설명이 표시되며, 상단 프로젝트 헤더를 클릭하면 해당 상세 탭으로 이동합니다.">
+              각 프로젝트 박스나 노드에 마우스를 올리면 상세 설명이 표시되며, 상단 프로젝트 헤더를 클릭하면 해당 상세 탭으로 이동합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 35%: 1:1 Resume Project Index Cards -->
+        <aside class="resume-panel">
+          <div class="panel-heading-box">
+            <h2 class="project-main-title">경력기술서 프로젝트 목차</h2>
+            <p class="project-meta-text">카드를 클릭하면 해당 프로젝트의 상세 플로우차트 탭으로 이동합니다.</p>
+          </div>
+
+          <div class="overview-card-list">
+            <button type="button" class="ov-project-card ov-card-p1" data-jump-tab="1">
+              <div class="ov-card-meta">01 · 2023.03 - 2024.06 · 주 담당 (설계·구축)</div>
+              <div class="ov-card-title">Zabbix 자동화된 모니터링 체계 및 알람 구축</div>
+              <div class="ov-card-outcome">약 3,000대 수집 · TimescaleDB 12TB→3~4TB 압축 · 알람 60% 수준 감축</div>
+            </button>
+
+            <button type="button" class="ov-project-card ov-card-p2" data-jump-tab="2">
+              <div class="ov-card-meta">02 · 2026.08 - 현재 · 주 담당 (MCP 협업)</div>
+              <div class="ov-card-title">Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축</div>
+              <div class="ov-card-outcome">관리·서비스 K8s 분리 · Cilium 단일 대표 IP · 최대 3일→수 시간 단축 (8개 운영)</div>
+            </button>
+
+            <button type="button" class="ov-project-card ov-card-p3" data-jump-tab="3">
+              <div class="ov-card-meta">03 · 상시 (2022.03 - 2025.03) · 개발 담당</div>
+              <div class="ov-card-title">Python FastAPI를 통한 인프라 운영 자동화 플랫폼(웹 콘솔) 구축</div>
+              <div class="ov-card-outcome">멀티 VM 생성 5분 내 단축 · 연 100건+ 인증서 자동화 · H/W 상태·부품 DB화</div>
+            </button>
+
+            <button type="button" class="ov-project-card ov-card-p4" data-jump-tab="4">
+              <div class="ov-card-meta">04 · ELK 24.03~(보조) / Prometheus 26.02~(주 담당)</div>
+              <div class="ov-card-title">ELK Stack 운영·업그레이드 및 Prometheus 도입 PoC</div>
+              <div class="ov-card-outcome">ELK 8.19 20대 Rolling Upgrade · 일 600GB·3,000개 인덱스 · dpkg &amp; Agent PoC</div>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 1: ZABBIX 자동화된 모니터링 체계 및 알람 구축
+         =================================================================== -->
+    <section class="tab-panel" data-tab-panel="1" data-theme-scope="p1">
+      <h2 class="print-only-heading">01. Zabbix 자동화된 모니터링 체계 및 알람 구축</h2>
+
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div class="subtab-bar" role="tablist" aria-label="Zabbix 서브 다이어그램">
+              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="zbx-1">CMDB 연동 및 Master 분리 구조</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="zbx-2">TimescaleDB 벤치마크 및 압축</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="zbx-3">알람 정제 및 운영 표준화</button>
+            </div>
+            <button type="button" class="expand-toggle-btn" data-expand-btn>다이어그램 확대</button>
+          </div>
+
+          <div class="svg-stage">
+            <!-- Subtab 1-1: CMDB Sync & Master Separation -->
+            <div class="subdiagram-pane active" id="zbx-1">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: Python Sync -->
+                <g class="flow-node" data-desc="CMDB를 중심으로 직관적인 수집 규칙을 작성하고, 스케줄링된 Python 스크립트로 수기 설정 불일치를 최소화했습니다.">
+                  <rect x="24" y="150" width="246" height="120" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="147" y="192" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">스케줄링 Python 스크립트</text>
+                  <text x="147" y="220" text-anchor="middle" font-size="16" fill="#1F2328">CMDB 중심 수집 규칙 반영</text>
+                  <text x="147" y="246" text-anchor="middle" font-size="16" fill="#434950">수기 설정 불일치 최소화</text>
+                </g>
+
+                <!-- Center: N/W Master & OS Master + Proxy -->
+                <g class="flow-node" data-desc="혼용되어 있던 네트워크 인프라 메트릭을 별도 Master로 분리하여 ACL 격리 및 수집 최적화를 달성했습니다.">
+                  <rect x="328" y="44" width="268" height="106" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="462" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">N/W 인프라 Master 분리</text>
+                  <text x="462" y="118" text-anchor="middle" font-size="16" fill="#1F2328">ACL 분리 및 수집 최적화</text>
+                </g>
+
+                <g class="flow-node" data-desc="OS 서버 메트릭 전용 Master를 분리하여 약 3,000대 장비 수집 부하를 안정적으로 분산했습니다.">
+                  <rect x="328" y="182" width="268" height="106" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="462" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">OS 서버 Master 분리</text>
+                  <text x="462" y="256" text-anchor="middle" font-size="16" fill="#1F2328">ACL 분리 및 에이전트 최적화</text>
+                </g>
+
+                <g class="flow-node" data-desc="업무 현행 및 4개국 IDC · 5개 지역 Azure 네트워크 구간에 맞춰 Proxy 서버를 재배치했습니다.">
+                  <rect x="328" y="324" width="268" height="96" rx="10" fill="#FFFFFF" stroke="#94AECB" stroke-width="1.6"/>
+                  <text x="462" y="366" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">구간별 Proxy 서버 재배치</text>
+                  <text x="462" y="394" text-anchor="middle" font-size="16" fill="#434950">업무 현행 기반 수집 경로 정비</text>
+                </g>
+
+                <!-- Right: TimescaleDB + Grafana & Slack -->
+                <g class="flow-node" data-desc="PostgreSQL + TimescaleDB 도입으로 2년치 메트릭 스토리지를 12TB에서 3~4TB로 압축했습니다.">
+                  <rect x="656" y="44" width="376" height="106" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="844" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">PostgreSQL + TimescaleDB</text>
+                  <text x="844" y="116" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">2년치 데이터 12TB → 3~4TB 압축</text>
+                </g>
+
+                <g class="flow-node" data-desc="각 부서 수집 요청에 맞춘 Grouping 규칙을 추가하여 운영팀/개발팀에 Grafana 대시보드를 제공했습니다.">
+                  <rect x="656" y="182" width="376" height="106" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                  <text x="844" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2328">Grafana 대시보드 제공</text>
+                  <text x="844" y="254" text-anchor="middle" font-size="16" fill="#434950">운영팀·개발팀 부서별 Grouping</text>
+                </g>
+
+                <g class="flow-node" data-desc="Slack 알람 발생 규칙을 통일하고 시인성을 개선하는 동시에 알람 빈도를 기존 60% 수준으로 줄였습니다.">
+                  <rect x="656" y="324" width="376" height="96" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="844" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">Slack 표준 알람 발송</text>
+                  <text x="844" y="394" text-anchor="middle" font-size="16" fill="#1F2328">시인성 개선 · 빈도 60% 수준 감축</text>
+                </g>
+
+                <!-- Bottom Foundation: CMDB + 3000 Hosts -->
+                <g class="flow-node" data-desc="업무의 기준이 되는 CMDB 자산 정보입니다. Python 동기화 스크립트의 기준점이 됩니다.">
+                  <rect x="24" y="472" width="320" height="82" rx="10" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="184" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#26292E">CMDB (업무·수집 기준 정보)</text>
+                  <text x="184" y="534" text-anchor="middle" font-size="16" fill="#434950">장비 · 부서 구분 메타데이터</text>
+                </g>
+
+                <g class="flow-node" data-desc="4개 국가 IDC, 5개 지역 Azure에 구성된 약 3,000대 장비에서 메트릭을 수집합니다.">
+                  <rect x="368" y="472" width="664" height="82" rx="10" fill="#E2DFD7" stroke="#A6A196" stroke-width="1.8"/>
+                  <text x="700" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">수집 대상 : 4개 국가 IDC · 5개 지역 Azure (약 3,000대 장비)</text>
+                  <text x="700" y="534" text-anchor="middle" font-size="16" fill="#434950">네트워크 인프라 장비 및 OS 서버 메트릭</text>
+                </g>
+
+                <!-- Arrows -->
+                <line x1="147" y1="472" x2="147" y2="276" stroke="#2F5278" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
+                <path d="M 270 190 L 298 190 L 298 97 L 322 97" fill="none" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="270" y1="225" x2="322" y2="225" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="462" y1="472" x2="462" y2="426" stroke="#4F5660" stroke-width="2" marker-end="url(#arr-dark)"/>
+                <line x1="462" y1="324" x2="462" y2="294" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="596" y1="97" x2="650" y2="97" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+                <path d="M 596 235 L 624 235 L 624 115 L 650 115" fill="none" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+                <line x1="844" y1="150" x2="844" y2="176" stroke="#4F5660" stroke-width="2" marker-end="url(#arr-dark)"/>
+                <path d="M 596 260 L 624 260 L 624 372 L 650 372" fill="none" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+              </svg>
+            </div>
+
+            <!-- Subtab 1-2: TimescaleDB Benchmark & Compression -->
+            <div class="subdiagram-pane" id="zbx-2">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <rect x="24" y="28" width="1012" height="236" rx="12" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                <text x="50" y="64" font-size="18" font-weight="700" fill="#2F5278">1단계 · TimescaleDB 도입 사전 난수 벤치마크 및 버전 업그레이드</text>
+
+                <g class="flow-node" data-desc="20개 장비에서 30초 단위로 100개씩 난수 데이터를 수집하여 DB 부하와 데이터 축적량을 사전 계산했습니다.">
+                  <rect x="50" y="92" width="296" height="136" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="198" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">난수 데이터 수집 테스트</text>
+                  <text x="198" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">20개 장비 · 30초 · 100개씩</text>
+                  <text x="198" y="198" text-anchor="middle" font-size="16" fill="#434950">쓰기 부하 시뮬레이션</text>
+                </g>
+
+                <g class="flow-node" data-desc="실제 운영 전환 전 리소스 부하와 장기 데이터 축적량을 정량 계산하여 안정성을 검증했습니다.">
+                  <rect x="386" y="92" width="290" height="136" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="531" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">부하 · 축적량 벤치마크</text>
+                  <text x="531" y="168" text-anchor="middle" font-size="16" fill="#1F2328">압축 효율 및 I/O 부하 계산</text>
+                  <text x="531" y="198" text-anchor="middle" font-size="16" fill="#434950">도입 타당성 검증 완료</text>
+                </g>
+
+                <g class="flow-node" data-desc="Zabbix 4.4.7→6.2.9 업그레이드 및 Master 재구성과 동시에 PostgreSQL + TimescaleDB를 적용했습니다.">
+                  <rect x="716" y="92" width="294" height="136" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="863" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">TimescaleDB 운영 도입</text>
+                  <text x="863" y="168" text-anchor="middle" font-size="16" fill="#1F2328">Zabbix 4.4.7 → 6.2.9 전환</text>
+                  <text x="863" y="198" text-anchor="middle" font-size="16" fill="#434950">Master 구성 변경 동시 적용</text>
+                </g>
+
+                <line x1="346" y1="160" x2="380" y2="160" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="676" y1="160" x2="710" y2="160" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+                <!-- Bottom: Storage Compression Result + LTS Lesson -->
+                <rect x="24" y="292" width="1012" height="258" rx="12" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                <text x="50" y="330" font-size="18" font-weight="700" fill="#2E5E48">2단계 · Metric Data 2년치 기준 리소스 최적화 성과 및 버전 회고</text>
+
+                <g class="flow-node" data-desc="기존 DB 구성에서는 2년치 메트릭 데이터 보관에 약 12TB의 스토리지가 소모되었습니다.">
+                  <rect x="50" y="356" width="440" height="74" rx="9" fill="#FAF9F6" stroke="#C4C0B7" stroke-width="1.6"/>
+                  <text x="72" y="400" font-size="17" font-weight="700" fill="#434950">기존 2년치 용량 : 12 TB</text>
+                  <rect x="290" y="378" width="176" height="28" rx="5" fill="#CFCBC2"/>
+                </g>
+
+                <g class="flow-node" data-desc="TimescaleDB 압축 적용 후 동일 2년치 기준 3~4TB 수준으로 스토리지 소모 리소스를 최적화했습니다.">
+                  <rect x="50" y="448" width="440" height="76" rx="9" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="72" y="493" font-size="18" font-weight="700" fill="#2E5E48">도입 후 용량 : 3 ~ 4 TB</text>
+                  <rect x="290" y="472" width="56" height="28" rx="5" fill="#5D9B7B"/>
+                  <text x="358" y="493" font-size="16" font-weight="700" fill="#2E5E48">약 70% 압축</text>
+                </g>
+
+                <g class="flow-node" data-desc="6.2.9 비-LTS 버전 선택으로 EOS가 OS EOS보다 빨리 도래한 경험을 통해 LTS 지원 주기 사전 검증 기준을 수립했습니다.">
+                  <rect x="526" y="356" width="484" height="168" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.7"/>
+                  <text x="552" y="394" font-size="18" font-weight="700" fill="#7C5626">회고 : 비-LTS(6.2.9) EOS 및 검증 기준 수립</text>
+                  <text x="552" y="428" font-size="16" fill="#1F2328">• Zabbix EOS가 OS EOS보다 빨리 도래해 확장 제약 경험</text>
+                  <text x="552" y="458" font-size="16" fill="#1F2328">• 업그레이드 시 기반 OS·미들웨어 LTS 주기 사전 검증 수립</text>
+                  <text x="552" y="488" font-size="16" fill="#434950">• 자체 Group 로직만 활용 시 변칙 요구 대응 한계 확인</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Subtab 1-3: Alarm Refinement & Operational Standardization -->
+            <div class="subdiagram-pane" id="zbx-3">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <g class="flow-node" data-desc="기존에는 무분별한 알람과 무시되던 반복성 알람이 다수 발생하고 일부 담당자만 Zabbix 설정을 관리했습니다.">
+                  <rect x="28" y="88" width="290" height="184" rx="11" fill="#FAF9F6" stroke="#C4C0B7" stroke-width="1.8"/>
+                  <text x="173" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2328">기존 운영의 문제점</text>
+                  <text x="173" y="176" text-anchor="middle" font-size="16" fill="#434950">• 무분별한 알람 과다 발생</text>
+                  <text x="173" y="206" text-anchor="middle" font-size="16" fill="#434950">• 반복성 알람 일상적 무시</text>
+                  <text x="173" y="236" text-anchor="middle" font-size="16" fill="#434950">• 일부 담당자 의존 관리</text>
+                </g>
+
+                <g class="flow-node" data-desc="Slack 알람 발생 규칙을 통일해 시인성을 높이고, 불필요 알람 삭제 및 반복성 알람 통합을 진행했습니다.">
+                  <rect x="374" y="88" width="310" height="184" rx="11" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="529" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#2F5278">알람 정제 및 규칙 표준화</text>
+                  <text x="529" y="176" text-anchor="middle" font-size="16" fill="#1F2328">• Slack 알람 규칙·시인성 통일</text>
+                  <text x="529" y="206" text-anchor="middle" font-size="16" fill="#1F2328">• 불필요 노이즈 알람 통합/삭제</text>
+                  <text x="529" y="236" text-anchor="middle" font-size="16" fill="#1F2328">• CMDB 기반 직관적 수집 규칙</text>
+                </g>
+
+                <g class="flow-node" data-desc="알람 빈도를 기존의 60%로 줄여 대응 가능한 형태로 정리하고, 누구나 관리할 수 있도록 표준화했습니다.">
+                  <rect x="740" y="88" width="292" height="184" rx="11" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="886" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#2E5E48">정제 및 표준화 성과</text>
+                  <text x="886" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">• 알람 빈도 기존 60%로 감축</text>
+                  <text x="886" y="206" text-anchor="middle" font-size="16" fill="#1F2328">• 반복 알람 통합 → 장기 통찰</text>
+                  <text x="886" y="236" text-anchor="middle" font-size="16" fill="#1F2328">• 팀 내 누구나 대응 가능 표준화</text>
+                </g>
+
+                <line x1="318" y1="180" x2="368" y2="180" stroke="#2F5278" stroke-width="2.2" marker-end="url(#arr-p1)"/>
+                <line x1="684" y1="180" x2="734" y2="180" stroke="#2E5E48" stroke-width="2.2" marker-end="url(#arr-p2)"/>
+
+                <!-- Bottom Operational Flow -->
+                <rect x="28" y="330" width="1004" height="196" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                <text x="56" y="370" font-size="18" font-weight="700" fill="#26292E">부서별 제공 및 공통 운영 기반</text>
+                <text x="56" y="408" font-size="17" fill="#1F2328">• Grafana 대시보드 제공 : 운영팀·개발팀 각 부서 수집 요청에 맞춘 Grouping 규칙 추가 적용</text>
+                <text x="56" y="444" font-size="17" fill="#1F2328">• 관리 일반화 : 특정 담당자만 수행하던 Zabbix 수집·알람 관리를 CMDB 기준 규칙으로 일반화</text>
+                <text x="56" y="480" font-size="17" fill="#434950">• 공통 기반 : CMDB 자산 기준 정보 + 4개 국가 IDC · 5개 지역 Azure 약 3,000대 장비</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="inspector-bar">
+            <span class="inspector-badge">노드 설명</span>
+            <p class="inspector-text" data-default-desc="상단 서브탭을 클릭해 CMDB 연동·Master 분리, TimescaleDB 벤치마크, 알람 정제 흐름을 전환할 수 있습니다.">
+              상단 서브탭을 클릭해 CMDB 연동·Master 분리, TimescaleDB 벤치마크, 알람 정제 흐름을 전환할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 35%: 1:1 Resume Content -->
+        <aside class="resume-panel">
+          <div class="panel-heading-box">
+            <h2 class="project-main-title">Zabbix 자동화된 모니터링 체계 및 알람 구축</h2>
+            <p class="project-meta-text">2023.03 - 2024.06 | 주 담당자로서 설계 및 구축 진행</p>
+            <div class="stack-badges">
+              <span class="stack-badge">Zabbix</span>
+              <span class="stack-badge">Python</span>
+              <span class="stack-badge">PostgreSQL</span>
+              <span class="stack-badge">TimescaleDB</span>
+              <span class="stack-badge">Grafana</span>
+            </div>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">1. 배경 및 목적</h3>
+            <ul class="resume-bullets">
+              <li>4개 국가 IDC, 5개 지역 Azure 약 3,000대 장비 메트릭 수집</li>
+              <li>버전 업그레이드와 함께 수기 설정 불일치, 현행에 맞지 않는 Master/Proxy 구성, 무분별한 과다 알람 개선</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">2. 설계 및 실행</h3>
+            <ul class="resume-bullets">
+              <li>CMDB 중심 수집 규칙 작성 및 스케줄링된 Python 스크립트로 불일치 최소화</li>
+              <li>혼용된 N/W 인프라·OS 서버 메트릭을 Master 단위로 분리(ACL 분리·수집 최적화)</li>
+              <li>20개 장비·30초 단위·100개 난수 데이터 벤치마크(부하·축적량 계산) 후 TimescaleDB 도입</li>
+              <li>부서별 요청에 맞춘 Grouping 규칙 추가 및 운영팀·개발팀 Grafana 대시보드 제공</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">3. 성과</h3>
+            <ul class="resume-bullets">
+              <li>일부 담당자 중심 관리를 일반화하여 누구나 대응 가능하도록 표준화</li>
+              <li>2년치 메트릭 데이터 기준 기존 <strong>12TB에서 3~4TB 수준으로 압축</strong></li>
+              <li>알람 빈도를 <strong>기존의 60%로 감축</strong>하고 반복성 알람을 통합해 장기 통찰 확보</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">4. 회고</h3>
+            <div class="retro-surface">
+              <ul class="resume-bullets">
+                <li>비-LTS(6.2.9) 업그레이드로 OS보다 빠른 EOS를 경험 → 기반 OS·미들웨어 LTS 지원 주기 사전 검증 기준 수립</li>
+                <li>별도 웹 콘솔 없이 자체 Group 로직만 활용하다 보니 불필요 Group 생성 및 변칙 요구 대응 한계 체감</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: KUBERNETES CLUSTER 구축 및 AI 커스텀 이미지 배포/서비스환경 구축
+         =================================================================== -->
+    <section class="tab-panel" data-tab-panel="2" data-theme-scope="p2">
+      <h2 class="print-only-heading">02. Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축</h2>
+
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div class="subtab-bar" role="tablist" aria-label="Kubernetes 서브 다이어그램">
+              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="k8s-1">관리·서비스 클러스터 분리 및 MCP 배포</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="k8s-2">Cilium 단일 대표 IP 및 CMDB 호환 구조</button>
+            </div>
+            <button type="button" class="expand-toggle-btn" data-expand-btn>다이어그램 확대</button>
+          </div>
+
+          <div class="svg-stage">
+            <!-- Subtab 2-1: Cluster Separation & MCP Delivery -->
+            <div class="subdiagram-pane active" id="k8s-1">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <!-- Step 1: Vibe Coding + MCP -->
+                <g class="flow-node" data-desc="비개발 부서의 Vibe Coding 지원 요청을 수용하여 MCP를 통해 통일된 ImageBase 위에서 작업하도록 구성했습니다.">
+                  <rect x="24" y="56" width="268" height="156" rx="11" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
+                  <text x="158" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#4E447A">비개발 부서 Vibe Coding</text>
+                  <text x="158" y="134" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">MCP 통일 ImageBase</text>
+                  <text x="158" y="164" text-anchor="middle" font-size="16" fill="#434950">공통 보안조치 자동 대응</text>
+                  <text x="158" y="190" text-anchor="middle" font-size="16" fill="#434950">설정 분리 설계 적용</text>
+                </g>
+
+                <!-- Step 2: Management Cluster -->
+                <rect x="342" y="36" width="320" height="352" rx="12" fill="#FFFFFF" stroke="#94AECB" stroke-width="1.8"/>
+                <text x="502" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">관리 클러스터 (Management K8s)</text>
+                <text x="502" y="98" text-anchor="middle" font-size="16" fill="#656C75">관리 시스템 전담 · 확장성 및 안정성 확보</text>
+
+                <g class="flow-node" data-desc="관리 클러스터의 ArgoCD가 서비스 클러스터로 일방(단방향) 자동 배포를 수행합니다.">
+                  <rect x="368" y="122" width="268" height="106" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="502" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">ArgoCD 배포 관리</text>
+                  <text x="502" y="196" text-anchor="middle" font-size="16" fill="#1F2328">서비스 클러스터로 일방 배포</text>
+                </g>
+
+                <g class="flow-node" data-desc="SSL 키 등 민감 인증 정보를 관리 클러스터의 Vault 서비스에서 통합 담당합니다.">
+                  <rect x="368" y="252" width="268" height="106" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="502" y="296" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">Vault 서비스</text>
+                  <text x="502" y="326" text-anchor="middle" font-size="16" fill="#1F2328">SSL 키 및 관리 시크릿 전담</text>
+                </g>
+
+                <!-- Step 3: Service Cluster -->
+                <rect x="714" y="36" width="322" height="352" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.8"/>
+                <text x="875" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">서비스 클러스터 (Service K8s)</text>
+                <text x="875" y="98" text-anchor="middle" font-size="16" fill="#656C75">일방 배포 수신 · 외부 서비스 전담</text>
+
+                <g class="flow-node" data-desc="VM 제공 시 최대 3일 소요되던 환경을 수 시간 내 제공하며 현재 8개 사내 서비스를 안정 운영 중입니다.">
+                  <rect x="740" y="122" width="270" height="122" rx="9" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="875" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">외부 컨테이너 서비스 제공</text>
+                  <text x="875" y="194" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">최대 3일 → 수 시간 내 단축</text>
+                  <text x="875" y="222" text-anchor="middle" font-size="16" fill="#434950">현재 8개 서비스 운영 중</text>
+                </g>
+
+                <g class="flow-node" data-desc="변경 요구사항 발생 시 이미지 재빌드 없이 간편하게 설정 변경만으로 대응할 수 있도록 분리 설계했습니다.">
+                  <rect x="740" y="264" width="270" height="94" rx="9" fill="#FAF9F6" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <text x="875" y="304" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">변경 요구사항 간편 대응</text>
+                  <text x="875" y="332" text-anchor="middle" font-size="16" fill="#434950">설정 변경만으로 즉시 반영</text>
+                </g>
+
+                <line x1="292" y1="156" x2="362" y2="156" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="636" y1="175" x2="734" y2="175" stroke="#2E5E48" stroke-width="2.2" marker-end="url(#arr-p2)"/>
+                <path d="M 636 305 L 686 305 L 686 195 L 734 195" fill="none" stroke="#2F5278" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
+
+                <!-- Bottom Resource Efficiency Bar -->
+                <g class="flow-node" data-desc="개별 VM(OS Base) 제공 대비 기본 소모 리소스 부담을 대폭 해소하고 반복되는 OS EOS 피로감을 줄였습니다.">
+                  <rect x="24" y="424" width="1012" height="126" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="52" y="464" font-size="18" font-weight="700" fill="#26292E">VM(OS Base) 제공 대비 기본 소모 리소스 절감 및 OS EOS 해소</text>
+                  <text x="52" y="498" font-size="17" font-weight="700" fill="#2E5E48">• 기본 메모리 절약 : 4 GB → ~100 MB    |    기본 디스크 절약 : 60 GB → ~1 GB</text>
+                  <text x="52" y="528" font-size="16" fill="#434950">• 난립하던 서버 요청에 반자동화 형태로 대응하여 운영 업무 피로도 대폭 감소</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Subtab 2-2: Cilium Single IP & Legacy CMDB Compatibility -->
+            <div class="subdiagram-pane" id="k8s-2">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top: Service Cluster Internal Pods (Hidden from CMDB) -->
+                <rect x="44" y="28" width="972" height="364" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.8"/>
+                <text x="72" y="64" font-size="18" font-weight="700" fill="#2E5E48">서비스 클러스터 내부 네트워크 설계 (기존 VM/물리서버 중심 CMDB 호환)</text>
+
+                <g class="flow-node" data-desc="동적으로 생성·소멸하는 하위 Pod 및 세부 K8s 구성은 기존 CMDB에서 직접 관리하지 않도록 경계를 분리했습니다.">
+                  <rect x="74" y="96" width="276" height="156" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="212" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">하위 Pod 및 내부 구성</text>
+                  <text x="212" y="178" text-anchor="middle" font-size="16" fill="#1F2328">동적 스케일링 컨테이너</text>
+                  <text x="212" y="208" text-anchor="middle" font-size="16" font-weight="600" fill="#434950">(CMDB 직접 관리 제외)</text>
+                </g>
+
+                <g class="flow-node" data-desc="인바운드 진입 트래픽을 Cilium LoadBalancer와 L2 Announcement로 수신합니다.">
+                  <rect x="404" y="92" width="286" height="84" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="547" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">Cilium LoadBalancer</text>
+                  <text x="547" y="156" text-anchor="middle" font-size="16" fill="#1F2328">+ L2 Announcement (Ingress)</text>
+                </g>
+
+                <g class="flow-node" data-desc="아웃바운드 트래픽을 Cilium Egress Gateway로 제어하여 외부 통신 출발 IP를 일치시켰습니다.">
+                  <rect x="404" y="196" width="286" height="84" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="547" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">Cilium Egress Gateway</text>
+                  <text x="547" y="260" text-anchor="middle" font-size="16" fill="#1F2328">아웃바운드 출발 IP 고정 (Egress)</text>
+                </g>
+
+                <g class="flow-node" data-desc="Ingress/Egress IP를 하나로 통일하여 사내 네트워크에서는 K8s 서비스가 하나의 일반 VM으로 보이도록 설계했습니다.">
+                  <rect x="744" y="96" width="244" height="184" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.9"/>
+                  <text x="866" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">Ingress / Egress</text>
+                  <text x="866" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">단일 대표 IP 통일</text>
+                  <text x="866" y="212" text-anchor="middle" font-size="16" fill="#1F2328">네트워크상 서비스가</text>
+                  <text x="866" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">하나의 VM으로 인식</text>
+                </g>
+
+                <line x1="350" y1="142" x2="398" y2="134" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="350" y1="210" x2="398" y2="234" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="690" y1="134" x2="738" y2="162" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+                <line x1="690" y1="238" x2="738" y2="210" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+
+                <text x="530" y="346" text-anchor="middle" font-size="16" fill="#434950">
+                  설계 의도 : Kubernetes 확장성을 담지 못하는 기존 CMDB 구조를 변경하지 않고 컨테이너 서비스를 수용
+                </text>
+
+                <!-- Arrow down to CMDB Foundation -->
+                <line x1="866" y1="280" x2="866" y2="438" stroke="#7C5626" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr-p3)"/>
+
+                <!-- Bottom Foundation: Legacy VM/Physical CMDB -->
+                <g class="flow-node" data-desc="기존 VM/물리서버 중심 CMDB에는 오직 서비스 대표 IP 하나만 등록하여 자산 존재를 명확히 인지·관리합니다.">
+                  <rect x="44" y="444" width="972" height="104" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.9"/>
+                  <text x="530" y="486" text-anchor="middle" font-size="18" font-weight="700" fill="#26292E">
+                    기반 : 기존 VM / 물리서버 관리 중심 CMDB &amp; 사내 네트워크
+                  </text>
+                  <text x="530" y="518" text-anchor="middle" font-size="17" font-weight="600" fill="#7C5626">
+                    하위 Pod 구성은 비관리  →  오직 서비스별 [대표 IP 1개]만 등록하여 단일 VM처럼 인지·호환
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="inspector-bar">
+            <span class="inspector-badge">노드 설명</span>
+            <p class="inspector-text" data-default-desc="관리·서비스 클러스터 분리 구조와 Cilium 기반 단일 대표 IP(CMDB 호환) 설계를 서브탭으로 전환해 볼 수 있습니다.">
+              관리·서비스 클러스터 분리 구조와 Cilium 기반 단일 대표 IP(CMDB 호환) 설계를 서브탭으로 전환해 볼 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 35%: 1:1 Resume Content -->
+        <aside class="resume-panel">
+          <div class="panel-heading-box">
+            <h2 class="project-main-title">Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축</h2>
+            <p class="project-meta-text">2026.08 - 현재 | 주 담당자로서 설계·구축 (MCP 타 팀 협업)</p>
+            <div class="stack-badges">
+              <span class="stack-badge">Kubernetes</span>
+              <span class="stack-badge">Cilium</span>
+              <span class="stack-badge">ArgoCD</span>
+              <span class="stack-badge">Vault</span>
+            </div>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">1. 배경 및 목적</h3>
+            <ul class="resume-bullets">
+              <li>반복되는 OS EOS 피로감 해소 및 팀 내 시스템 HA·리소스 최적화</li>
+              <li>구축 도중 비개발 부서의 Vibe Coding 지원 긴급 요청을 목적에 추가 수용</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">2. 설계 및 실행</h3>
+            <ul class="resume-bullets">
+              <li>Cilium LoadBalancer, L2 Announcement, Egress Gateway로 Ingress/Egress IP를 단일화하여 대표 IP 하나만 기존 CMDB에 등록(단일 VM처럼 인식)</li>
+              <li>관리 클러스터(ArgoCD, Vault SSL 키 관리)와 서비스 클러스터를 분리해 일방 배포 및 안정성·확장성 확보</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">3. 성과</h3>
+            <ul class="resume-bullets">
+              <li>MCP 통일 ImageBase 자동 배포로 제공 시간을 <strong>최대 3일 → 수 시간 내 단축</strong>(현재 8개 서비스 운영 중)</li>
+              <li>변경 요구사항에 설정 변경만으로 대응 가능하도록 분리 설계</li>
+              <li>VM 대비 기본 리소스 절감(<strong>메모리 4GB → ~100MB, 디스크 60GB → ~1GB</strong>) 및 보안조치 자동 대응</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">4. 회고</h3>
+            <div class="retro-surface">
+              <ul class="resume-bullets">
+                <li>긴급 오픈 우선으로 장애 유형별 대응 표준이 초기 부족해 복구 리드타임이 길어졌으나, 현재 보완 완료 후 일반 사용자 공개 서비스 중</li>
+                <li>조직 내 첫 K8s 도입 단계로 기존 VM 중심 운영 체계와의 연동 기준 표준화 지속 추진</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: PYTHON FASTAPI를 통한 인프라 운영 자동화 플랫폼(웹 콘솔) 구축
+         =================================================================== -->
+    <section class="tab-panel" data-tab-panel="3" data-theme-scope="p3">
+      <h2 class="print-only-heading">03. Python FastAPI를 통한 인프라 운영 자동화 플랫폼(웹 콘솔) 구축</h2>
+
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div class="subtab-bar" role="tablist" aria-label="FastAPI 서브 다이어그램">
+              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="api-1">멀티 플랫폼 VM 생성·관리 자동화</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="api-2">인증서 발급 및 IIS 갱신 자동화</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="api-3">H/W 상태관리 및 부품 재고관리</button>
+            </div>
+            <button type="button" class="expand-toggle-btn" data-expand-btn>다이어그램 확대</button>
+          </div>
+
+          <div class="svg-stage">
+            <!-- Subtab 3-1: Multi-Platform VM Provisioning -->
+            <div class="subdiagram-pane active" id="api-1">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <g class="flow-node" data-desc="2022.03~2022.09 개발 시작 이후 상시 확장된 VM 생성 및 관리 웹 콘솔 요청 단계입니다.">
+                  <rect x="24" y="138" width="218" height="132" rx="10" fill="#FFFFFF" stroke="#C9AA7E" stroke-width="1.8"/>
+                  <text x="133" y="188" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2328">자동화 웹 콘솔 요청</text>
+                  <text x="133" y="218" text-anchor="middle" font-size="16" fill="#434950">VM 생성 및 관리 신청</text>
+                  <text x="133" y="244" text-anchor="middle" font-size="16" fill="#7C5626">(2022.03 ~ 2022.09+)</text>
+                </g>
+
+                <g class="flow-node" data-desc="담당 인원에 따라 다르게 조치되던 업무 순서를 분해하여 절차화하고 FastAPI 코드 로직으로 표준화했습니다.">
+                  <rect x="282" y="122" width="256" height="164" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.9"/>
+                  <text x="410" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">FastAPI 절차 로직화</text>
+                  <text x="410" y="204" text-anchor="middle" font-size="16" fill="#1F2328">업무 순서 분해 · 표준 확정</text>
+                  <text x="410" y="232" text-anchor="middle" font-size="16" fill="#1F2328">필요 후속 조치 자동 실행</text>
+                  <text x="410" y="260" text-anchor="middle" font-size="16" font-weight="600" fill="#7C5626">인원별 작업 편차 제거</text>
+                </g>
+
+                <!-- Target Platforms -->
+                <g class="flow-node" data-desc="Proxmox, Azure, VMware(및 추후 추가된 Hyper-V) 환경에 통일된 코드 기준의 VM 생성을 수행합니다.">
+                  <rect x="582" y="46" width="450" height="106" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="807" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">Proxmox · Azure · VMware (+Hyper-V)</text>
+                  <text x="807" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">시간 단위 소요 작업 → 5분 내 생성 단축</text>
+                </g>
+
+                <g class="flow-node" data-desc="비동기 작업 후에도 진행 및 완료 상태를 지속적으로 확인할 수 있도록 전용 View를 제공합니다.">
+                  <rect x="582" y="176" width="450" height="94" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.7"/>
+                  <text x="807" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">비동기 작업 상태 지속 확인 View</text>
+                  <text x="807" y="246" text-anchor="middle" font-size="16" fill="#1F2328">장기 프로비저닝 및 후속 조치 진행 상태 추적</text>
+                </g>
+
+                <g class="flow-node" data-desc="도메인 등록, CDN Purge 등 기타 반복 BAU성 업무도 동일 FastAPI 콘솔에 자동화되어 있습니다.">
+                  <rect x="582" y="294" width="450" height="92" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                  <text x="807" y="334" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">기타 BAU 업무 통합 자동화</text>
+                  <text x="807" y="362" text-anchor="middle" font-size="16" fill="#434950">도메인 등록 · CDN Purge 등 반복 작업 웹 콘솔 처리</text>
+                </g>
+
+                <line x1="242" y1="204" x2="276" y2="204" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+                <path d="M 538 176 L 560 176 L 560 99 L 576 99" fill="none" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="538" y1="220" x2="576" y2="220" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+                <path d="M 538 252 L 560 252 L 560 340 L 576 340" fill="none" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+                <!-- Bottom PostgreSQL Audit & Refactoring Note -->
+                <g class="flow-node" data-desc="모든 VM 작업에 대한 감사로그를 PostgreSQL에 남겨 사건 발생 시 확인할 수 있으며, 멀티 플랫폼 인터페이스 분리 리팩토링을 계획했습니다.">
+                  <rect x="24" y="432" width="1008" height="118" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="52" y="474" font-size="18" font-weight="700" fill="#26292E">데이터 기반 : PostgreSQL 작업 감사로그 (사건 발생 시 이력 확인)</text>
+                  <text x="52" y="510" font-size="16" fill="#434950">• 회고 : 초기 Proxmox 기준 구조에 VMware·Azure·Hyper-V 순차 추가로 결합도 증가 → 플랫폼별 공통 인터페이스 분리 리팩토링 도출</text>
+                </g>
+                <line x1="410" y1="286" x2="410" y2="426" stroke="#7C5626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-p3)"/>
+              </svg>
+            </div>
+
+            <!-- Subtab 3-2: Certificate Issuance & IIS Auto-Renewal -->
+            <div class="subdiagram-pane" id="api-2">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <text x="32" y="56" font-size="18" font-weight="700" fill="#7C5626">인증서 발급 및 IIS 서버 인증서 갱신 시스템 · 웹 콘솔 (2024.11 ~ 2025.03)</text>
+
+                <g class="flow-node" data-desc="연 100건이 넘는 인증서 구매·발급·갱신 요청을 웹 콘솔로 접수합니다.">
+                  <rect x="28" y="96" width="220" height="156" rx="10" fill="#FFFFFF" stroke="#C9AA7E" stroke-width="1.8"/>
+                  <text x="138" y="154" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2328">인증서 요청 접수</text>
+                  <text x="138" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="#7C5626">연 100건+ 규모</text>
+                  <text x="138" y="216" text-anchor="middle" font-size="16" fill="#434950">구매 · 발급 · 갱신</text>
+                </g>
+
+                <g class="flow-node" data-desc="재무 담당 부서 및 직책자 확인 절차를 자동화하여 복잡한 행정 절차 없이 투명하게 진행되도록 설계했습니다.">
+                  <rect x="284" y="96" width="240" height="156" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.8"/>
+                  <text x="404" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">재무 부서 · 직책자</text>
+                  <text x="404" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">확인 자동화</text>
+                  <text x="404" y="210" text-anchor="middle" font-size="16" fill="#1F2328">행정 간소화 · 투명한 진행</text>
+                </g>
+
+                <g class="flow-node" data-desc="CrossCert Gateway에 API로 요청하여 인증서 구매와 인증, 발급 과정을 자동으로 처리합니다.">
+                  <rect x="560" y="96" width="236" height="156" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="678" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">CrossCert Gateway</text>
+                  <text x="678" y="180" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">구매 · 인증 · 발급 자동화</text>
+                  <text x="678" y="210" text-anchor="middle" font-size="16" fill="#434950">외부 기관 API 연동</text>
+                </g>
+
+                <g class="flow-node" data-desc="발급된 인증서를 IIS 서버에 갱신 적용하며, 향후 다양한 종류의 장비까지 하나로 통일하도록 추가 개발 과제를 도출했습니다.">
+                  <rect x="832" y="96" width="200" height="156" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="932" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">IIS 서버</text>
+                  <text x="932" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">인증서 갱신</text>
+                  <text x="932" y="214" text-anchor="middle" font-size="16" fill="#1F2328">적용 누락 원천 방지</text>
+                </g>
+
+                <line x1="248" y1="174" x2="278" y2="174" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+                <line x1="524" y1="174" x2="554" y2="174" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="796" y1="174" x2="826" y2="174" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+                <!-- Bottom PostgreSQL Certificate Tracking DB -->
+                <g class="flow-node" data-desc="인증서 구매·발급·만료 이력을 PostgreSQL에 DB화하여 갱신 누락을 방지합니다.">
+                  <rect x="28" y="328" width="1004" height="206" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="56" y="372" font-size="18" font-weight="700" fill="#26292E">데이터 기반 : PostgreSQL 인증서 이력 · 만료 관리 DB</text>
+                  <text x="56" y="412" font-size="17" fill="#1F2328">• 성과 : 연 100건이 넘는 인증서 구매/발급/갱신 행정 절차를 간소화하고 누락하지 않도록 DB화 관리</text>
+                  <text x="56" y="448" font-size="17" fill="#1F2328">• 투명성 : 재무 담당 부서 및 직책자 확인 절차를 시스템 내 자동화하여 진행 현황 투명화</text>
+                  <text x="56" y="486" font-size="16" fill="#7C5626">• 회고 : 실제 인증서 적용 대상 장비의 종류가 다양하여 IIS 외 이기종 장비까지 하나로 통일하는 추가 개발 필요</text>
+                </g>
+                <line x1="678" y1="252" x2="678" y2="322" stroke="#2F5278" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
+              </svg>
+            </div>
+
+            <!-- Subtab 3-3: H/W Server Status & Parts Inventory -->
+            <div class="subdiagram-pane" id="api-3">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <text x="32" y="56" font-size="18" font-weight="700" fill="#7C5626">H/W 서버 상태관리 · 부품 재고관리 시스템 및 웹 콘솔 (2023.05 ~ 2023.10)</text>
+
+                <g class="flow-node" data-desc="제조사·모델별로 출력 규격이 달라 전 서버 일괄 표준화가 불가능한 물리 H/W 장비군입니다.">
+                  <rect x="28" y="96" width="294" height="156" rx="10" fill="#FFFFFF" stroke="#C9AA7E" stroke-width="1.8"/>
+                  <text x="175" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2328">비표준 물리 H/W 서버</text>
+                  <text x="175" y="180" text-anchor="middle" font-size="16" fill="#434950">전 서버 단일 표준화 불가</text>
+                  <text x="175" y="210" text-anchor="middle" font-size="16" fill="#434950">기존 수기 문서 관리 영역</text>
+                </g>
+
+                <g class="flow-node" data-desc="표준화 규칙을 별도 설계하고 자동화된 로직에 따라 규칙을 생성하여 DB에 적재하도록 개발했습니다.">
+                  <rect x="372" y="96" width="316" height="156" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.8"/>
+                  <text x="530" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">별도 표준화 규칙 설계</text>
+                  <text x="530" y="180" text-anchor="middle" font-size="16" fill="#1F2328">자동화 로직 기반 규칙 생성</text>
+                  <text x="530" y="210" text-anchor="middle" font-size="16" fill="#1F2328">수기 작성 데이터를 DB로 전환</text>
+                </g>
+
+                <g class="flow-node" data-desc="통일된 항목 통계와 실시간 부품 재고 관리를 통해 물리서버 구성 계획에 적확한 정보를 제공합니다.">
+                  <rect x="738" y="96" width="294" height="156" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="885" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">통계 및 실시간 부품 관리</text>
+                  <text x="885" y="180" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">통일된 항목으로 통계 산출</text>
+                  <text x="885" y="210" text-anchor="middle" font-size="16" fill="#1F2328">물리서버 구성 계획 정보 제공</text>
+                </g>
+
+                <line x1="322" y1="174" x2="366" y2="174" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+                <line x1="688" y1="174" x2="732" y2="174" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+                <!-- Bottom PostgreSQL DB & Schema Refactoring Note -->
+                <g class="flow-node" data-desc="장비별 수집 스키마 미정규화와 반복적인 Key 생성으로 인한 서버 부하를 줄이기 위해 데이터 구조 리팩토링 과제를 도출했습니다.">
+                  <rect x="28" y="328" width="1004" height="206" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="56" y="372" font-size="18" font-weight="700" fill="#26292E">데이터 기반 : PostgreSQL H/W 서버 상태 · 부품 재고 DB</text>
+                  <text x="56" y="412" font-size="17" fill="#1F2328">• 성과 : 수기로 작성되던 자산·부품 사항을 DB화하여 실시간 부품 파악 및 물리서버 구성 계획 지원</text>
+                  <text x="56" y="452" font-size="16" fill="#7C5626">• 회고 : 장비별 수집 데이터 스키마가 완전히 정규화되지 않았고, 반복적인 Key 생성 로직으로 서버 부하가 증가하여</text>
+                  <text x="56" y="484" font-size="16" fill="#7C5626">  데이터 구조 정리 및 리팩토링 진행 필요</text>
+                </g>
+                <line x1="530" y1="252" x2="530" y2="322" stroke="#7C5626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-p3)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="inspector-bar">
+            <span class="inspector-badge">노드 설명</span>
+            <p class="inspector-text" data-default-desc="멀티 플랫폼 VM 생성(5분 내), CrossCert 인증서·IIS 갱신(연 100건+), H/W 상태·부품 재고 자동화 흐름을 전환해 확인하세요.">
+              멀티 플랫폼 VM 생성(5분 내), CrossCert 인증서·IIS 갱신(연 100건+), H/W 상태·부품 재고 자동화 흐름을 전환해 확인하세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 35%: 1:1 Resume Content -->
+        <aside class="resume-panel">
+          <div class="panel-heading-box">
+            <h2 class="project-main-title">Python FastAPI를 통한 인프라 운영 자동화 플랫폼(웹 콘솔) 구축</h2>
+            <p class="project-meta-text">상시 (2022.03 - 2025.03) | 개발 담당으로서 설계 및 개발</p>
+            <div class="stack-badges">
+              <span class="stack-badge">Python</span>
+              <span class="stack-badge">FastAPI</span>
+              <span class="stack-badge">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">1. 배경 및 목적</h3>
+            <ul class="resume-bullets">
+              <li>Proxmox, Azure, VMware VM 생성·관리 웹 콘솔 개발 (22.03 ~ 22.09)</li>
+              <li>인증서 발급 및 IIS 서버 인증서 갱신 시스템·웹 콘솔 개발 (24.11 ~ 25.03)</li>
+              <li>H/W 서버 상태관리·부품 재고관리 시스템·웹 콘솔 개발 (23.05 ~ 23.10)</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">2. 설계 및 실행</h3>
+            <ul class="resume-bullets">
+              <li>업무 순서 분해·절차 로직화, VM 작업 감사로그 기록 및 비동기 작업 상태 지속 확인 View 제공</li>
+              <li>CrossCert Gateway 연동(구매·인증·발급) 및 재무 부서·직책자 확인 자동화</li>
+              <li>비표준 H/W 서버에 대한 별도 표준화 규칙 설계 및 자동 규칙 생성·DB화</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">3. 성과</h3>
+            <ul class="resume-bullets">
+              <li>시간 단위 VM 작업을 <strong>5분 내로 단축</strong>하고 인원별 조치 편차를 코드로 획일화</li>
+              <li><strong>연 100건+</strong> 인증서 행정 절차 간소화 및 DB화로 갱신 누락 방지</li>
+              <li>수기 H/W·부품 현황을 DB화하여 실시간 부품 관리 및 물리서버 구성 계획 지원</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">4. 회고</h3>
+            <div class="retro-surface">
+              <ul class="resume-bullets">
+                <li>Proxmox 기준 구조에 VMware·Azure·Hyper-V 순차 추가로 결합도 증가 → 플랫폼별 공통 인터페이스 분리 리팩토링 필요</li>
+                <li>이기종 장비 인증서 통합 및 수집 스키마 정규화·반복 Key 생성 부하 개선 필요</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: ELK STACK 운영·업그레이드 및 PROMETHEUS 도입 PoC
+         =================================================================== -->
+    <section class="tab-panel" data-tab-panel="4" data-theme-scope="p4">
+      <h2 class="print-only-heading">04. ELK Stack 운영·업그레이드 및 Prometheus 도입 PoC</h2>
+
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div class="subtab-bar" role="tablist" aria-label="ELK 및 Prometheus 서브 다이어그램">
+              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="elk-1">ELK 7.17 → 8.19 Rolling Upgrade 및 운영</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="elk-2">Prometheus Agent 및 dpkg 표준 배포 PoC</button>
+            </div>
+            <button type="button" class="expand-toggle-btn" data-expand-btn>다이어그램 확대</button>
+          </div>
+
+          <div class="svg-stage">
+            <!-- Subtab 4-1: ELK 7.17 -> 8.19 Rolling Upgrade & Operations -->
+            <div class="subdiagram-pane active" id="elk-1">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top Track: Rolling Upgrade -->
+                <rect x="24" y="28" width="1012" height="224" rx="12" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                <text x="50" y="64" font-size="18" font-weight="700" fill="#4E447A">ELK Stack 7.17 → 8.19 메이저 버전 Rolling Upgrade (보조 담당)</text>
+
+                <g class="flow-node" data-desc="운영 전환에 앞서 테스트 환경을 사전 구축하여 Deprecation 항목 점검과 HTTPS 전환 검증을 진행했습니다.">
+                  <rect x="50" y="90" width="300" height="132" rx="10" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
+                  <text x="200" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#4E447A">테스트 환경 사전 검증</text>
+                  <text x="200" y="168" text-anchor="middle" font-size="16" fill="#1F2328">Deprecation 항목 점검</text>
+                  <text x="200" y="196" text-anchor="middle" font-size="16" fill="#1F2328">HTTPS 전환 사전 검증</text>
+                </g>
+
+                <g class="flow-node" data-desc="운영 3개 클러스터(총 20대)를 대상으로 Rolling Upgrade 전환 작업을 수행했습니다.">
+                  <rect x="390" y="90" width="290" height="132" rx="10" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
+                  <text x="535" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#4E447A">운영 Rolling Upgrade</text>
+                  <text x="535" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">운영 3개 클러스터 (총 20대)</text>
+                  <text x="535" y="196" text-anchor="middle" font-size="16" fill="#434950">순차 무중단 수준 버전 전환</text>
+                </g>
+
+                <g class="flow-node" data-desc="사전 검증을 바탕으로 서비스 영향 최소화 상태에서 8.19 버전 전환을 완료했습니다.">
+                  <rect x="720" y="90" width="290" height="132" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="865" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">8.19 버전 전환 완료</text>
+                  <text x="865" y="170" text-anchor="middle" font-size="16" fill="#1F2328">서비스 영향 최소화 달성</text>
+                  <text x="865" y="198" text-anchor="middle" font-size="16" fill="#434950">보안 대응 및 버전 현행화</text>
+                </g>
+
+                <line x1="350" y1="156" x2="384" y2="156" stroke="#4E447A" stroke-width="2" marker-end="url(#arr-p4)"/>
+                <line x1="680" y1="156" x2="714" y2="156" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+                <!-- Bottom Track: Policy & ES API Shard Tracking -->
+                <rect x="24" y="280" width="1012" height="270" rx="12" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                <text x="50" y="316" font-size="18" font-weight="700" fill="#2F5278">신규 로그 수집 Policy 반영 및 Elasticsearch API 적재 추적</text>
+
+                <g class="flow-node" data-desc="신규 수집 요청 시 유관 담당자와 수집 방식 및 보관 Policy를 협의한 뒤 Filebeat, Winlogbeat, Auditbeat 설정을 반영합니다.">
+                  <rect x="50" y="342" width="300" height="126" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="200" y="384" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">수집 Policy 협의 · Beats 반영</text>
+                  <text x="200" y="414" text-anchor="middle" font-size="16" fill="#1F2328">Filebeat · Winlogbeat</text>
+                  <text x="200" y="442" text-anchor="middle" font-size="16" fill="#1F2328">Auditbeat 설정 수정</text>
+                </g>
+
+                <g class="flow-node" data-desc="일 평균 600GB, 3,000개 인덱스 규모의 로그 수집 환경을 안정적으로 유지하며 신규 수집 요청에 대응합니다.">
+                  <rect x="390" y="342" width="290" height="126" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="535" y="384" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">대규모 로그 파이프라인</text>
+                  <text x="535" y="416" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">일 평균 600GB 수집</text>
+                  <text x="535" y="444" text-anchor="middle" font-size="16" fill="#434950">3,000개 인덱스 안정 유지</text>
+                </g>
+
+                <g class="flow-node" data-desc="Elasticsearch API로 Index별 Shard 수와 Document 수집량을 주기적으로 추적하여 적재 이상 여부를 확인합니다.">
+                  <rect x="720" y="342" width="290" height="126" rx="10" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
+                  <text x="865" y="384" text-anchor="middle" font-size="17" font-weight="700" fill="#4E447A">Elasticsearch API 추적</text>
+                  <text x="865" y="414" text-anchor="middle" font-size="16" fill="#1F2328">Index별 Shard 수 점검</text>
+                  <text x="865" y="442" text-anchor="middle" font-size="16" fill="#1F2328">Document 수집량 이상 확인</text>
+                </g>
+
+                <line x1="350" y1="405" x2="384" y2="405" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+                <line x1="720" y1="405" x2="686" y2="405" stroke="#4E447A" stroke-width="2" marker-end="url(#arr-p4)"/>
+
+                <rect x="50" y="486" width="960" height="46" rx="8" fill="#EAE8E3" stroke="#B5B1A8"/>
+                <text x="530" y="515" text-anchor="middle" font-size="16" font-weight="600" fill="#26292E">
+                  공통 인프라 로그원 : 4개국 IDC · Azure 하이브리드 서버 및 애플리케이션 로그
+                </text>
+              </svg>
+            </div>
+
+            <!-- Subtab 4-2: Prometheus Agent & dpkg Standard PoC -->
+            <div class="subdiagram-pane" id="elk-2">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <text x="32" y="56" font-size="18" font-weight="700" fill="#4E447A">Prometheus 기반 Application Metric 수집 PoC (주 담당 · 2026.02 - 현재)</text>
+
+                <g class="flow-node" data-desc="수집 설정 표준화를 위해 dpkg 패키징 형태로 일관된 배포가 가능하도록 설계했습니다.">
+                  <rect x="28" y="98" width="236" height="176" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.8"/>
+                  <text x="146" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">dpkg 패키징 설계</text>
+                  <text x="146" y="188" text-anchor="middle" font-size="16" fill="#1F2328">수집 설정 표준화</text>
+                  <text x="146" y="216" text-anchor="middle" font-size="16" fill="#434950">일관된 설정 배포 검증</text>
+                </g>
+
+                <g class="flow-node" data-desc="수집 대상 서버의 리소스 부담을 줄이기 위해 Prometheus Agent Mode를 구성하고 Nextcloud, BIND, Squid에 우선 적용했습니다.">
+                  <rect x="302" y="98" width="276" height="176" rx="10" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
+                  <text x="440" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#4E447A">Prometheus Agent 구동</text>
+                  <text x="440" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">Nextcloud · BIND · Squid</text>
+                  <text x="440" y="212" text-anchor="middle" font-size="16" fill="#434950">대상 서버 로컬 리소스</text>
+                  <text x="440" y="238" text-anchor="middle" font-size="16" fill="#434950">부담 최소화 설계</text>
+                </g>
+
+                <g class="flow-node" data-desc="Agent에서 수집한 지표를 Central Prometheus로 전달하여 Zabbix로 보기 어려웠던 Application 레벨 메트릭을 확인했습니다.">
+                  <rect x="616" y="98" width="416" height="176" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="824" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">Central Prometheus 중앙 수집</text>
+                  <text x="824" y="184" text-anchor="middle" font-size="17" font-weight="600" fill="#1F2328">Zabbix(OS/인프라 중심) 사각지대 보완</text>
+                  <text x="824" y="216" text-anchor="middle" font-size="16" fill="#434950">Application 레벨 지표 수집 가능성 확인</text>
+                </g>
+
+                <line x1="264" y1="186" x2="296" y2="186" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+                <line x1="578" y1="186" x2="610" y2="186" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+                <!-- Bottom Retrospective & Future K8s Integration -->
+                <g class="flow-node" data-desc="기존 Zabbix와의 이중 운영 부담을 해소하기 위해 향후 K8s 환경 확장과 연계한 통합 모니터링 고도화 방향을 정립했습니다.">
+                  <rect x="28" y="334" width="1004" height="202" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                  <text x="56" y="378" font-size="18" font-weight="700" fill="#26292E">PoC 검증 결과 및 향후 K8s 연계 통합 방향</text>
+                  <text x="56" y="418" font-size="17" fill="#1F2328">• 검증 완료 : Agent → Central 수집 구조와 dpkg 기반 표준 배포 아키텍처의 기술적 유효성 확인</text>
+                  <text x="56" y="454" font-size="17" fill="#434950">• 현행 한계 : 기존 Zabbix와의 이중 운영 부담 및 사내 적용 기준 미정으로 일부 서비스 테스트 단계 유지</text>
+                  <text x="56" y="490" font-size="17" font-weight="700" fill="#4E447A">• 고도화 방향 : 향후 K8s 환경 확장과 연계해 기존 모니터링 체계와 통합 운영할 수 있는 방향으로 고도화</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="inspector-bar">
+            <span class="inspector-badge">노드 설명</span>
+            <p class="inspector-text" data-default-desc="ELK 8.19 Rolling Upgrade(20대, 일 600GB)와 Prometheus Agent·dpkg 기반 Application Metric PoC를 전환해 확인하세요.">
+              ELK 8.19 Rolling Upgrade(20대, 일 600GB)와 Prometheus Agent·dpkg 기반 Application Metric PoC를 전환해 확인하세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 35%: 1:1 Resume Content -->
+        <aside class="resume-panel">
+          <div class="panel-heading-box">
+            <h2 class="project-main-title">ELK Stack 운영·업그레이드 및 Prometheus 도입 PoC</h2>
+            <p class="project-meta-text">ELK 2024.03-현재(보조 담당) / Prometheus 2026.02-현재(주 담당)</p>
+            <div class="stack-badges">
+              <span class="stack-badge">ELK (7.17→8.19)</span>
+              <span class="stack-badge">File/Winlog/Auditbeat</span>
+              <span class="stack-badge">Prometheus (Agent)</span>
+              <span class="stack-badge">dpkg</span>
+            </div>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">1. 배경 및 목적</h3>
+            <ul class="resume-bullets">
+              <li>ELK Stack(7.17) 보안 대응·버전 유지보수 업그레이드 및 신규 로그 수집 정책 정리·적재 추적</li>
+              <li>Zabbix(OS/인프라 중심)로 수집이 어려운 Application Metric 보완을 위해 Prometheus 검토</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">2. 설계 및 실행</h3>
+            <ul class="resume-bullets">
+              <li>테스트 환경 Deprecation 점검·HTTPS 전환 검증 후 운영 3개 클러스터(총 20대) Rolling Upgrade 수행</li>
+              <li>ES API로 Index별 Shard·Document 수집량 주기 추적 및 Policy 협의 후 Beats 설정 반영</li>
+              <li>리소스 부담 완화를 위한 Prometheus Agent → Central 구조 및 dpkg 표준 배포 설계(Nextcloud, BIND, Squid)</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">3. 성과</h3>
+            <ul class="resume-bullets">
+              <li>운영 ELK 3개 클러스터(20대) 서비스 영향 최소화 상태에서 <strong>8.19 전환 완료</strong></li>
+              <li><strong>일 평균 600GB, 3,000개 인덱스</strong> 규모 로그 수집 환경 안정 유지 및 신규 요청 대응</li>
+              <li>dpkg 기반 표준 배포 구조 및 Application 레벨 지표 수집 가능성 확인</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h3 class="resume-block-title">4. 회고</h3>
+            <div class="retro-surface">
+              <ul class="resume-bullets">
+                <li>보조 참여로 초기 사이징·ILM 설계는 제한적이었으나 Rolling Upgrade와 Shard 추적으로 대용량 로그 운영 포인트 파악</li>
+                <li>Prometheus는 Zabbix 이중 운영 부담·기준 미정으로 테스트 단계이며, 향후 K8s 확장과 연계해 통합 고도화 필요</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PROFILE EDIT MODAL ==================== -->
+  <div class="modal-overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-dialog">
+      <h2 class="modal-title" id="modalHeading">프로필 정보 편집</h2>
+      <div class="form-row">
+        <label for="inpName">이름</label>
+        <input type="text" id="inpName" placeholder="홍길동" />
+      </div>
+      <div class="form-row">
+        <label for="inpRole">직무 / 역할</label>
+        <input type="text" id="inpRole" placeholder="System & Platform Engineer" />
+      </div>
+      <div class="form-row">
+        <label for="inpEmail">이메일</label>
+        <input type="text" id="inpEmail" placeholder="email@example.com" />
+      </div>
+      <div class="form-row">
+        <label for="inpLink">GitHub / 링크</label>
+        <input type="text" id="inpLink" placeholder="github.com/username" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ctrl" id="btnCloseModal">취소</button>
+        <button type="button" class="btn-ctrl btn-dark" id="btnSaveProfile">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PURE VANILLA JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Main Tab Switching */
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-tab-btn]'));
+      var tabPanels = Array.prototype.slice.call(document.querySelectorAll('[data-tab-panel]'));
+      var jumpElements = Array.prototype.slice.call(document.querySelectorAll('[data-jump-tab]'));
+      var currentTab = 0;
+
+      function activateMainTab(index) {
+        var idx = Number(index);
+        if (isNaN(idx) || idx < 0 || idx >= tabButtons.length) idx = 0;
+        currentTab = idx;
+
+        tabButtons.forEach(function (btn, i) {
+          btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+
+        tabPanels.forEach(function (panel, i) {
+          if (i === idx) {
+            panel.classList.add('active');
+          } else {
+            panel.classList.remove('active');
+          }
+        });
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateMainTab(btn.getAttribute('data-tab-btn'));
+        });
+      });
+
+      jumpElements.forEach(function (el) {
+        el.addEventListener('click', function () {
+          activateMainTab(el.getAttribute('data-jump-tab'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* 2. Sub-Tab Switching & Node Description Bar per Canvas Card */
+      var canvasCards = Array.prototype.slice.call(document.querySelectorAll('.canvas-card'));
+
+      canvasCards.forEach(function (card) {
+        var subBtns = Array.prototype.slice.call(card.querySelectorAll('[data-subtab]'));
+        var subPanes = Array.prototype.slice.call(card.querySelectorAll('.subdiagram-pane'));
+        var inspectorText = card.querySelector('.inspector-text');
+
+        subBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-subtab');
+            subBtns.forEach(function (b) {
+              b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+            });
+            subPanes.forEach(function (pane) {
+              if (pane.id === targetId) {
+                pane.classList.add('active');
+              } else {
+                pane.classList.remove('active');
+              }
+            });
+            if (inspectorText) {
+              inspectorText.textContent = inspectorText.getAttribute('data-default-desc');
+            }
+          });
+        });
+
+        var nodes = Array.prototype.slice.call(card.querySelectorAll('.flow-node[data-desc]'));
+        nodes.forEach(function (node) {
+          function showDesc() {
+            if (inspectorText) {
+              inspectorText.textContent = node.getAttribute('data-desc');
+            }
+          }
+          node.addEventListener('mouseenter', showDesc);
+          node.addEventListener('click', showDesc);
+        });
+      });
+
+      /* 3. Expand / Collapse Flowchart Width */
+      var expandButtons = Array.prototype.slice.call(document.querySelectorAll('[data-expand-btn]'));
+      expandButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var grid = btn.closest('.workspace-grid');
+          if (!grid) return;
+          var expanded = grid.classList.toggle('is-expanded');
+          btn.textContent = expanded ? '기본 분할 보기' : '다이어그램 확대';
+        });
+      });
+
+      /* 4. Profile Edit Modal with localStorage */
+      var modal = document.getElementById('profileModal');
+      var profileDisplay = document.getElementById('profileDisplay');
+      var inpName = document.getElementById('inpName');
+      var inpRole = document.getElementById('inpRole');
+      var inpEmail = document.getElementById('inpEmail');
+      var inpLink = document.getElementById('inpLink');
+
+      var profileData = {
+        name: '홍길동',
+        role: 'System & Platform Engineer',
+        email: 'email@example.com',
+        link: 'github.com/username'
+      };
+
+      function renderProfile() {
+        var parts = [profileData.name, profileData.role, profileData.email, profileData.link].filter(Boolean);
+        profileDisplay.textContent = parts.join(' · ');
+      }
+
+      try {
+        var saved = JSON.parse(localStorage.getItem('eng_portfolio_profile_16px') || 'null');
+        if (saved && typeof saved === 'object') {
+          profileData.name = saved.name || profileData.name;
+          profileData.role = saved.role || profileData.role;
+          profileData.email = saved.email || profileData.email;
+          profileData.link = saved.link || profileData.link;
+          renderProfile();
+        }
+      } catch (e) {}
+
+      document.getElementById('btnOpenProfile').addEventListener('click', function () {
+        inpName.value = profileData.name;
+        inpRole.value = profileData.role;
+        inpEmail.value = profileData.email;
+        inpLink.value = profileData.link;
+        modal.classList.add('open');
+        inpName.focus();
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('btnSaveProfile').addEventListener('click', function () {
+        profileData.name = inpName.value.trim() || '홍길동';
+        profileData.role = inpRole.value.trim() || 'System & Platform Engineer';
+        profileData.email = inpEmail.value.trim() || 'email@example.com';
+        profileData.link = inpLink.value.trim() || 'github.com/username';
+        renderProfile();
+        try {
+          localStorage.setItem('eng_portfolio_profile_16px', JSON.stringify(profileData));
+        } catch (e) {}
+        closeModal();
+      });
+
+      /* Keyboard Shortcuts */
+      document.addEventListener('keydown', function (e) {
+        if (modal.classList.contains('open')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowRight') {
+          activateMainTab((currentTab + 1) % tabButtons.length);
+        } else if (e.key === 'ArrowLeft') {
+          activateMainTab((currentTab - 1 + tabButtons.length) % tabButtons.length);
+        }
+      });
+
+      /* 5. Print / PDF */
+      document.getElementById('btnPrintPdf').addEventListener('click', function () {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

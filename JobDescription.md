@@ -1,4 +1,4 @@
-- 플랫폼실 시스템엔지니어링팀 팀원
+- 펄어비스 플랫폼실 시스템엔지니어링팀 팀원
 - Metric·Log 수집 모니터링 및 알람 제공 (Zabbix, Grafana 중심 / ELK 운영 지원·Prometheus PoC)
     - 4개국 IDC 및 Azure VM 포함 약 3,000대 규모 장비 메트릭 수집·알람 표준화
     - ELK Stack 업그레이드·수집 Policy 운영 지원 및 Application Metric 수집용 Prometheus PoC
