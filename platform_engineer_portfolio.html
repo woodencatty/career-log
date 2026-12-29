@@ -713,10 +713,6 @@
           안정욱 · System &amp; Platform Engineer · woodencatty@gmail.com
         </p>
       </div>
-
-      <div class="header-actions">
-        <button type="button" class="btn-ctrl btn-dark" id="btnPrintPdf">PDF / 인쇄</button>
-      </div>
     </header>
 
     <!-- ==================== MAIN TABS (5 TABS) ==================== -->
@@ -2026,27 +2022,6 @@
         }
       } catch (e) {}
 
-      function closeModal() {
-        modal.classList.remove('open');
-      }
-
-      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
-
-      document.getElementById('btnSaveProfile').addEventListener('click', function () {
-        profileData.name = inpName.value.trim() || '안정욱';
-        profileData.role = inpRole.value.trim() || 'System & Platform Engineer';
-        profileData.email = inpEmail.value.trim() || 'woodencatty@gmail.com';
-        profileData.link = inpLink.value.trim() || '';
-        renderProfile();
-        try {
-          localStorage.setItem('eng_portfolio_profile_16px', JSON.stringify(profileData));
-        } catch (e) {}
-        closeModal();
-      });
-
       /* Keyboard Shortcuts */
       document.addEventListener('keydown', function (e) {
         if (modal.classList.contains('open')) {
@@ -2061,11 +2036,6 @@
         } else if (e.key === 'ArrowLeft') {
           activateMainTab((currentTab - 1 + tabButtons.length) % tabButtons.length);
         }
-      });
-
-      /* 5. Print / PDF */
-      document.getElementById('btnPrintPdf').addEventListener('click', function () {
-        window.print();
       });
     })();
   </script>
