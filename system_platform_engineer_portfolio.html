@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Infrastructure &amp; Platform Engineering Portfolio</title>
+  <title>Platform Engineering Portfolio</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & STRICT 16PX+ (12PT+) TYPOGRAPHY SYSTEM
@@ -710,12 +710,11 @@
       <div class="brand-group">
         <h1 class="portfolio-title">Infrastructure &amp; Platform Engineering Portfolio</h1>
         <p class="profile-meta-line" id="profileDisplay">
-          홍길동 · System &amp; Platform Engineer · email@example.com · github.com/username
+          안정욱 · System &amp; Platform Engineer · woodencatty@gmail.com
         </p>
       </div>
 
       <div class="header-actions">
-        <button type="button" class="btn-ctrl" id="btnOpenProfile">프로필 편집</button>
         <button type="button" class="btn-ctrl btn-dark" id="btnPrintPdf">PDF / 인쇄</button>
       </div>
     </header>
@@ -1904,33 +1903,6 @@
     </section>
   </div>
 
-  <!-- ==================== PROFILE EDIT MODAL ==================== -->
-  <div class="modal-overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-    <div class="modal-dialog">
-      <h2 class="modal-title" id="modalHeading">프로필 정보 편집</h2>
-      <div class="form-row">
-        <label for="inpName">이름</label>
-        <input type="text" id="inpName" placeholder="홍길동" />
-      </div>
-      <div class="form-row">
-        <label for="inpRole">직무 / 역할</label>
-        <input type="text" id="inpRole" placeholder="System & Platform Engineer" />
-      </div>
-      <div class="form-row">
-        <label for="inpEmail">이메일</label>
-        <input type="text" id="inpEmail" placeholder="email@example.com" />
-      </div>
-      <div class="form-row">
-        <label for="inpLink">GitHub / 링크</label>
-        <input type="text" id="inpLink" placeholder="github.com/username" />
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-ctrl" id="btnCloseModal">취소</button>
-        <button type="button" class="btn-ctrl btn-dark" id="btnSaveProfile">저장</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== PURE VANILLA JAVASCRIPT ==================== -->
   <script>
     (function () {
@@ -2032,10 +2004,10 @@
       var inpLink = document.getElementById('inpLink');
 
       var profileData = {
-        name: '홍길동',
+        name: '안정욱',
         role: 'System & Platform Engineer',
-        email: 'email@example.com',
-        link: 'github.com/username'
+        email: 'woodencatty@gmail.com',
+        link: ''
       };
 
       function renderProfile() {
@@ -2054,15 +2026,6 @@
         }
       } catch (e) {}
 
-      document.getElementById('btnOpenProfile').addEventListener('click', function () {
-        inpName.value = profileData.name;
-        inpRole.value = profileData.role;
-        inpEmail.value = profileData.email;
-        inpLink.value = profileData.link;
-        modal.classList.add('open');
-        inpName.focus();
-      });
-
       function closeModal() {
         modal.classList.remove('open');
       }
@@ -2073,10 +2036,10 @@
       });
 
       document.getElementById('btnSaveProfile').addEventListener('click', function () {
-        profileData.name = inpName.value.trim() || '홍길동';
+        profileData.name = inpName.value.trim() || '안정욱';
         profileData.role = inpRole.value.trim() || 'System & Platform Engineer';
-        profileData.email = inpEmail.value.trim() || 'email@example.com';
-        profileData.link = inpLink.value.trim() || 'github.com/username';
+        profileData.email = inpEmail.value.trim() || 'woodencatty@gmail.com';
+        profileData.link = inpLink.value.trim() || '';
         renderProfile();
         try {
           localStorage.setItem('eng_portfolio_profile_16px', JSON.stringify(profileData));
