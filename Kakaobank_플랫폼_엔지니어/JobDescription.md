@@ -1,10 +1,9 @@
 - 플랫폼실 시스템엔지니어링팀 팀원
-- Metric·Log 수집 모니터링 및 알람 제공 (Zabbix, Grafana 중심 / ELK 운영 지원·Prometheus PoC)
-    - 4개국 IDC 및 Azure VM 포함 약 3,000대 규모 장비 메트릭 수집·알람 표준화
-    - ELK Stack 업그레이드·수집 Policy 운영 지원 및 Application Metric 수집용 Prometheus PoC
-- Kubernetes 클러스터 및 컨테이너 서비스 제공
-    - 관리·서비스 클러스터 분리 아키텍처(Cilium, ArgoCD, Vault) 설계
-    - AI MCP를 통해 작성된 Custom Image를 배포 / 서비스할 수 있도록 자동화
-- 시스템 업무 자동화(FastAPI 활용, 자동화 웹 콘솔 개발)
-    - 인증서 발급/갱신 자동화, H/W장비상태수집 및 재고관리 자동화
-    - 그 외 도메인 등록, CDN Purge 등 BAU성 업무 자동화
+- Metric·Log 관찰가능성 및 알람 체계 운영 (Zabbix·Grafana·ELK·Prometheus·Coroot)
+    - 글로벌 19개 Proxy·3,100여 대(47만 Item) Zabbix 수집·알람 표준화 및 8.0 LTS·FastAPI 규칙 엔진 재설계
+    - ELK 8.19 업그레이드·수집 Policy 운영 지원 및 App Metric용 Prometheus PoC
+- 폐쇄망 Kubernetes 플랫폼 구축·운영
+    - 관리·서비스 클러스터 분리(Cilium eBPF·Hubble, ArgoCD GitOps, Vault·ESO, Coroot)
+    - AI MCP 기반 앱을 승인 기반 GitOps로 배포·서비스하는 반자동화 환경 구축
+- 시스템 업무 자동화 (FastAPI 웹 콘솔 개발)
+    - 멀티 VM 프로비저닝, 인증서 발급/갱신, H/W 상태·재고, 도메인·CDN Purge 등 BAU 자동화

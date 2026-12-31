@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biz-GitLab 이후 배포 제안</title>
+<style>
+:root{--ink:#1b2230;--mute:#5b6575;--faint:#98a1af;--line:#d5dae2;--blue:#1f5fbf;--green:#23794a;--orange:#b5560b;--red:#b3261e;--soft:#f6f7f9;
+--mono:"JetBrains Mono","D2Coding","Consolas","SFMono-Regular",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#e7eaee;color:var(--ink);
+font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+body{word-break:keep-all;overflow-wrap:break-word}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;
+display:grid;grid-template-rows:88px 952px 40px;box-shadow:0 0 0 1px #cfd4db}
+header{display:flex;align-items:center;padding:0 32px 0 36px;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;gap:3px;flex:none;margin-right:20px}
+.brand .t{font-size:21px;font-weight:700;letter-spacing:-.2px}
+.brand .s{font-size:12.5px;color:var(--mute);font-family:var(--mono)}
+nav{display:flex;gap:2px;margin-left:auto}
+nav button{border:1px solid transparent;background:none;padding:7px 9px;font:inherit;font-size:14px;color:var(--mute);
+cursor:pointer;border-radius:3px;display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+nav button .n{font-family:var(--mono);font-size:12px;color:var(--faint)}
+nav button:hover{color:var(--ink);background:var(--soft)}
+nav button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+nav button.on .n{color:var(--ink)}
+nav button.disc{margin-left:12px;position:relative}
+nav button.disc:before{content:"";position:absolute;left:-8px;top:7px;bottom:7px;border-left:1px solid var(--line)}
+main{display:grid;grid-template-columns:1270px 650px;min-height:0}
+/* 커스텀 화면: 오른쪽 칼럼을 좁히고 편집 캔버스를 약 20% 넓힘 (1226px → 1470px) */
+main.wide{grid-template-columns:1514px 406px}
+main.wide aside{padding:22px 24px 16px 22px;gap:11px}
+main.wide aside h2{font-size:21px}
+main.wide .lead{font-size:14px;line-height:1.55}
+main.wide .sec{font-size:12px;margin-top:0}
+main.wide .ctrl button{font-size:13.5px;padding:6px 10px}
+main.wide .fm{grid-template-columns:38px 1fr 38px 1fr;gap:6px 8px}
+main.wide .cu-note{font-size:13px}
+main.wide .cu-sum{font-size:12.5px;max-height:320px}
+#diagram{padding:22px 14px 18px 30px;min-height:0;position:relative;overflow:hidden}
+#diagram svg{width:100%;height:100%;display:block}
+#diagram .apxf svg,#diagram .cfig svg,#diagram .cu-cv svg{height:auto}
+aside{border-left:1px solid var(--line);padding:30px 38px 22px 34px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.kick{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.3px;display:flex;align-items:center}
+.mode{display:inline-block;font-size:12px;border:1px solid currentColor;padding:1px 7px;border-radius:2px;margin-right:10px;font-weight:600}
+.mode.ex{color:var(--mute)}.mode.dc{color:var(--orange)}.mode.ap{color:var(--blue)}
+aside h2{font-size:27px;line-height:1.3;font-weight:700;letter-spacing:-.4px}
+.lead{font-size:16.5px;line-height:1.65;color:#2d3442}
+.sec{font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:4px}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:9px}
+ul.pts li{font-size:15px;line-height:1.55;padding-left:16px;position:relative}
+ul.pts li:before{content:"";position:absolute;left:2px;top:10px;width:6px;height:1.5px;background:var(--ink)}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);border:1px solid #e3e6eb;padding:0 4px;border-radius:2px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl button{font:inherit;font-size:14.5px;padding:8px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:3px;cursor:pointer}
+.ctrl button:hover{background:var(--soft)}
+.ctrl button.pri{background:var(--ink);color:#fff}
+.ctrl button.sm{font-size:13.5px;padding:6px 11px}
+.stepbox{border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;font-size:15px;line-height:1.6}
+.stepbox b{display:block;font-size:15.5px;margin-bottom:4px}
+.stepbox.or{border-left-color:var(--orange)}
+.mx .stepbox{font-size:15.5px;padding:13px 18px}
+footer{border-top:1px solid var(--line);display:flex;align-items:center;padding:0 36px;font-size:12.5px;color:var(--mute);gap:22px}
+footer .r{margin-left:auto;font-family:var(--mono)}
+kbd{font-family:var(--mono);font-size:11.5px;border:1px solid #c5cbd4;border-bottom-width:2px;border-radius:3px;padding:0 5px;background:#fff;color:var(--ink)}
+/* 표 */
+.mx{width:100%;height:100%;display:flex;flex-direction:column;gap:16px}
+.mx h3{font-size:16px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.mx h3 span{font-size:12.5px;color:var(--mute);font-weight:400;font-family:var(--mono)}
+table.vt{width:100%;border-collapse:collapse;font-size:14.5px}
+table.vt th{text-align:left;font-size:13.5px;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--ink);padding:8px 12px}
+table.vt td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top;line-height:1.5}
+table.vt td.k{font-weight:700;font-size:14px;white-space:nowrap}
+table.vt td.hl{background:#f6f8fc}
+table.yt td{padding:7px 12px}
+.tg{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:2px;border:1px solid currentColor;margin-right:5px;line-height:1.6;white-space:nowrap}
+.tg.a{color:var(--green)}.tg.h{color:var(--orange)}
+/* 커스텀 편집기 */
+.cu{display:flex;flex-direction:column;gap:9px}
+.cu-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.cu-bar .lb{font-size:12.5px;color:var(--mute);font-family:var(--mono);margin-right:2px}
+.cu-bar .sp{width:12px}
+.cu-bar button{font:inherit;font-size:13.5px;padding:5px 11px;border:1px solid #c5cbd4;background:#fff;border-radius:3px;cursor:pointer;color:var(--ink)}
+.cu-bar button:hover{border-color:var(--ink)}
+.cu-bar button.act{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cu-pal button.on{border-color:var(--blue);background:#eef3fb;color:var(--blue);font-weight:600}
+.cu-pal button.off{color:var(--faint);text-decoration:line-through}
+.cu-help{font-size:12.5px;color:var(--mute)}
+.cu-cv{border:1px solid var(--line);background:#fcfcfd}
+.cu-cv svg{display:block;width:100%;touch-action:none;user-select:none}
+.cu-cv .node{cursor:grab}
+.cu-cv .node.draw{cursor:crosshair}
+.cu-cv .edge{cursor:pointer}
+.fm{display:grid;grid-template-columns:54px 1fr 54px 1fr;gap:7px 10px;align-items:center;font-size:13.5px}
+.fm .w{grid-column:2 / 5}
+.fm label{color:var(--mute);font-size:12.5px}
+.fm input[type=text],.fm select{font:inherit;font-size:13.5px;padding:5px 7px;border:1px solid #c5cbd4;border-radius:3px;width:100%;background:#fff;color:var(--ink)}
+.fm input[type=range]{width:100%}
+.cu-note{font-size:14px;color:var(--mute);line-height:1.55}
+.cu-sum{display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.45;max-height:390px;overflow:auto}
+.cu-sum div{padding-left:12px;position:relative}
+.cu-sum div:before{content:"";position:absolute;left:0;top:9px;width:6px;height:1.5px;background:var(--ink)}
+</style>
+</head>
+<body>
+<div id="stage">
+<header>
+  <div class="brand"><div class="t">Biz-GitLab 이후 배포 흐름</div><div class="s">제안 자료 · Dive → LaunchPad(MCP) → Biz-GitLab → Harbor · MGMT GitLab → ArgoCD</div></div>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <section id="diagram"></section>
+  <aside id="side"></aside>
+</main>
+<footer>
+  <span><kbd>1</kbd>–<kbd>6</kbd> 화면 이동</span><span><kbd>←</kbd> <kbd>→</kbd> 이전/다음</span><span><kbd>F</kbd> 전체화면</span><span>커스텀 구성은 이 브라우저에 저장됩니다</span>
+  <span class="r" id="pg"></span>
+</footer>
+</div>
+<script>
+'use strict';
+const C={ink:'#1b2230',mute:'#5b6575',line:'#9aa3b2',faint:'#d5dae2',blue:'#1f5fbf',green:'#23794a',orange:'#b5560b',red:'#b3261e',purple:'#5b3fa0',gray:'#8a93a3'};
+const F={ink:'#f6f7f9',blue:'#eef3fb',green:'#ebf5ef',orange:'#fdf2e8',red:'#fbeceb',purple:'#f3effa',gray:'#f5f6f8',line:'#fff'};
+const MONO='JetBrains Mono,D2Coding,Consolas,monospace';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>esc(s).replace(/"/g,'&quot;');
+const tw=(s,z)=>{let w=0;for(const ch of String(s)){const c=ch.codePointAt(0);w+=c>0x2e80?z*1.0:(c<128?z*0.61:z*0.9);}return w;};
+function svg(inner){
+  const mk=['ink','blue','green','orange','red','gray','purple'].map(k=>`<marker id="a-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C[k]}"/></marker>`).join('');
+  return `<svg viewBox="0 0 1240 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,Noto Sans KR,Malgun Gothic,sans-serif"><defs>${mk}</defs>${inner}</svg>`;
+}
+const svgH=(inner,h)=>svg(inner).replace('viewBox="0 0 1240 900"',`viewBox="0 0 1240 ${h}"`);
+function R(x,y,w,h,o={}){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??4}" fill="${o.fill??'#fff'}" stroke="${o.stroke??C.line}" stroke-width="${o.sw??1.2}"${o.dash?` stroke-dasharray="${o.dash}"`:''}${o.op!=null?` opacity="${o.op}"`:''}/>`;}
+function T(x,y,s,o={}){return `<text x="${x}" y="${y}" font-size="${o.size??14}" font-weight="${o.w??400}" fill="${o.fill??C.ink}" text-anchor="${o.a??'start'}"${o.mono?` font-family="${MONO}"`:''}${o.op!=null?` opacity="${o.op}"`:''}>${esc(s)}</text>`;}
+function B(x,y,w,h,title,lines=[],o={}){
+  const col=o.c?C[o.c]:C.line,fill=o.f??(o.c?F[o.c]:'#fff'),cx=o.center?x+w/2:x+14,a=o.center?'middle':'start';
+  let s=R(x,y,w,h,{fill,stroke:col,sw:o.sw??1.3,dash:o.dash,op:o.op});
+  const ty=y+(o.ty??25);
+  if(title)s+=T(cx,ty,title,{size:o.ts??15,w:700,fill:o.c?C[o.c]:C.ink,a});
+  lines.forEach((l,i)=>{s+=T(cx,ty+(title?(o.lh0??22):0)+i*(o.lh??19),l,{size:o.ls??13,mono:o.mono!==false,fill:o.lc??C.ink,a});});
+  return s;
+}
+function A(p,c='ink',o={}){return `<path d="M${p.map(q=>q.join(',')).join(' L')}" fill="none" stroke="${C[c]}" stroke-width="${o.w??2}"${o.dash?` stroke-dasharray="${o.dash}"`:''} marker-end="url(#a-${c})"${o.both?` marker-start="url(#a-${c})"`:''}${o.op!=null?` opacity="${o.op}"`:''}/>`;}
+function L(p,c='line',o={}){return `<path d="M${p.map(q=>q.join(',')).join(' L')}" fill="none" stroke="${C[c]}" stroke-width="${o.w??1.4}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;}
+function P(x,y,s,c='ink',o={}){const z=o.size??12.5,w=tw(s,z)*1.05+18,h=z+11,lx=o.left?x:x-w/2;
+  return R(lx,y-h/2,w,h,{fill:'#fff',stroke:C[c],r:3,sw:1})+T(lx+w/2,y+z*0.36,s,{size:z,fill:C[c],a:'middle',mono:o.mono!==false,w:500});}
+function S(x,y,n,c='ink'){return `<circle cx="${x}" cy="${y}" r="12" fill="${C[c]}"/>`+T(x,y+4.5,n,{size:13,w:700,fill:'#fff',a:'middle'});}
+function CH(x,y,s,c='ink',o={}){const z=o.size??12.5,w=tw(s,z)+16;return {w,s:R(x,y,w,24,{fill:o.fill??'#fff',stroke:C[c],r:3,sw:1})+T(x+8,y+16.5,s,{size:z,mono:true,fill:C[c]})};}
+function chips(x,y,maxX,list,c){let s='',cx=x,cy=y;list.forEach(t=>{const k=CH(cx,cy,t,c);if(cx+k.w>maxX&&cx>x){cx=x;cy+=32;}const k2=CH(cx,cy,t,c);s+=k2.s;cx+=k2.w+8;});return s;}
+function SW(x,y,it){const c=it[0],k=it[1];
+  if(k==='box')return R(x+4,y-8,22,16,{fill:F[c],stroke:C[c],r:2,sw:1.4});
+  return A([[x,y],[x+28,y]],c,{w:2,dash:k==='dash'?'5 3':null});}
+function LEG(x,y,items){let s='',cx=x+50;const parts=[];
+  items.forEach(it=>{parts.push([cx,it]);cx+=40+tw(it[2],12)+24;});
+  s+=R(x,y,cx-x-14,30,{fill:'#fff',stroke:C.faint,sw:1.2})+T(x+12,y+19.5,'범례',{size:12,w:700,fill:C.mute});
+  parts.forEach(([px,it])=>{s+=SW(px,y+15,it)+T(px+38,y+19.5,it[2],{size:12});});
+  return s;}
+
+/* ============ 4. 흐름 (설명 화면) ============ */
+function vFlow(){
+  let s='';
+  const top=[['사용자',['채팅으로 요청','(예) FastAPI 서비스 만들어줘']],['Dive',['AI Chat 사이트','MCP tool 호출']],['LaunchPad',['MCP 서버','배포 요청 접수']],['Biz-GitLab',['앱 소스 저장소','repo 생성 · 코드 push']]];
+  top.forEach((t,i)=>{s+=B(30+i*315,44,230,110,t[0],t[1],{ls:12.5,ts:16});});
+  [[260,345],[575,660],[890,975]].forEach((p,i)=>{s+=A([[p[0],99],[p[1]-2,99]],'ink',{w:1.8})+S((p[0]+p[1])/2,99,String(i+1),'ink');});
+
+  s+=B(30,200,270,100,'결과 회신',['URL · 상태를 Dive로','LaunchPad가 조회해 표시'],{c:'orange',dash:'7 5',ls:12.5});
+  s+=A([[130,198],[130,156]],'orange',{dash:'6 4',w:1.8});
+
+  s+=R(30,340,410,258,{fill:'#fffaf4',stroke:C.orange,dash:'7 5',sw:1.6});
+  s+=T(50,370,'핵심 쟁점',{size:16,w:700,fill:C.orange});
+  s+=T(50,402,'Biz-GitLab의 코드(또는 코드로 만든 이미지)를',{size:14.5,w:600})+T(50,426,'클러스터까지 어떻게 전달하나',{size:14.5,w:600});
+  s+=T(50,466,'· 제안: 코드를 이미지로 만들어 전달',{size:13})
+    +T(50,490,'· YAML(IP · ACL · Image · Pod 구성)을 누가 쓰고',{size:13})
+    +T(50,510,'  사람이 넣을지 자동으로 넣을지 함께 정리',{size:13})
+    +T(50,536,'· ArgoCD는 MGMT GitLab을 바라봄 (확정)',{size:13,fill:C.mute})
+    +T(50,560,'· 서비스는 서비스별 전용 VIP로 노출 (확정)',{size:13,fill:C.mute});
+
+  s+=A([[1010,156],[1010,330],[470,330],[470,596]],'orange',{dash:'7 4',w:2.2});
+  s+=P(740,330,'MGMT GitLab에 새 버전을 누가 알리나','orange',{size:13});
+  s+=chips(580,352,1000,['제안 · Biz-GitLab CI'],'orange');
+  s+=A([[1150,156],[1150,596]],'orange',{dash:'7 4',w:2.2});
+  const qb='클러스터는 이미지를 어디서 받나',qw=tw(qb,13)*1.05+18;
+  s+=P(1134-qw,420,qb,'orange',{left:true,size:13});
+  s+=chips(780,446,1134,['제안 · Harbor에서 pull'],'orange');
+
+  s+=B(345,600,230,140,'MGMT GitLab',['ArgoCD가 바라보는 저장소','배포 정의(YAML)가 놓임'],{c:'blue',ls:12.5});
+  s+=B(660,600,230,140,'ArgoCD',['MGMT GitLab을 바라봄','기본 전제 · 변경을 반영'],{c:'blue',ls:12.5});
+  s+=B(975,600,230,140,'클러스터',['서비스 실행','서비스별 전용 VIP (확정)'],{c:'blue',ls:12.5});
+  s+=A([[658,670],[577,670]],'blue',{w:1.8})+P(617,648,'바라봄','blue');
+  s+=A([[892,670],[973,670]],'blue',{w:1.8})+P(932,648,'배포','blue');
+  s+=LEG(30,846,[['gray','box','확정 · Biz 쪽'],['blue','box','확정 · MGMT / 클러스터 쪽'],['orange','box','제안에서 다룰 부분']]);
+  return svg(s);
+}
+
+/* ============ 5. 제안 (이미지 전달 · CI가 태그를 적는다) ============ */
+function propSvg(){
+  let s='';
+  s+=B(30,10,300,130,'Biz-GitLab',['앱 코드 · Dockerfile','.gitlab-ci.yml (플랫폼 템플릿)','push → pipeline 시작'],{ls:12.5});
+  s+=B(930,10,280,130,'Harbor',['registry.pearldev.io','서비스 이미지 저장소'],{c:'blue',ls:12.5});
+  s+=R(730,195,480,245,{fill:'#fff',stroke:C.ink,sw:1.6})+T(750,222,'대상 클러스터',{size:15,w:700})+T(1190,222,'서비스별 전용 VIP (확정)',{size:12.5,fill:C.mute,a:'end',mono:true});
+  s+=B(750,280,440,145,'앱 네임스페이스 <app>',[],{c:'green'});
+  s+=chips(768,318,1180,['Deployment','Service','Ingress','서비스 VIP','Pod × N'],'green');
+  s+=T(768,408,'이미지는 노드가 저장소에서 가져옴',{size:12.5,fill:C.mute});
+  s+=B(380,215,260,140,'ArgoCD',['MGMT GitLab을 바라봄','polling 3분 · webhook 가능'],{c:'blue',ls:12.5});
+  s+=B(30,480,300,100,'LaunchPad',['repo 생성 · 배포 정의 생성(1회)','진행 상태 조회 (읽기 전용)'],{ls:12.5});
+  s+=B(470,480,320,100,'Dive',['AI Chat 사이트','진행 상태 · URL을 채팅에 표시'],{ls:12.5});
+  s+=B(930,480,280,100,'사용자',['채팅으로 요청','서비스 URL로 접속'],{ls:12.5});
+  s+=A([[332,530],[468,530]],'ink',{both:true,w:1.6})+P(400,507,'MCP','ink');
+  s+=A([[792,530],[928,530]],'ink',{both:true,w:1.6})+P(860,507,'채팅','ink');
+  s+=A([[1070,478],[1070,442]],'ink',{w:1.8})+P(1090,462,'서비스 URL','ink',{left:true});
+  s+=A([[642,285],[728,285]],'blue',{w:1.8})+P(685,259,'apply','blue');
+  s+=A([[1070,142],[1070,193]],'green',{w:1.8})+P(1090,167,'pull','green',{left:true});
+  s+=A([[510,357],[510,420],[300,420],[300,478]],'gray',{dash:'5 4'})+P(430,420,'상태 조회','gray');
+  s+=A([[30,530],[14,530],[14,75],[28,75]],'ink',{w:1.6});
+  s+=P(24,445,'repo · push','gray',{left:true});
+  s+=LEG(30,598,[['gray','box','Biz 쪽 · 기존'],['blue','box','MGMT · 클러스터 쪽'],['orange','box','새로 필요 · 확인 필요'],['orange','dash','새로 생기는 연결']]);
+
+  s+=B(470,10,320,130,'Biz Runner · 빌드',['docker(또는 podman) 필요','build → push → 태그 commit'],{c:'orange',dash:'7 5',ls:12.5})+CH(738,18,'신규','orange',{size:12}).s;
+  s+=B(30,215,260,140,'MGMT GitLab',['ArgoCD가 바라보는 저장소','deploy/<app>/values.yaml','image tag 갱신 대상'],{c:'blue',ls:12.5});
+  s+=A([[330,75],[468,75]],'ink')+S(400,75,'1')+P(400,50,'pipeline','ink');
+  s+=A([[790,75],[928,75]],'ink')+S(860,75,'2')+P(860,50,'이미지 push','ink');
+  s+=A([[560,142],[560,180],[160,180],[160,213]],'orange',{dash:'6 4',w:2})+S(430,180,'3','orange')+P(290,160,'태그 commit · MGMT 쓰기 토큰','orange');
+  s+=A([[378,285],[292,285]],'blue',{w:1.8})+S(335,285,'4','blue')+P(335,259,'바라봄','blue');
+  s+=S(685,285,'5','blue');
+  s+=S(1070,167,'6','green');
+  s+=A([[180,478],[180,357]],'ink',{w:1.6})+P(200,390,'배포 정의 생성 (1회)','ink',{left:true});
+  s+=S(380,420,'7','gray');
+  return svgH(s,640);
+}
+
+/* ---- YAML: 누가 정하나 / 어떻게 넣나 ---- */
+const tg=(k,t)=>`<span class="tg ${k}">${t}</span>`;
+const YAML=[
+  ['IP (VIP · 도메인)','플랫폼이 풀에서 할당 (사용자는 고르지 않음)',tg('h','IP 신청')+'→ '+tg('a','LaunchPad가 YAML에 기입')],
+  ['ACL (네트워크 정책)','플랫폼 표준 정책 + 서비스가 요청한 항목',tg('h','요청 승인')+'→ '+tg('a','LaunchPad가 반영')],
+  ['Image (경로 · 태그)','빌드 결과 (사람이 정하지 않음)',tg('a','Biz CI가 MGMT GitLab에 태그 commit')],
+  ['Pod 구성 (replicas · CPU · port · env)','LaunchPad 템플릿 기본값 + 사용자가 준 값',tg('a','LaunchPad가 생성')+'변경은 '+tg('h','MR')]];
+function yamlPanel(){
+  const rows=YAML.map(r=>`<tr><td class="k">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('');
+  return `<div><h3>YAML은 누가 정하고 어떻게 넣나 <span>${tg('a','자동')}시스템이 넣음 · ${tg('h','사람')}사람(또는 AI)이 넣거나 승인함</span></h3>
+<table class="vt yt"><thead><tr><th style="width:250px">항목</th><th>내용은 누가 정하나</th><th style="width:430px">입력은 어떻게 하나</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+const vProp=()=>`<div class="mx" style="gap:10px"><div class="cfig">${propSvg()}</div>${yamlPanel()}</div>`;
+
+/* ============ 5. 커스텀 (자유 배치 편집기) ============ */
+const NW=210,NH=100,CW=1490,CHH=720,GRID=10,XOFF=125; // 캔버스를 넓히고(1240→1490) 기본 배치는 가운데로 XOFF만큼 옮김
+const ND={
+  U:{t:'사용자',l:['채팅으로 요청','서비스 URL로 접속']},
+  D:{t:'Dive',l:['AI Chat 사이트','진행 상태 · URL 표시']},
+  L:{t:'LaunchPad',l:['MCP 서버','repo · 배포 정의 생성']},
+  BG:{t:'Biz-GitLab',l:['앱 코드 · Dockerfile','push → pipeline']},
+  R:{t:'Biz Runner · 빌드',l:['docker 필요','build → push'],c:'orange',dash:1,tag:'신규'},
+  H:{t:'Harbor',l:['registry.pearldev.io','이미지 저장소'],c:'blue'},
+  M:{t:'MGMT GitLab',l:['ArgoCD가 바라보는 저장소','배포 정의(YAML)'],c:'blue'},
+  A:{t:'ArgoCD',l:['저장소 변경을 감시','클러스터에 반영'],c:'blue'},
+  C:{t:'대상 클러스터',l:['앱 네임스페이스 · Pod','서비스별 전용 VIP (확정)'],c:'green'},
+  J:{t:'클러스터 안 빌드 Job',l:['rootless BuildKit 등','clone → build → push'],c:'orange',dash:1,tag:'신규'},
+  W:{t:'MGMT Runner · 빌드',l:['MGMT GitLab 안에서','build → push'],c:'orange',dash:1,tag:'신규'}
+};
+const ORDER=['U','D','L','BG','R','W','H','M','A','C','J'];
+const P1={D:[10,30],L:[350,30],BG:[690,30],R:[1030,30],M:[690,210],H:[1030,210],A:[690,390],C:[690,570],U:[10,570],J:[350,210],W:[350,390]};
+// 간선: [출발, 도착, 라벨, 번호, 색, 점선, 양방향, 모양]
+const PRE={
+ 1:{on:'U D L BG R H M A C',pos:P1,edges:[
+   ['U','D','채팅','','ink',0,1,'vhv'],['D','L','MCP','','ink',0,1,'hvh'],['L','BG','repo · push','','ink',0,0,'hvh'],
+   ['BG','R','pipeline','1','ink',0,0,'hvh'],['R','H','이미지 push','2','ink',0,0,'vhv'],
+   ['R','M','태그 commit · MGMT 쓰기','3','orange',1,0,'hvh'],['L','M','배포 정의 생성 (1회)','','ink',0,0,'vhv'],
+   ['A','M','바라봄','4','blue',0,0,'vhv'],['A','C','apply','5','blue',0,0,'vhv'],['H','C','pull','6','green',0,0,'hvh',0.3],['U','C','서비스 URL','','ink',0,0,'hvh']]}
+};
+const ROUTES=[['auto','자동'],['hvh','가로-세로-가로'],['vhv','세로-가로-세로'],['straight','직선'],['left','왼쪽 우회'],['right','오른쪽 우회']];
+const COLORS=[['ink','검정'],['blue','파랑'],['green','초록'],['orange','주황'],['gray','회색']];
+const CUKEY='dive-launchpad-custom-v1';
+let CU=null,cuHist=[],cuSel=null,cuMode=null,cuSrc=null,cuDrag=null,cuEditPushed=false;
+
+function cuFromPreset(){
+  const p=PRE[1],on=p.on.split(' '),nodes={};
+  ORDER.forEach(id=>{const q=p.pos[id]||P1[id];nodes[id]={on:on.includes(id),x:q[0]+XOFF,y:q[1]};});
+  let k=1;
+  const edges=p.edges.map(a=>({id:'e'+(k++),f:a[0],t:a[1],label:a[2],num:a[3],color:a[4],dash:!!a[5],both:!!a[6],route:a[7]||'auto',bend:(a[8]==null?0.5:a[8])}));
+  return {nodes,edges,nid:k};
+}
+function cuLoad(){
+  try{
+    const s=JSON.parse(localStorage.getItem(CUKEY)||'null');
+    if(s&&s.nodes&&Array.isArray(s.edges)){
+      ORDER.forEach(id=>{if(!s.nodes[id])s.nodes[id]={on:false,x:P1[id][0]+XOFF,y:P1[id][1]};});
+      s.edges=s.edges.filter(e=>ND[e.f]&&ND[e.t]);
+      s.nid=s.nid||(s.edges.length+100);
+      return s;
+    }
+  }catch(e){}
+  return cuFromPreset();
+}
+const cuSave=()=>{try{localStorage.setItem(CUKEY,JSON.stringify(CU));}catch(e){}};
+function cuPush(){cuHist.push(JSON.stringify(CU));if(cuHist.length>60)cuHist.shift();}
+function cuUndo(){if(!cuHist.length)return;CU=JSON.parse(cuHist.pop());cuSel=null;cuSrc=null;cuMode=null;cuSave();cuRender();cuRenderEdit();cuRenderSum();}
+const cuRect=id=>{const n=CU.nodes[id];return {x:n.x,y:n.y,w:NW,h:NH,cx:n.x+NW/2,cy:n.y+NH/2};};
+const cuVisible=()=>CU.edges.filter(e=>CU.nodes[e.f].on&&CU.nodes[e.t].on&&e.f!==e.t);
+
+function cuClip(r,from){ // r 사각형의 중심에서 from 방향으로 나가는 경계점
+  const dx=from[0]-r.cx,dy=from[1]-r.cy;
+  if(dx===0&&dy===0)return [r.cx,r.cy];
+  const k=Math.min(dx!==0?(r.w/2)/Math.abs(dx):Infinity,dy!==0?(r.h/2)/Math.abs(dy):Infinity);
+  return [r.cx+dx*k,r.cy+dy*k];
+}
+function cuAnchor(r,side,off){
+  if(side==='left')return [r.x,r.cy+off];
+  if(side==='right')return [r.x+r.w,r.cy+off];
+  if(side==='top')return [r.cx+off,r.y];
+  return [r.cx+off,r.y+r.h];
+}
+function cuLayout(){
+  const vis=cuVisible();
+  const info=vis.map((e,i)=>{
+    const s=cuRect(e.f),t=cuRect(e.t);
+    let r=e.route||'auto';
+    if(r==='auto')r=Math.abs(t.cx-s.cx)>Math.abs(t.cy-s.cy)?'hvh':'vhv';
+    let ss=null,ts=null;
+    if(r==='hvh'){ss=s.cx<=t.cx?'right':'left';ts=s.cx<=t.cx?'left':'right';}
+    else if(r==='vhv'){ss=s.cy<=t.cy?'bottom':'top';ts=s.cy<=t.cy?'top':'bottom';}
+    else if(r==='left'||r==='right'){ss=r;ts=r;}
+    return {e,i,r,s,t,ss,ts,so:0,to:0};
+  });
+  const groups={};
+  info.forEach(o=>{
+    if(!o.ss)return;
+    [['f',o.ss,o.t,o],['t',o.ts,o.s,o]].forEach(([end,side,other,oo])=>{
+      const nid=end==='f'?o.e.f:o.e.t;
+      (groups[nid+'|'+side]=groups[nid+'|'+side]||[]).push({o:oo,end,key:(side==='left'||side==='right')?other.cy:other.cx});
+    });
+  });
+  Object.values(groups).forEach(list=>{
+    list.sort((a,b)=>a.key-b.key||a.o.i-b.o.i);
+    list.forEach((it,k)=>{const off=(k-(list.length-1)/2)*26;if(it.end==='f')it.o.so=off;else it.o.to=off;});
+  });
+  return info.map(o=>{
+    const bend=(o.e.bend==null?0.5:o.e.bend);
+    let pts;
+    if(!o.ss){
+      const a=cuClip(o.s,[o.t.cx,o.t.cy]),b=cuClip(o.t,[o.s.cx,o.s.cy]);pts=[a,b];
+    }else{
+      const p1=cuAnchor(o.s,o.ss,o.so),p4=cuAnchor(o.t,o.ts,o.to);
+      if(o.r==='hvh'){const mx=p1[0]+(p4[0]-p1[0])*bend;pts=Math.abs(p1[1]-p4[1])<1?[p1,p4]:[p1,[mx,p1[1]],[mx,p4[1]],p4];}
+      else if(o.r==='vhv'){const my=p1[1]+(p4[1]-p1[1])*bend;pts=Math.abs(p1[0]-p4[0])<1?[p1,p4]:[p1,[p1[0],my],[p4[0],my],p4];}
+      else{const lx=o.r==='left'?Math.min(p1[0],p4[0])-30:Math.max(p1[0],p4[0])+30;pts=[p1,[lx,p1[1]],[lx,p4[1]],p4];}
+    }
+    let best=0,bi=0;
+    for(let k=0;k<pts.length-1;k++){const l=Math.hypot(pts[k+1][0]-pts[k][0],pts[k+1][1]-pts[k][1]);if(l>best){best=l;bi=k;}}
+    const mid=[(pts[bi][0]+pts[bi+1][0])/2,(pts[bi][1]+pts[bi+1][1])/2];
+    return {e:o.e,pts,mid};
+  });
+}
+function cuDrawEdges(){
+  let s='';
+  cuLayout().forEach(L0=>{
+    const e=L0.e,col=e.color||'ink',sel=cuSel&&cuSel.k==='e'&&cuSel.id===e.id;
+    const d='M'+L0.pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+    s+=`<g class="edge" data-id="${e.id}">`;
+    if(sel)s+=`<path d="${d}" fill="none" stroke="#cfe0f7" stroke-width="11" stroke-linejoin="round"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${C[col]}" stroke-width="${sel?3:2.2}" stroke-linejoin="round"${e.dash?' stroke-dasharray="7 5"':''} marker-end="url(#a-${col})"${e.both?` marker-start="url(#a-${col})"`:''}/>`;
+    s+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,0)" stroke-width="18" stroke-linejoin="round"/>`;
+    const lab=(e.label||'').trim();
+    if(lab||e.num){
+      const z=12.5,pw=lab?tw(lab,z)*1.05+18:0;
+      const px=L0.mid[0],py=L0.mid[1];
+      if(lab)s+=P(px,py,lab,col,{size:z});
+      if(e.num)s+=S(lab?px-pw/2-6:px,py,String(e.num),col);
+    }
+    s+='</g>';
+  });
+  $('cu-edges').innerHTML=s;
+}
+function cuDrawNodes(){
+  let s='';
+  ORDER.forEach(id=>{
+    const n=CU.nodes[id];if(!n.on)return;
+    const d=ND[id],sel=cuSel&&cuSel.k==='n'&&cuSel.id===id,src=cuSrc===id;
+    s+=`<g class="node${cuMode==='draw'?' draw':''}" data-id="${id}" transform="translate(${n.x},${n.y})">`;
+    if(sel||src)s+=R(-5,-5,NW+10,NH+10,{fill:'none',stroke:src?C.orange:C.blue,sw:2.5,dash:'5 3',r:6});
+    s+=B(0,0,NW,NH,d.t,d.l,{c:d.c,dash:d.dash?'7 5':null,ls:12.5,ts:15,sw:sel?2:1.3});
+    if(d.tag)s+=CH(NW-58,NH-32,d.tag,'orange',{size:12}).s;
+    s+='</g>';
+  });
+  $('cu-nodes').innerHTML=s;
+}
+function cuRenderPalette(){
+  ORDER.forEach(id=>{const b=$('cu-p-'+id);if(b){b.classList.toggle('on',CU.nodes[id].on);b.classList.toggle('off',!CU.nodes[id].on);}});
+  const db=$('cu-draw');if(db){db.classList.toggle('act',cuMode==='draw');}
+  const h=$('cu-hint');if(h)h.textContent=cuMode==='draw'?(cuSrc?'도착 요소를 클릭하세요 (Esc 취소)':'출발 요소를 클릭하세요 (Esc 취소)'):'';
+}
+function cuRender(){if(!$('cu-edges'))return;cuDrawEdges();cuDrawNodes();cuRenderPalette();}
+
+function cuLine(e){
+  const a=ND[e.f].t,b=ND[e.t].t;
+  return `${e.num?'['+e.num+'] ':''}${a} ${e.both?'↔':'→'} ${b}${e.label?' : '+e.label:''}${e.dash?' (점선)':''}`;
+}
+function cuRenderSum(){
+  const box=$('cu-sum');if(!box)return;
+  const v=cuVisible();
+  const off=ORDER.filter(id=>!CU.nodes[id].on).map(id=>ND[id].t);
+  box.innerHTML=(v.length?v.map(e=>`<div>${esc(cuLine(e))}</div>`).join(''):'<div style="color:var(--mute)">화살표가 없습니다. 화살표 그리기로 추가하세요.</div>')+
+    (off.length?`<div style="color:var(--mute)">캔버스에서 뺀 요소: ${esc(off.join(', '))}</div>`:'');
+}
+function cuText(){
+  const v=cuVisible();
+  return ['커스텀 구성 ('+new Date().toLocaleDateString('ko-KR')+')',
+    '요소: '+ORDER.filter(id=>CU.nodes[id].on).map(id=>ND[id].t).join(', ')]
+    .concat(v.map(cuLine)).join('\n');
+}
+function cuRenderEdit(){
+  const box=$('cu-edit');if(!box)return;
+  cuEditPushed=false;
+  if(!cuSel){box.innerHTML='<div class="cu-note">요소나 화살표를 클릭하면 여기서 고칠 수 있습니다.</div>';return;}
+  if(cuSel.k==='n'){
+    const d=ND[cuSel.id];
+    box.innerHTML=`<div class="cu-note"><b style="color:var(--ink)">${esc(d.t)}</b> · ${esc(d.l.join(' · '))}</div><div class="ctrl" style="margin-top:8px"><button class="sm" data-act="cu-from">이 요소에서 화살표 그리기</button><button class="sm" data-act="cu-off">캔버스에서 빼기</button></div>`;
+    return;
+  }
+  const e=CU.edges.find(x=>x.id===cuSel.id);
+  if(!e){cuSel=null;cuRenderEdit();return;}
+  const opt=(list,val)=>list.map(o=>`<option value="${o[0]}"${String(o[0])===String(val)?' selected':''}>${o[1]}</option>`).join('');
+  const nums=[['','없음']].concat([1,2,3,4,5,6,7,8,9].map(n=>[String(n),String(n)]));
+  box.innerHTML=`<div class="cu-note" style="margin-bottom:8px"><b style="color:var(--ink)">${esc(ND[e.f].t)}</b> ${e.both?'↔':'→'} <b style="color:var(--ink)">${esc(ND[e.t].t)}</b></div>
+<div class="fm">
+<label>라벨</label><input class="w" type="text" data-f="label" value="${escA(e.label||'')}" placeholder="화살표 위에 표시할 말">
+<label>번호</label><select data-f="num">${opt(nums,e.num||'')}</select><label>색</label><select data-f="color">${opt(COLORS,e.color)}</select>
+<label>선</label><select data-f="dash">${opt([['0','실선'],['1','점선']],e.dash?1:0)}</select><label>방향</label><select data-f="both">${opt([['0','단방향'],['1','양방향']],e.both?1:0)}</select>
+<label>모양</label><select class="w" data-f="route">${opt(ROUTES,e.route||'auto')}</select>
+<label>꺾임</label><input class="w" type="range" data-f="bend" min="15" max="85" value="${Math.round((e.bend==null?0.5:e.bend)*100)}">
+</div><div class="ctrl" style="margin-top:8px"><button class="sm" data-act="cu-swap">방향 바꾸기</button><button class="sm" data-act="cu-del">화살표 삭제</button></div>`;
+}
+function cuSelect(sel){
+  cuSel=sel;cuDrawEdges();cuDrawNodes();cuRenderEdit();
+}
+function cuNewEdge(f,t){
+  cuPush();
+  const e={id:'e'+(CU.nid++),f,t,label:'',num:'',color:'ink',dash:false,both:false,route:'auto',bend:0.5};
+  CU.edges.push(e);cuSave();
+  cuMode=null;cuSrc=null;
+  cuSel={k:'e',id:e.id};
+  cuRender();cuRenderEdit();cuRenderSum();
+}
+function cuToggleDraw(from){
+  cuMode=cuMode==='draw'&&!from?null:'draw';cuSrc=from||null;
+  cuRender();
+}
+function cuDeleteSel(){
+  if(!cuSel||cuSel.k!=='e')return;
+  cuPush();CU.edges=CU.edges.filter(e=>e.id!==cuSel.id);cuSel=null;cuSave();cuRender();cuRenderEdit();cuRenderSum();
+}
+function cuToolbar(act){
+  if(act.startsWith('tog:')){const id=act.slice(4);cuPush();CU.nodes[id].on=!CU.nodes[id].on;if(!CU.nodes[id].on&&cuSel&&cuSel.k==='n'&&cuSel.id===id)cuSel=null;cuSave();cuRender();cuRenderEdit();cuRenderSum();return;}
+  if(act==='draw')return cuToggleDraw();
+  if(act==='undo')return cuUndo();
+  if(act==='clr'){cuPush();CU.edges=[];cuSel=null;cuSave();cuRender();cuRenderEdit();cuRenderSum();return;}
+  if(act==='pos'){cuPush();ORDER.forEach(id=>{CU.nodes[id].x=P1[id][0]+XOFF;CU.nodes[id].y=P1[id][1];});cuSave();cuRender();}
+}
+function cuPoint(ev){
+  const sv=$('cu-svg'),pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+  return pt.matrixTransform(sv.getScreenCTM().inverse());
+}
+function cuMount(){
+  if(!CU)CU=cuLoad();
+  const grid=`<defs><pattern id="cu-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d5dae2"/></pattern></defs><rect width="${CW}" height="${CHH}" fill="url(#cu-grid)"/><g id="cu-edges"></g><g id="cu-nodes"></g>`;
+  $('cu-cv').innerHTML=svg(grid).replace('<svg viewBox="0 0 1240 900"',`<svg id="cu-svg" viewBox="0 0 ${CW} ${CHH}"`);
+  const sv=$('cu-svg');
+  sv.addEventListener('pointerdown',ev=>{
+    const nodeEl=ev.target.closest('.node'),edgeEl=ev.target.closest('.edge');
+    if(cuMode==='draw'){
+      if(nodeEl){
+        const id=nodeEl.dataset.id;
+        if(!cuSrc){cuSrc=id;cuRender();}
+        else if(id!==cuSrc){cuNewEdge(cuSrc,id);}
+      }
+      return;
+    }
+    if(nodeEl){
+      const id=nodeEl.dataset.id,p=cuPoint(ev);
+      cuSelect({k:'n',id});
+      cuDrag={id,ox:p.x-CU.nodes[id].x,oy:p.y-CU.nodes[id].y,sx:ev.clientX,sy:ev.clientY,moved:false};
+      try{sv.setPointerCapture(ev.pointerId);}catch(e){}
+    }else if(edgeEl){cuSelect({k:'e',id:edgeEl.dataset.id});}
+    else{cuSelect(null);}
+  });
+  sv.addEventListener('pointermove',ev=>{
+    if(!cuDrag)return;
+    if(!cuDrag.moved){if(Math.hypot(ev.clientX-cuDrag.sx,ev.clientY-cuDrag.sy)<4)return;cuDrag.moved=true;cuPush();}
+    const p=cuPoint(ev),n=CU.nodes[cuDrag.id];
+    n.x=Math.max(0,Math.min(CW-NW,Math.round((p.x-cuDrag.ox)/GRID)*GRID));
+    n.y=Math.max(0,Math.min(CHH-NH,Math.round((p.y-cuDrag.oy)/GRID)*GRID));
+    const g=$('cu-nodes').querySelector(`.node[data-id="${cuDrag.id}"]`);
+    if(g)g.setAttribute('transform',`translate(${n.x},${n.y})`);
+    cuDrawEdges();
+  });
+  const end=()=>{if(cuDrag&&cuDrag.moved){cuSave();cuRenderSum();}cuDrag=null;};
+  sv.addEventListener('pointerup',end);
+  sv.addEventListener('pointercancel',end);
+  cuRender();
+}
+function vCustom(){
+  return `<div class="cu"><div class="cu-bar"><button data-cu="draw" id="cu-draw">화살표 그리기</button><button data-cu="undo">실행 취소</button><button data-cu="clr">화살표 모두 지우기</button><button data-cu="pos">위치 초기화</button><span class="lb" id="cu-hint" style="color:var(--orange)"></span></div>
+<div class="cu-bar cu-pal"><span class="lb">요소</span>${ORDER.map(id=>`<button data-cu="tog:${id}" id="cu-p-${id}">${esc(ND[id].t)}</button>`).join('')}</div>
+<div class="cu-help">요소를 끌어서 옮깁니다 · 화살표 그리기 → 출발 요소 → 도착 요소 클릭 · 화살표를 클릭하면 라벨 · 색 · 점선 · 모양을 바꿉니다 · Delete 삭제 · Ctrl+Z 되돌리기</div>
+<div class="cu-cv" id="cu-cv"></div></div>`;
+}
+
+/* ============ 1. 이미지와 컨테이너 ============ */
+function vApx(){
+  let s='';
+  s+=R(25,6,580,52,{fill:F.gray,stroke:C.ink,sw:1.4})+T(41,30,'Legacy VM',{size:17,w:700})+T(41,49,'서버 1대 = OS + 런타임 + 코드가 한 덩어리',{size:12.5,fill:C.mute});
+  s+=R(635,6,580,52,{fill:F.blue,stroke:C.blue,sw:1.4})+T(651,30,'컨테이너',{size:17,w:700,fill:C.blue})+T(651,49,'이미지 1개 → 같은 모습의 컨테이너 N개',{size:12.5,fill:C.mute});
+  [0,1].forEach(k=>{const x=45+k*280;
+    s+=R(x,80,260,255,{fill:'#fff',stroke:C.ink,sw:1.4})+T(x+14,104,'VM '+(k+1),{size:15,w:700});
+    s+=B(x+12,114,236,64,'앱 코드 (/app)',['nginx · uvicorn'],{c:'green',ls:12.5,ty:25});
+    s+=B(x+12,188,236,64,'Python · 라이브러리',['서버마다 따로 설치'],{ls:12.5,ty:25});
+    s+=B(x+12,262,236,62,'Guest OS',['서버마다 1개'],{ls:12.5,ty:25});
+  });
+  s+=B(25,350,580,50,'하이퍼바이저 · 물리 서버',[],{c:'gray',center:true,ty:31});
+  s+=T(315,424,'서버를 늘릴 때마다 OS부터 통째로 하나 더 생김',{size:13,w:600,fill:C.orange,a:'middle'});
+  s+=B(655,80,190,160,'이미지',['코드','Python · 라이브러리','실행 명령'],{c:'blue',ls:13,lh0:28,lh:23});
+  s+=T(665,228,'읽기 전용 · 어디서나 동일',{size:12,fill:C.mute});
+  s+=A([[848,160],[890,160]],'blue',{w:2})+T(869,145,'실행',{size:12.5,fill:C.blue,a:'middle',w:700});
+  [895,1000,1105].forEach(x=>{s+=B(x,95,95,130,'컨테이너',['앱 + Python','이미지와 동일'],{c:'green',ls:11.5,ts:13,center:true,ty:30,lh0:24});});
+  s+=B(655,255,540,40,'컨테이너 런타임',[],{c:'blue',center:true,ty:26});
+  s+=B(655,302,540,44,'노드 OS · 커널 하나를 모두가 함께 사용',[],{c:'orange',center:true,ty:28});
+  s+=B(655,352,540,48,'물리 서버',[],{c:'gray',center:true,ty:30});
+  s+=T(925,424,'OS를 따로 띄우지 않아 가볍고, 같은 이미지를 N개 바로 실행',{size:13,w:600,fill:C.blue,a:'middle'});
+  const rows=[['배포 단위','코드 폴더를 서버에 복사 (rsync)','이미지를 만들어 통째로 교체'],
+   ['환경 일관성','서버마다 OS · 패키지 상태가 조금씩 다를 수 있음','이미지 안에 같은 환경이 고정됨'],
+   ['확장','VM 추가 → 설정 → LB 등록','같은 이미지를 N개 더 실행'],
+   ['롤백','이전 코드를 다시 rsync · 백업 복원','이전 이미지 태그로 교체'],
+   ['장애 복구','사람이 서버를 재기동 · 교체','죽으면 자동 재시작 · 다른 노드로 재배치'],
+   ['서비스 접속','서버 IP (LB 뒤)','서비스 VIP 하나 (Pod 수와 무관)']];
+  const tr=rows.map(r=>`<tr><td class="k">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="hl">${esc(r[2])}</td></tr>`).join('');
+  return `<div class="mx"><div class="apxf">${svgH(s,436)}</div><div><h3>서비스 면에서 달라지는 점 <span>Legacy VM → 컨테이너</span></h3>
+<table class="vt"><thead><tr><th style="width:150px">항목</th><th>Legacy VM</th><th>컨테이너</th></tr></thead><tbody>${tr}</tbody></table></div></div>`;
+}
+
+/* ============ 2. 기존 VM 배포 vs 이미지 배포 ============ */
+function vApx2(){
+  let s='';
+  const X=[0,212,424,636,848,1060],W=180,H=110,Y1=60,Y2=296;
+  ['① 개발','② 버전관리','③ 빌드','④ 전달','⑤ 설치 · 설정','⑥ 서비스'].forEach((t,i)=>{s+=T(X[i]+W/2,20,t,{size:13,w:700,fill:C.mute,a:'middle'});});
+  s+=T(0,46,'기존 방식 · VM에 코드를 배포',{size:15,w:700});
+  s+=T(0,282,'이미지 방식 · 이미지를 만들어 배포',{size:15,w:700,fill:C.blue});
+  const ghost=(x,y,t1,t2)=>R(x,y,W,H,{fill:'#fff',stroke:C.line,dash:'6 5'})+T(x+W/2,y+52,t1,{size:14,w:700,fill:C.gray,a:'middle'})+T(x+W/2,y+76,t2,{size:12.5,fill:C.mute,a:'middle'});
+  const bx=(x,y,t,l,o={})=>B(x,y,W,H,t,l,{ls:12.5,ts:15,...o});
+  // 기존
+  s+=bx(X[0],Y1,'개발',['로컬에서 코드 작성']);
+  s+=bx(X[1],Y1,'버전관리 (Git)',['push · merge','코드만 저장']);
+  s+=ghost(X[2],Y1,'빌드 단계 없음','코드 그대로 사용');
+  s+=bx(X[3],Y1,'VM으로 배포',['rsync · 스크립트','서버마다 복사']);
+  s+=bx(X[4],Y1,'코드 설치 · 설정',['pip install','설정 파일 · 서버마다'],{c:'orange'})+CH(X[4]+W-70,Y1+H-32,'서버마다','orange',{size:12}).s;
+  s+=bx(X[5],Y1,'서비스',['VM N대 + LB','서버별 차이 가능']);
+  [[0,1,0],[1,2,1],[2,3,1],[3,4,0],[4,5,0]].forEach(([a,b,g])=>{s+=A([[X[a]+W+2,Y1+55],[X[b]-2,Y1+55]],g?'gray':'ink',{w:1.8,dash:g?'4 4':null});});
+  // 이미지
+  s+=bx(X[0],Y2,'개발',['로컬에서 코드 작성']);
+  s+=bx(X[1],Y2,'버전관리 (Git)',['push · merge','코드 + Dockerfile']);
+  s+=bx(X[2],Y2,'이미지 빌드',['코드 + 설치 + 설정을','한 번에 포장'],{c:'blue'})+CH(X[2]+W-58,Y2+H-32,'한 번','blue',{size:12}).s;
+  s+=bx(X[3],Y2,'저장소 → 배포',['이미지를 저장소에 보관','통째로 교체']);
+  s+=ghost(X[4],Y2,'설치 단계 없음','이미 이미지 안에 있음');
+  s+=bx(X[5],Y2,'서비스',['컨테이너 N개','모두 같은 이미지']);
+  [[0,1,0],[1,2,0],[2,3,0],[3,4,1],[4,5,1]].forEach(([a,b,g])=>{s+=A([[X[a]+W+2,Y2+55],[X[b]-2,Y2+55]],g?'gray':'ink',{w:1.8,dash:g?'4 4':null});});
+  // 이동 화살표
+  s+=A([[938,172],[938,234],[514,234],[514,294]],'orange',{dash:'6 4',w:2.4});
+  s+=P(726,234,'설치 · 설정이 빌드 시점으로 이동 (한 번만)','orange',{size:13});
+  const rows=[['설치 · 설정 시점','배포할 때마다 서버에서','이미지를 만들 때 한 번'],
+   ['배포 단위','코드 폴더','이미지 (코드 + 런타임 + 설정)'],
+   ['서버 간 차이','서버마다 환경이 조금씩 다를 수 있음','모든 컨테이너가 같은 이미지'],
+   ['배포 실패 시','서버 일부만 바뀐 중간 상태가 생길 수 있음','새 이미지 기동에 실패하면 이전 이미지가 유지됨 (롤링 교체)'],
+   ['롤백','이전 코드를 다시 배포 · 재설치','이전 이미지 태그로 교체'],
+   ['새로 필요한 것','없음 (익숙한 방식)','이미지 빌드 · 이미지 저장소 · 이미지 관리']];
+  const tr=rows.map((r,i)=>`<tr><td class="k">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="hl"${i===5?' style="color:#b5560b;font-weight:600"':''}>${esc(r[2])}</td></tr>`).join('');
+  return `<div class="mx"><div class="apxf">${svgH(s,420)}</div><div><h3>배포 방식 비교 <span>기존 VM 배포 → 이미지 배포</span></h3>
+<table class="vt"><thead><tr><th style="width:150px">항목</th><th>기존 방식</th><th>이미지 방식</th></tr></thead><tbody>${tr}</tbody></table></div></div>`;
+}
+
+/* ============ 3. DB · 저장소 (결정: 클러스터 밖) ============ */
+function vDb(){
+  let s='';
+  const pod=(x,y,t,l,o={})=>B(x,y,220,92,t,l,{ls:12.5,ty:26,...o});
+  const tmp=(x,y)=>B(x,y,220,76,'Pod 안 파일',['재시작 · 교체되면 삭제'],{c:'red',dash:'6 5',ls:12.5,ty:26});
+  // 왼쪽: 결정된 방식(밖) · 오른쪽: 참고용(안, 흐리게). 아래 도식은 좌표를 그대로 두고 그룹 이동으로 좌우를 맞바꾼다.
+  s+=R(25,6,580,52,{fill:F.green,stroke:C.green,sw:1.8})+T(41,30,'DB를 클러스터 밖에 둔다',{size:17,w:700,fill:C.green})+T(41,49,'기존 DB 서버 · 관리형 DB',{size:12.5,fill:C.mute})+CH(524,17,'결정됨','green',{size:12}).s;
+  s+=R(635,6,580,52,{fill:'#fff',stroke:C.line,sw:1.2,dash:'6 5'})+T(651,30,'참고: 클러스터 안에 두는 방식',{size:17,w:700,fill:C.gray})+T(651,49,'StatefulSet + Persistent Disk(PVC) · 선택하지 않음',{size:12.5,fill:C.mute});
+  // 참고: 클러스터 안 (오른쪽으로 이동)
+  s+='<g transform="translate(610 0)" opacity=".6">';
+  s+=R(45,80,540,310,{fill:'#fff',stroke:C.ink,sw:1.4})+T(61,104,'대상 클러스터',{size:14,w:700});
+  s+=pod(65,124,'FastAPI Pod',['웹 서버'],{c:'green'})+pod(345,124,'DB Pod',['StatefulSet'],{c:'blue'});
+  s+=A([[287,170],[343,170]],'blue',{w:2})+T(315,154,'Service',{size:11.5,fill:C.blue,a:'middle',mono:true});
+  s+=tmp(65,290);
+  s+=L([[175,218],[175,288]],'red',{dash:'4 4',w:1.6})+T(185,258,'파일을 쓰면',{size:12,fill:C.red});
+  s+=B(345,290,220,76,'Persistent Disk',['PVC · Pod와 따로 보존'],{c:'orange',ls:12.5,ty:26});
+  s+=A([[455,218],[455,288]],'orange',{w:2})+T(465,258,'데이터 저장',{size:12,fill:C.orange});
+  s+=T(45,414,'· 방화벽 신청 없이 Service로 접속',{size:13.5});
+  s+=T(45,436,'· 백업 · 복구 · 업그레이드 · HA를 직접 책임',{size:13.5});
+  s+='</g><g transform="translate(-610 0)">';
+  // 결정: 클러스터 밖 (왼쪽으로 이동)
+  s+=R(655,80,250,310,{fill:'#fff',stroke:C.ink,sw:1.4})+T(671,104,'대상 클러스터',{size:14,w:700});
+  s+=pod(670,124,'FastAPI Pod',['웹 서버'],{c:'green'});
+  s+=tmp(670,290);
+  s+=L([[780,218],[780,288]],'red',{dash:'4 4',w:1.6})+T(790,258,'파일을 쓰면',{size:12,fill:C.red});
+  s+=B(1010,124,200,92,'DB 서버',['클러스터 밖'],{ls:12.5,ty:26});
+  s+=A([[892,170],[1008,170]],'ink',{w:2})+P(950,148,'VIP로 접속','blue');
+  s+=B(1010,290,200,76,'DB 디스크',['VM 디스크 · 기존 방식'],{c:'gray',ls:12.5,ty:26});
+  s+=A([[1110,218],[1110,288]],'gray',{w:2});
+  s+=T(655,414,'· DB 방화벽에 서비스 VIP를 허용 (Pod 수와 무관, 노드 IP 불필요)',{size:13.5});
+  s+=T(655,436,'· 기존 DB 운영 체계(백업 · 모니터링 · HA)를 그대로 사용',{size:13.5});
+  s+='</g>';
+  const rows=[['DB 접속 (결정: 클러스터 밖)','DB 서버에 방화벽 허용 후 접속','DB 방화벽에 서비스 VIP를 허용. Pod 수와 무관하고 노드 IP는 필요 없음. 접속 주소 · 계정은 Pod 구성(env)으로 전달'],
+   ['파일을 쓰면','VM 디스크에 남음. 재부팅해도 유지됨','Pod 안에 쓴 파일은 Pod가 재시작 · 교체되면 삭제됨'],
+   ['남겨야 하는 데이터','로컬 디스크에 저장해도 됨','반드시 DB 또는 Persistent Disk(PVC)에 저장'],
+   ['Persistent Disk (PVC)','해당 없음 (VM 디스크가 그 역할)','Pod와 따로 보존되는 볼륨. Pod가 바뀌어도 같은 볼륨에 다시 연결됨'],
+   ['세션 · 캐시 · 업로드 파일','서버 로컬에 두기도 함','DB · Redis · 외부 스토리지로. Pod는 언제든 교체됨'],
+   ['제공 방식 (poc2 기준)','—','local-path(노드 로컬 디스크) PVC를 사용 중. 데이터가 그 노드에 묶여 노드 장애 시 접근 불가. NFS · NetApp Trident 구성은 위키 12~14장']];
+  const tr=rows.map((r,i)=>`<tr><td class="k">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="hl"${i<3?' style="color:#b5560b;font-weight:600"':''}>${esc(r[2])}</td></tr>`).join('');
+  return `<div class="mx"><div class="apxf">${svgH(s,452)}</div><div><h3>데이터가 사는 곳: 기존 VM과 Pod <span>Pod 안의 데이터는 Pod와 함께 사라집니다</span></h3>
+<table class="vt"><thead><tr><th style="width:190px">항목</th><th>기존 VM</th><th>클러스터 (Pod)</th></tr></thead><tbody>${tr}</tbody></table></div></div>`;
+}
+
+/* ============ 탭 정의 ============ */
+const TABS=[
+ {c:'1',k:'이미지 · 컨테이너',html:true,v:vApx,title:'컨테이너는 VM과 무엇이 다른가',
+  lead:'컨테이너는 가벼운 VM이 아니라, 이미지라는 패키지를 격리된 프로세스로 실행한 것입니다. 서비스 쪽에서 달라지는 점은 배포 단위, 환경 일관성, 확장, 롤백입니다.',
+  secs:[
+   {h:'용어',li:['<code>이미지</code> 코드 · Python · 라이브러리 · 실행 명령을 묶은 읽기 전용 패키지. 설치 파일에 가깝습니다','<code>컨테이너</code> 이미지를 실행한 상태. 파일과 네트워크는 분리되지만 OS 커널은 노드와 함께 씁니다','<code>Pod</code> 쿠버네티스가 컨테이너를 실행하는 단위. 같은 이미지를 Pod N개로 띄웁니다']},
+   {h:'제안과의 연결',li:['제안은 서비스마다 이미지를 만들어 Harbor에 올리고, 클러스터가 그 이미지를 받아 실행합니다']}]},
+ {c:'2',k:'배포 방식 비교',html:true,v:vApx2,title:'기존 VM 배포와 이미지 배포',
+  lead:'핵심 차이는 코드 설치 · 설정이 일어나는 시점입니다. 기존 방식은 배포할 때마다 서버에서 하고, 이미지 방식은 빌드할 때 한 번만 합니다.',
+  secs:[
+   {h:'이해 포인트',li:['빌드 단계가 새로 생기는 대신, 서버마다 설치하는 단계가 사라집니다','같은 이미지를 실행하므로 서버마다 달라질 여지가 줄어듭니다','대가는 이미지를 만들고 보관하고 관리하는 일이 새로 생기는 것입니다']},
+   {h:'제안과의 연결',li:['제안에서는 ③ 빌드 단계가 새로 생기고, Biz-GitLab pipeline이 그 일을 맡습니다']}]},
+ {c:'3',k:'DB · 저장소',html:true,v:vDb,title:'DB는 클러스터 밖에 둡니다',
+  lead:'웹서버가 쓰는 DB는 클러스터 밖(기존 DB 서버 · 관리형)에 두기로 정해졌습니다. 서비스 쪽에서 달라지는 점은, Pod 안의 데이터는 재시작 때 사라지므로 남겨야 하는 데이터는 DB(또는 Persistent Disk)에 저장해야 한다는 것입니다.',
+  secs:[
+   {h:'정해진 것',li:['DB는 클러스터 밖에 둡니다. 백업 · 모니터링 · HA는 기존 DB 운영 체계를 그대로 씁니다','DB 방화벽에 서비스 VIP를 허용합니다. Pod가 늘어도 허용 대상은 VIP 하나입니다']},
+   {h:'서비스 개발자가 알아야 할 점',li:['Pod 안에 쓴 파일은 Pod가 재시작 · 교체되면 사라집니다. 기존 VM의 로컬 디스크와 다릅니다','남겨야 하는 데이터는 DB에 저장하고, 세션 · 캐시 · 업로드 파일도 로컬 디스크에 두지 않습니다','파일이 꼭 필요하면 Persistent Disk(PVC)를 쓰는데, 허용 여부는 따로 정합니다']},
+   {h:'남은 질문',li:['PVC를 허용할까요? poc2의 local-path는 노드에 묶입니다','서비스마다 DB를 따로 줄까요, 공용 DB 서버를 쓸까요?']}]},
+ {c:'4',k:'흐름',v:vFlow,title:'Biz-GitLab의 코드를 클러스터까지 어떻게 전달할지가 쟁점입니다',
+  lead:'Dive에서 요청하면 LaunchPad가 Biz-GitLab까지 코드를 올립니다. 그 뒤, Biz-GitLab의 코드가 클러스터에 닿는 방법과 배포 YAML을 누가 어떻게 넣는지가 이 자료의 쟁점입니다. 다음 화면에서 제안을 설명하고, 직접 구성해 볼 수도 있습니다.',
+  secs:[
+   {h:'정해진 것',li:['<code>Dive</code> → <code>LaunchPad</code>(MCP) → <code>Biz-GitLab</code>까지의 흐름','서비스는 서비스별 전용 VIP로 노출한다','<code>ArgoCD</code>는 <code>MGMT GitLab</code>을 바라본다','DB는 클러스터 밖에 둔다 (03 DB · 저장소)']},
+   {h:'제안에서 다루는 것',li:['무엇을 전달하나: 이미지로 만들어 Harbor를 거쳐 전달','이미지는 어디서 빌드하나: Biz-GitLab Runner','MGMT GitLab에 새 버전을 누가 알리나: Biz-GitLab CI','YAML(IP · ACL · Image · Pod 구성)을 누가 쓰고, 사람이 넣을지 자동으로 넣을지','결과를 Dive로 어떻게 돌려주나: LaunchPad가 상태 조회']},
+   {h:'먼저 확인할 것',li:['Biz-GitLab에서 pipeline(Runner)을 쓸 수 있는가','LaunchPad와 Biz CI가 MGMT GitLab에 쓸 수 있는 범위']}]},
+ {c:'5',k:'제안',disc:true,v:vProp,title:'제안. 이미지로 전달하고 CI가 태그를 적는다',
+  lead:'Biz-GitLab pipeline이 이미지를 만들어 저장소(Harbor)에 올리고, 같은 pipeline이 MGMT GitLab에 새 이미지 태그를 commit합니다. ArgoCD가 그 변경을 보고 반영하면 클러스터가 저장소에서 이미지를 가져옵니다.',
+  secs:[
+   {h:'장점',li:['전달물이 이미지 하나라 클러스터가 Biz-GitLab에 접근할 필요가 없습니다','롤백은 MGMT GitLab commit 되돌리기이고, 이전 이미지는 저장소에 남습니다']},
+   {h:'걱정되는 점',li:['사용자 코드가 바꿀 수 있는 CI가 MGMT 쓰기 토큰을 가집니다. 템플릿 고정과 브랜치 보호가 필요합니다','빌드 Runner(docker)와 서비스별 토큰 관리가 새로 필요합니다']},
+   {h:'논의 질문',li:['Biz-GitLab에서 docker가 설치된 Runner를 쓸 수 있나요?','CI에 MGMT 쓰기 토큰을 둘 수 있나요? 서비스마다 저장소를 나누면 토큰도 나뉩니다','ACL 요청은 누가 승인하고, 승인 뒤 반영은 자동으로 해도 되나요?']}]},
+ {c:'6',k:'커스텀',disc:true,html:true,custom:true,v:vCustom,title:'커스텀: 직접 배치',
+  lead:'제안에 나온 요소를 옮기고 화살표를 그려 다른 구성을 시험해 봅니다. 변경은 이 브라우저에 저장되고 Ctrl+Z로 되돌릴 수 있습니다.',secs:[]}
+];
+
+/* ============ 렌더링 · 내비게이션 ============ */
+let cur=0;
+const $=id=>document.getElementById(id);
+const kick=t=>`${t.c.padStart(2,'0')} · ${t.k}`;
+const modeOf=t=>t.disc?['dc','논의']:['ex','설명'];
+function renderSide(){const t=TABS[cur],m=modeOf(t);
+  let h=`<div class="kick"><span class="mode ${m[0]}">${m[1]}</span>${esc(kick(t))}</div><h2>${esc(t.title)}</h2><p class="lead">${esc(t.lead)}</p>`;
+  if(t.custom)h+=`<div class="sec">선택한 항목</div><div id="cu-edit"></div><div class="sec">현재 구성</div><div class="cu-sum" id="cu-sum"></div><div class="ctrl"><button class="pri" data-act="cu-copy">구성 복사</button></div>`;
+  (t.secs||[]).forEach(s=>{h+=`<div class="sec">${esc(s.h)}</div><ul class="pts">${s.li.map(x=>`<li>${x}</li>`).join('')}</ul>`;});
+  $('side').innerHTML=h;
+  if(t.custom&&CU){cuRenderEdit();cuRenderSum();}
+}
+function renderDiagram(){
+  $('diagram').innerHTML=TABS[cur].v();
+  if(TABS[cur].custom)cuMount();
+}
+function go(i){cur=(i+TABS.length)%TABS.length;
+  cuMode=null;cuSrc=null;cuDrag=null;
+  document.querySelector('main').classList.toggle("wide",!!TABS[cur].custom);
+  document.querySelectorAll('#nav button').forEach((b,k)=>b.classList.toggle('on',k===cur));
+  $('pg').textContent=String(cur+1).padStart(2,'0')+' / '+TABS.length+' · '+modeOf(TABS[cur])[1];
+  renderDiagram();renderSide();
+  try{history.replaceState(null,'','#'+cur);}catch(e){}}
+$('nav').innerHTML=TABS.map((t,k)=>{const cls=t.disc&&(k===0||!TABS[k-1].disc)?'disc':'';return `<button data-i="${k}"${cls?` class="${cls}"`:''}><span class="n">${t.c}</span>${esc(t.k)}</button>`;}).join('');
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);});
+$('diagram').addEventListener('click',e=>{
+  const cb=e.target.closest('[data-cu]');
+  if(cb){cuToolbar(cb.dataset.cu);cb.blur();return;}
+});
+function flash(btn,text){const old=btn.dataset.label||btn.textContent;btn.dataset.label=old;btn.textContent=text;setTimeout(()=>{btn.textContent=old;},1600);}
+function copyText(btn,text){
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(err){}document.body.removeChild(ta);flash(btn,ok?'복사됨':'복사 실패');};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>flash(btn,'복사됨'),fb);else fb();
+}
+$('side').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;
+  const act=b.dataset.act;
+  if(act==='cu-copy'){copyText(b,cuText());return;}
+  if(act==='cu-del'){cuDeleteSel();return;}
+  if(act==='cu-off'&&cuSel&&cuSel.k==='n'){cuPush();CU.nodes[cuSel.id].on=false;cuSel=null;cuSave();cuRender();cuRenderEdit();cuRenderSum();return;}
+  if(act==='cu-from'&&cuSel&&cuSel.k==='n'){cuToggleDraw(cuSel.id);return;}
+  if(act==='cu-swap'&&cuSel&&cuSel.k==='e'){const ed=CU.edges.find(x=>x.id===cuSel.id);if(ed){cuPush();const t=ed.f;ed.f=ed.t;ed.t=t;cuSave();cuRender();cuRenderEdit();cuRenderSum();}return;}
+});
+function cuFieldChange(el){
+  if(!cuSel||cuSel.k!=='e')return;
+  const e=CU.edges.find(x=>x.id===cuSel.id),f=el.dataset.f;if(!e||!f)return;
+  if(!cuEditPushed){cuPush();cuEditPushed=true;}
+  const v=el.value;
+  if(f==='label')e.label=v;
+  else if(f==='num')e.num=v;
+  else if(f==='color')e.color=v;
+  else if(f==='dash')e.dash=v==='1';
+  else if(f==='both')e.both=v==='1';
+  else if(f==='route')e.route=v;
+  else if(f==='bend')e.bend=(+v)/100;
+  cuSave();cuDrawEdges();cuRenderSum();
+  if(f==='both'||f==='route'){const hd=$('cu-edit').querySelector('.cu-note');if(hd)hd.innerHTML=`<b style="color:var(--ink)">${esc(ND[e.f].t)}</b> ${e.both?'↔':'→'} <b style="color:var(--ink)">${esc(ND[e.t].t)}</b>`;}
+}
+$('side').addEventListener('input',e=>{if(e.target.closest('#cu-edit')&&(e.target.dataset.f==='label'||e.target.dataset.f==='bend'))cuFieldChange(e.target);});
+$('side').addEventListener('change',e=>{if(e.target.closest('#cu-edit')&&e.target.tagName==='SELECT')cuFieldChange(e.target);});
+document.addEventListener('keydown',e=>{
+  const typing=e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT');
+  if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')&&TABS[cur].custom&&!typing){e.preventDefault();cuUndo();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(typing)return;
+  const k=e.key;
+  if(TABS[cur].custom&&CU){
+    if(k==='Delete'||k==='Backspace'){if(cuSel&&cuSel.k==='e'){e.preventDefault();cuDeleteSel();}return;}
+    if(k==='Escape'){cuMode=null;cuSrc=null;cuSel=null;cuRender();cuRenderEdit();return;}
+  }
+  const kc=TABS.findIndex(t=>t.c===k.toUpperCase());
+  if(kc>=0){go(kc);}
+  else if(k==='ArrowRight'||k==='PageDown'){go(cur+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){go(cur-1);}
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}
+});
+function fit(){const st=$('stage'),s=Math.min(innerWidth/1920,innerHeight/1080);
+  st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const h0=parseInt((location.hash||'').slice(1),10);
+go(h0>=0&&h0<TABS.length?h0:0);
+</script>
+</body>
+</html>

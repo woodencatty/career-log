@@ -749,53 +749,53 @@
                 <g class="clickable-col" data-jump-tab="1">
                   <rect class="col-frame" x="16" y="16" width="260" height="432" rx="12" fill="#FFFFFF" stroke="#94AECB" stroke-width="1.6"/>
                   <rect x="16" y="16" width="260" height="62" rx="12" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
-                  <text x="146" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">01. Zabbix 자동화된 모니터링</text>
-                  <text x="146" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">체계 및 알람 구축</text>
+                  <text x="146" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">01. Zabbix 모니터링 자동화</text>
+                  <text x="146" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">및 8.0 LTS 차세대 재설계</text>
                 </g>
 
-                <g class="flow-node" data-desc="[01. Zabbix] CMDB 규칙 기반 스케줄링 Python 스크립트로 수집 불일치를 최소화하고, N/W·OS Master를 분리(ACL 격리)했습니다.">
+                <g class="flow-node" data-desc="[01. Zabbix] 글로벌 19개 Proxy·약 3,100대(47만 Item) 규모에서 CMDB(CI·계층 태그) 기반 Python 동기화, Slack Interactive 승인 및 Master 분리를 구축했습니다.">
                   <rect x="28" y="94" width="236" height="90" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
-                  <text x="146" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">Python 스케줄링 수집</text>
-                  <text x="146" y="157" text-anchor="middle" font-size="16" fill="#434950">N/W · OS Master 분리</text>
+                  <text x="146" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">CMDB·Python 자동 수집</text>
+                  <text x="146" y="157" text-anchor="middle" font-size="16" fill="#434950">19 Proxy · Master 분리</text>
                 </g>
                 <line x1="146" y1="184" x2="146" y2="212" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
 
-                <g class="flow-node" data-desc="[01. Zabbix] 20대·30초·100개 난수 벤치마크 후 TimescaleDB를 도입하여 2년치 메트릭을 12TB에서 3~4TB로 압축했습니다.">
+                <g class="flow-node" data-desc="[01. Zabbix] TimescaleDB로 2년치 메트릭을 12TB→3~4TB(70%) 압축하고, 8.0 LTS + 전용 FastAPI 규칙 엔진 클린 재설계를 진행 중입니다.">
                   <rect x="28" y="216" width="236" height="90" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
-                  <text x="146" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">TimescaleDB 압축</text>
-                  <text x="146" y="279" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">2년치 12TB → 3~4TB</text>
+                  <text x="146" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">TimescaleDB · 8.0 설계</text>
+                  <text x="146" y="279" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">12TB→3~4TB · FastAPI</text>
                 </g>
                 <line x1="146" y1="306" x2="146" y2="334" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
 
-                <g class="flow-node" data-desc="[01. Zabbix] Slack 알람 빈도를 기존의 60% 수준으로 감축·통합하고, 부서별 Grouping Grafana 대시보드를 제공했습니다.">
+                <g class="flow-node" data-desc="[01. Zabbix] Slack 알람 빈도를 기존 60% 수준으로 감축하고 해결 알람 자동 회수(Strike) 및 일일 CMDB 정합성 검증을 운영합니다.">
                   <rect x="28" y="338" width="236" height="92" rx="9" fill="#FAF9F6" stroke="#94AECB" stroke-width="1.6"/>
                   <text x="146" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">Slack 알람 (60% 수준)</text>
-                  <text x="146" y="402" text-anchor="middle" font-size="16" fill="#434950">부서별 Grafana 제공</text>
+                  <text x="146" y="402" text-anchor="middle" font-size="16" fill="#434950">회수 · 일일 정합성 검증</text>
                 </g>
 
                 <!-- COLUMN 2: KUBERNETES (x: 292..552, center: 422) -->
                 <g class="clickable-col" data-jump-tab="2">
                   <rect class="col-frame" x="292" y="16" width="260" height="432" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.6"/>
                   <rect x="292" y="16" width="260" height="62" rx="12" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
-                  <text x="422" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">02. K8s Cluster 및 AI</text>
-                  <text x="422" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">커스텀 이미지 배포환경</text>
+                  <text x="422" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">02. 폐쇄망 K8s·관찰가능성</text>
+                  <text x="422" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">및 AI 커스텀 배포환경</text>
                 </g>
 
-                <g class="flow-node" data-desc="[02. Kubernetes] 비개발 부서 Vibe Coding 요청을 MCP 통일 ImageBase 위에서 작업하도록 구성해 보안조치를 자동 반영했습니다.">
+                <g class="flow-node" data-desc="[02. Kubernetes] 폐쇄망 관리(ArgoCD·Vault)·서비스 클러스터를 분리하고, MCP 표준 ImageBase와 승인 기반 Manual Sync GitOps로 배포합니다.">
                   <rect x="304" y="94" width="236" height="90" rx="9" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
-                  <text x="422" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">MCP 통일 ImageBase</text>
-                  <text x="422" y="157" text-anchor="middle" font-size="16" fill="#434950">보안조치 · 설정 분리</text>
+                  <text x="422" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">폐쇄망 K8s · MCP 배포</text>
+                  <text x="422" y="157" text-anchor="middle" font-size="16" fill="#434950">ArgoCD Manual Sync</text>
                 </g>
                 <line x1="422" y1="184" x2="422" y2="212" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
 
-                <g class="flow-node" data-desc="[02. Kubernetes] 관리 클러스터(ArgoCD·Vault)와 서비스 클러스터를 분리하여 단방향 자동 배포 및 운영 안정성을 확보했습니다.">
+                <g class="flow-node" data-desc="[02. Kubernetes] Vault Raft HA·ESO·cert-manager로 TLS를 자동화하고, 양 클러스터에 eBPF 관찰가능성(Coroot·ClickHouse·Hubble)을 구축했습니다.">
                   <rect x="304" y="216" width="236" height="90" rx="9" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
-                  <text x="422" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">관리 K8s (ArgoCD·Vault)</text>
-                  <text x="422" y="279" text-anchor="middle" font-size="16" fill="#1F2328">→ 서비스 K8s 일방 배포</text>
+                  <text x="422" y="253" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">Vault·ESO · eBPF 관측</text>
+                  <text x="422" y="279" text-anchor="middle" font-size="16" fill="#1F2328">Coroot · Hubble 구축</text>
                 </g>
                 <line x1="422" y1="306" x2="422" y2="334" stroke="#2E5E48" stroke-width="2" marker-end="url(#arr-p2)"/>
 
-                <g class="flow-node" data-desc="[02. Kubernetes] Cilium LB·L2·Egress GW로 Ingress/Egress 단일 대표 IP를 통일하고 제공 시간을 최대 3일에서 수 시간 내로 단축했습니다.">
+                <g class="flow-node" data-desc="[02. Kubernetes] Cilium LB·L2·Egress GW 및 자체 VLAN VIP Binder DaemonSet으로 단일 대표 IP를 구현하고 제공 시간을 최대 3일→수 시간으로 단축했습니다.">
                   <rect x="304" y="338" width="236" height="92" rx="9" fill="#FAF9F6" stroke="#8FB6A1" stroke-width="1.6"/>
                   <text x="422" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">Cilium 단일 대표 IP</text>
                   <text x="422" y="402" text-anchor="middle" font-size="16" fill="#434950">3일→수 시간 (8개 운영)</text>
@@ -879,10 +879,10 @@
                 </g>
 
                 <!-- BOTTOM FOUNDATION LAYER 2: HYBRID INFRASTRUCTURE (y: 574..634) -->
-                <g class="flow-node" data-desc="[공통 대상 인프라] 4개 국가 IDC 및 5개 지역 Azure에 구성된 약 3,000대 규모의 서버, 가상화 VM, 네트워크, 애플리케이션 환경입니다.">
+                <g class="flow-node" data-desc="[공통 대상 인프라] 4개 국가 IDC 및 5개 지역 Azure에 구성된 약 3,100대 규모의 서버, 가상화 VM, 네트워크, 애플리케이션 환경입니다.">
                   <rect x="16" y="574" width="1088" height="58" rx="10" fill="#E2DFD7" stroke="#A6A196" stroke-width="1.8"/>
                   <text x="560" y="609" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">
-                    공통 대상 인프라 : 4개국 IDC · 5개 지역 Azure 하이브리드 환경 (약 3,000대 물리 H/W · Proxmox/VMware/Azure VM · N/W · App)
+                    공통 대상 인프라 : 4개국 IDC · 5개 지역 Azure 하이브리드 환경 (약 3,100대 물리 H/W · Proxmox/VMware/Azure VM · N/W · App)
                   </text>
                 </g>
               </svg>
@@ -898,40 +898,40 @@
                 <text x="972" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#656C75">3. 정량 성과</text>
 
                 <!-- Row 1: Zabbix -->
-                <g class="flow-node" data-desc="01. Zabbix 자동화된 모니터링 체계 및 알람 구축 (2023.03 - 2024.06 / 주 담당)">
+                <g class="flow-node" data-desc="01. Zabbix 자동화된 모니터링 체계 및 알람 구축 · 8.0 LTS 차세대 재설계 (2023.03 - 현재 / 주 담당)">
                   <rect x="16" y="52" width="260" height="104" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
-                  <text x="146" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">01. Zabbix 자동화된</text>
-                  <text x="146" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">모니터링 체계·알람 구축</text>
+                  <text x="146" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">01. Zabbix 자동화 구축</text>
+                  <text x="146" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5278">및 8.0 LTS 차세대 재설계</text>
                 </g>
                 <rect x="296" y="52" width="244" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
-                <text x="418" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">수기 수집 설정 불일치</text>
-                <text x="418" y="122" text-anchor="middle" font-size="16" fill="#434950">Master 비효율 · 과다 알람</text>
+                <text x="418" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">3,100대·47만 Item 통합</text>
+                <text x="418" y="122" text-anchor="middle" font-size="16" fill="#434950">비-LTS EOS · Group 폭증</text>
 
                 <rect x="560" y="52" width="272" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
-                <text x="696" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">CMDB Python · Master 분리</text>
-                <text x="696" y="122" text-anchor="middle" font-size="16" fill="#434950">난수 벤치마크 · TimescaleDB</text>
+                <text x="696" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">CMDB·Master 분리·Timescale</text>
+                <text x="696" y="122" text-anchor="middle" font-size="16" fill="#434950">8.0 LTS · FastAPI 규칙 엔진</text>
 
                 <rect x="852" y="52" width="252" height="104" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.6"/>
-                <text x="978" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">12TB → 3~4TB 압축</text>
-                <text x="978" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">알람 빈도 60% 수준 감축</text>
+                <text x="978" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">12TB → 3~4TB (70%)</text>
+                <text x="978" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">알람 기존 60% · 정합성 탐지</text>
 
                 <line x1="276" y1="104" x2="292" y2="104" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
                 <line x1="540" y1="104" x2="556" y2="104" stroke="#4F5660" stroke-width="1.8" marker-end="url(#arr-dark)"/>
                 <line x1="832" y1="104" x2="848" y2="104" stroke="#2F5278" stroke-width="1.8" marker-end="url(#arr-p1)"/>
 
                 <!-- Row 2: Kubernetes -->
-                <g class="flow-node" data-desc="02. Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축 (2026.08 - 현재)">
+                <g class="flow-node" data-desc="02. 폐쇄망 Kubernetes 클러스터 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스 환경 구축 (2026.08 - 현재)">
                   <rect x="16" y="176" width="260" height="104" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
-                  <text x="146" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">02. K8s Cluster 및 AI</text>
-                  <text x="146" y="246" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">커스텀 이미지 배포환경</text>
+                  <text x="146" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">02. 폐쇄망 K8s·관찰가능성</text>
+                  <text x="146" y="246" text-anchor="middle" font-size="16" font-weight="700" fill="#2E5E48">및 AI 커스텀 배포환경</text>
                 </g>
                 <rect x="296" y="176" width="244" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
-                <text x="418" y="220" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">반복 OS EOS · HA 최적화</text>
+                <text x="418" y="220" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">폐쇄망 OS EOS · HA 최적화</text>
                 <text x="418" y="246" text-anchor="middle" font-size="16" fill="#434950">비개발 Vibe Coding 수용</text>
 
                 <rect x="560" y="176" width="272" height="104" rx="10" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.5"/>
-                <text x="696" y="220" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">관리·서비스 K8s 분리</text>
-                <text x="696" y="246" text-anchor="middle" font-size="16" fill="#434950">Cilium 단일 대표 IP 통일</text>
+                <text x="696" y="220" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">MGT·SVC 분리 · Manual Sync</text>
+                <text x="696" y="246" text-anchor="middle" font-size="16" fill="#434950">Cilium VIP · Coroot · Hubble</text>
 
                 <rect x="852" y="176" width="252" height="104" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.6"/>
                 <text x="978" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">최대 3일 → 수 시간 내</text>
@@ -986,13 +986,13 @@
                 <line x1="832" y1="476" x2="848" y2="476" stroke="#4E447A" stroke-width="1.8" marker-end="url(#arr-p4)"/>
 
                 <!-- Bottom Common Foundation Bar -->
-                <g class="flow-node" data-desc="4개 프로젝트 전체의 기준 자산 데이터베이스(CMDB)와 4개국 IDC · 5개 지역 Azure 약 3,000대 규모의 하이브리드 인프라 기반입니다.">
+                <g class="flow-node" data-desc="4개 프로젝트 전체의 기준 자산 데이터베이스(CMDB)와 4개국 IDC · 5개 지역 Azure 약 3,100대 규모의 하이브리드 인프라 기반입니다.">
                   <rect x="16" y="554" width="1088" height="78" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
                   <text x="560" y="587" text-anchor="middle" font-size="17" font-weight="700" fill="#26292E">
                     공통 아키텍처 기반 : CMDB (자산·수집 기준 및 K8s 단일 대표 IP)  ·  PostgreSQL 운영 DB
                   </text>
                   <text x="560" y="615" text-anchor="middle" font-size="16" font-weight="600" fill="#434950">
-                    4개 국가 IDC · 5개 지역 Azure 하이브리드 인프라 (약 3,000대 서버 · N/W · 멀티 하이퍼바이저 VM)
+                    4개 국가 IDC · 5개 지역 Azure 하이브리드 인프라 (약 3,100대 서버 · N/W · 멀티 하이퍼바이저 VM)
                   </text>
                 </g>
               </svg>
@@ -1016,15 +1016,15 @@
 
           <div class="overview-card-list">
             <button type="button" class="ov-project-card ov-card-p1" data-jump-tab="1">
-              <div class="ov-card-meta">01 · 2023.03 - 2024.06 · 주 담당 (설계·구축)</div>
-              <div class="ov-card-title">Zabbix 자동화된 모니터링 체계 및 알람 구축</div>
-              <div class="ov-card-outcome">약 3,000대 수집 · TimescaleDB 12TB→3~4TB 압축 · 알람 60% 수준 감축</div>
+              <div class="ov-card-meta">01 · 2023.03 - 현재 (8.0 LTS 재설계 진행) · 주 담당</div>
+              <div class="ov-card-title">Zabbix 자동화된 모니터링 체계 및 알람 구축 · 8.0 LTS 재설계</div>
+              <div class="ov-card-outcome">19 Proxy·3,100대(47만 Item) · TimescaleDB 12TB→3~4TB · 알람 60% 수준 · 8.0 LTS 재설계</div>
             </button>
 
             <button type="button" class="ov-project-card ov-card-p2" data-jump-tab="2">
               <div class="ov-card-meta">02 · 2026.08 - 현재 · 주 담당 (MCP 협업)</div>
-              <div class="ov-card-title">Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축</div>
-              <div class="ov-card-outcome">관리·서비스 K8s 분리 · Cilium 단일 대표 IP · 최대 3일→수 시간 단축 (8개 운영)</div>
+              <div class="ov-card-title">폐쇄망 Kubernetes 클러스터 구축 및 AI(Vibe Coding) 배포/서비스 환경 구축</div>
+              <div class="ov-card-outcome">관리·서비스 K8s 분리 · Cilium 단일 대표 IP · Coroot·Hubble 관측 · 3일→수 시간 (8개 운영)</div>
             </button>
 
             <button type="button" class="ov-project-card ov-card-p3" data-jump-tab="3">
@@ -1047,15 +1047,16 @@
          TAB 1: ZABBIX 자동화된 모니터링 체계 및 알람 구축
          =================================================================== -->
     <section class="tab-panel" data-tab-panel="1" data-theme-scope="p1">
-      <h2 class="print-only-heading">01. Zabbix 자동화된 모니터링 체계 및 알람 구축</h2>
+      <h2 class="print-only-heading">01. Zabbix 자동화된 모니터링 체계 및 알람 구축 · 8.0 LTS 재설계</h2>
 
       <div class="workspace-grid">
         <div class="canvas-card">
           <div class="canvas-topbar">
             <div class="subtab-bar" role="tablist" aria-label="Zabbix 서브 다이어그램">
-              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="zbx-1">CMDB 연동 및 Master 분리 구조</button>
-              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="zbx-2">TimescaleDB 벤치마크 및 압축</button>
-              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="zbx-3">알람 정제 및 운영 표준화</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="zbx-1">CMDB 연동·Master 분리</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="zbx-2">TimescaleDB 압축</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="zbx-3">알람 회수·일일 정합성</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="zbx-4">8.0 LTS 차세대 재설계</button>
             </div>
             <button type="button" class="expand-toggle-btn" data-expand-btn>다이어그램 확대</button>
           </div>
@@ -1065,11 +1066,12 @@
             <div class="subdiagram-pane active" id="zbx-1">
               <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
                 <!-- Left: Python Sync -->
-                <g class="flow-node" data-desc="CMDB를 중심으로 직관적인 수집 규칙을 작성하고, 스케줄링된 Python 스크립트로 수기 설정 불일치를 최소화했습니다.">
-                  <rect x="24" y="150" width="246" height="120" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
-                  <text x="147" y="192" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">스케줄링 Python 스크립트</text>
-                  <text x="147" y="220" text-anchor="middle" font-size="16" fill="#1F2328">CMDB 중심 수집 규칙 반영</text>
-                  <text x="147" y="246" text-anchor="middle" font-size="16" fill="#434950">수기 설정 불일치 최소화</text>
+                <g class="flow-node" data-desc="CMDB(CI·3단계 계층 태그)를 단일 기준으로 스케줄링 Python 스크립트가 메타데이터·인터페이스·Template 바인딩을 동기화하고, 변경 시 Slack Interactive 승인 후 반영합니다.">
+                  <rect x="24" y="136" width="246" height="146" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="147" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">CMDB 자동화 동기화</text>
+                  <text x="147" y="206" text-anchor="middle" font-size="16" fill="#1F2328">CI · 계층 태그 규칙 반영</text>
+                  <text x="147" y="232" text-anchor="middle" font-size="16" fill="#1F2328">Slack Interactive 승인</text>
+                  <text x="147" y="258" text-anchor="middle" font-size="16" fill="#434950">라이브 서비스 동적 매핑</text>
                 </g>
 
                 <!-- Center: N/W Master & OS Master + Proxy -->
@@ -1079,23 +1081,23 @@
                   <text x="462" y="118" text-anchor="middle" font-size="16" fill="#1F2328">ACL 분리 및 수집 최적화</text>
                 </g>
 
-                <g class="flow-node" data-desc="OS 서버 메트릭 전용 Master를 분리하여 약 3,000대 장비 수집 부하를 안정적으로 분산했습니다.">
+                <g class="flow-node" data-desc="OS 서버·가상 Host(점검·외부 플랫폼·서비스 지표)·가상화/스토리지(VMware·Ceph) 메트릭을 전용 Master로 분리해 47만여 Item을 안정 수집합니다.">
                   <rect x="328" y="182" width="268" height="106" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
-                  <text x="462" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">OS 서버 Master 분리</text>
-                  <text x="462" y="256" text-anchor="middle" font-size="16" fill="#1F2328">ACL 분리 및 에이전트 최적화</text>
+                  <text x="462" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">OS · 서비스 Master 분리</text>
+                  <text x="462" y="254" text-anchor="middle" font-size="16" fill="#1F2328">가상 Host · 스토리지 통합</text>
                 </g>
 
-                <g class="flow-node" data-desc="업무 현행 및 4개국 IDC · 5개 지역 Azure 네트워크 구간에 맞춰 Proxy 서버를 재배치했습니다.">
+                <g class="flow-node" data-desc="4개국 IDC · 5개 지역 Azure 네트워크 구간에 맞춰 글로벌 19개 Proxy 서버를 재배치해 수집 경로를 최적화했습니다.">
                   <rect x="328" y="324" width="268" height="96" rx="10" fill="#FFFFFF" stroke="#94AECB" stroke-width="1.6"/>
-                  <text x="462" y="366" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">구간별 Proxy 서버 재배치</text>
-                  <text x="462" y="394" text-anchor="middle" font-size="16" fill="#434950">업무 현행 기반 수집 경로 정비</text>
+                  <text x="462" y="366" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">글로벌 19개 Proxy 재배치</text>
+                  <text x="462" y="394" text-anchor="middle" font-size="16" fill="#434950">지역별 수집 경로 정비</text>
                 </g>
 
                 <!-- Right: TimescaleDB + Grafana & Slack -->
-                <g class="flow-node" data-desc="PostgreSQL + TimescaleDB 도입으로 2년치 메트릭 스토리지를 12TB에서 3~4TB로 압축했습니다.">
+                <g class="flow-node" data-desc="PostgreSQL + TimescaleDB 도입으로 2년치 메트릭 스토리지를 12TB에서 3~4TB(약 70%)로 압축했습니다.">
                   <rect x="656" y="44" width="376" height="106" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
                   <text x="844" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">PostgreSQL + TimescaleDB</text>
-                  <text x="844" y="116" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">2년치 데이터 12TB → 3~4TB 압축</text>
+                  <text x="844" y="116" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">2년치 12TB → 3~4TB (70% 압축)</text>
                 </g>
 
                 <g class="flow-node" data-desc="각 부서 수집 요청에 맞춘 Grouping 규칙을 추가하여 운영팀/개발팀에 Grafana 대시보드를 제공했습니다.">
@@ -1104,27 +1106,27 @@
                   <text x="844" y="254" text-anchor="middle" font-size="16" fill="#434950">운영팀·개발팀 부서별 Grouping</text>
                 </g>
 
-                <g class="flow-node" data-desc="Slack 알람 발생 규칙을 통일하고 시인성을 개선하는 동시에 알람 빈도를 기존 60% 수준으로 줄였습니다.">
+                <g class="flow-node" data-desc="Slack 알람 빈도를 기존 60% 수준으로 감축하고, 해결 알람 자동 회수(Strike)와 일일 CMDB 정합성 검증 리포트를 운영합니다.">
                   <rect x="656" y="324" width="376" height="96" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.6"/>
-                  <text x="844" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">Slack 표준 알람 발송</text>
-                  <text x="844" y="394" text-anchor="middle" font-size="16" fill="#1F2328">시인성 개선 · 빈도 60% 수준 감축</text>
+                  <text x="844" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">Slack 알람 · 회수 · 일일 Diff</text>
+                  <text x="844" y="394" text-anchor="middle" font-size="16" fill="#1F2328">빈도 60% 수준 · 해결 자동 회수</text>
                 </g>
 
-                <!-- Bottom Foundation: CMDB + 3000 Hosts -->
-                <g class="flow-node" data-desc="업무의 기준이 되는 CMDB 자산 정보입니다. Python 동기화 스크립트의 기준점이 됩니다.">
+                <!-- Bottom Foundation: CMDB + 3100 Hosts -->
+                <g class="flow-node" data-desc="자산 고유 식별자(CI)와 3단계 계층 태그(서비스 > 서버 > 역할)를 관리하는 RDB 기반 CMDB(SSOT)입니다.">
                   <rect x="24" y="472" width="320" height="82" rx="10" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
-                  <text x="184" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#26292E">CMDB (업무·수집 기준 정보)</text>
-                  <text x="184" y="534" text-anchor="middle" font-size="16" fill="#434950">장비 · 부서 구분 메타데이터</text>
+                  <text x="184" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#26292E">CMDB (CI · 3단계 계층 태그)</text>
+                  <text x="184" y="534" text-anchor="middle" font-size="16" fill="#434950">서비스 &gt; 서버 &gt; 역할 메타데이터</text>
                 </g>
 
-                <g class="flow-node" data-desc="4개 국가 IDC, 5개 지역 Azure에 구성된 약 3,000대 장비에서 메트릭을 수집합니다.">
+                <g class="flow-node" data-desc="4개 국가 IDC, 5개 지역 Azure에 구성된 약 3,100대 Host·47만여 개 Item 규모의 메트릭을 수집합니다.">
                   <rect x="368" y="472" width="664" height="82" rx="10" fill="#E2DFD7" stroke="#A6A196" stroke-width="1.8"/>
-                  <text x="700" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">수집 대상 : 4개 국가 IDC · 5개 지역 Azure (약 3,000대 장비)</text>
-                  <text x="700" y="534" text-anchor="middle" font-size="16" fill="#434950">네트워크 인프라 장비 및 OS 서버 메트릭</text>
+                  <text x="700" y="508" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">수집 대상 : 4개국 IDC · 5개 지역 Azure (약 3,100대 · 47만여 Item)</text>
+                  <text x="700" y="534" text-anchor="middle" font-size="16" fill="#434950">OS 서버 · N/W 인프라 · 가상화/스토리지 · 라이브 서비스 지표</text>
                 </g>
 
                 <!-- Arrows -->
-                <line x1="147" y1="472" x2="147" y2="276" stroke="#2F5278" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
+                <line x1="147" y1="472" x2="147" y2="288" stroke="#2F5278" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
                 <path d="M 270 190 L 298 190 L 298 97 L 322 97" fill="none" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
                 <line x1="270" y1="225" x2="322" y2="225" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
                 <line x1="462" y1="472" x2="462" y2="426" stroke="#4F5660" stroke-width="2" marker-end="url(#arr-dark)"/>
@@ -1168,7 +1170,7 @@
 
                 <!-- Bottom: Storage Compression Result + LTS Lesson -->
                 <rect x="24" y="292" width="1012" height="258" rx="12" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
-                <text x="50" y="330" font-size="18" font-weight="700" fill="#2E5E48">2단계 · Metric Data 2년치 기준 리소스 최적화 성과 및 버전 회고</text>
+                <text x="50" y="330" font-size="18" font-weight="700" fill="#2E5E48">2단계 · Metric Data 2년치 기준 리소스 최적화 성과 및 8.0 LTS 전환 배경</text>
 
                 <g class="flow-node" data-desc="기존 DB 구성에서는 2년치 메트릭 데이터 보관에 약 12TB의 스토리지가 소모되었습니다.">
                   <rect x="50" y="356" width="440" height="74" rx="9" fill="#FAF9F6" stroke="#C4C0B7" stroke-width="1.6"/>
@@ -1183,60 +1185,132 @@
                   <text x="358" y="493" font-size="16" font-weight="700" fill="#2E5E48">약 70% 압축</text>
                 </g>
 
-                <g class="flow-node" data-desc="6.2.9 비-LTS 버전 선택으로 EOS가 OS EOS보다 빨리 도래한 경험을 통해 LTS 지원 주기 사전 검증 기준을 수립했습니다.">
+                <g class="flow-node" data-desc="6.2.9 비-LTS EOS 및 3,800여 Hostgroup 폭증 한계를 교훈 삼아 LTS 검증 기준을 수립하고 8.0 LTS 클린 재설계에 착수했습니다.">
                   <rect x="526" y="356" width="484" height="168" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.7"/>
-                  <text x="552" y="394" font-size="18" font-weight="700" fill="#7C5626">회고 : 비-LTS(6.2.9) EOS 및 검증 기준 수립</text>
-                  <text x="552" y="428" font-size="16" fill="#1F2328">• Zabbix EOS가 OS EOS보다 빨리 도래해 확장 제약 경험</text>
-                  <text x="552" y="458" font-size="16" fill="#1F2328">• 업그레이드 시 기반 OS·미들웨어 LTS 주기 사전 검증 수립</text>
-                  <text x="552" y="488" font-size="16" fill="#434950">• 자체 Group 로직만 활용 시 변칙 요구 대응 한계 확인</text>
+                  <text x="552" y="394" font-size="18" font-weight="700" fill="#7C5626">회고 : 비-LTS EOS 및 8.0 LTS 전환 배경</text>
+                  <text x="552" y="428" font-size="16" fill="#1F2328">• 6.2.9 EOS가 OS보다 빨리 도래 → LTS 검증 기준 수립</text>
+                  <text x="552" y="458" font-size="16" fill="#1F2328">• 자동 생성 Hostgroup 3,800여 개 폭증(실활용 ~300개)</text>
+                  <text x="552" y="488" font-size="16" font-weight="600" fill="#7C5626">• 8.0 LTS + 전용 FastAPI 규칙 엔진 재설계 추진 중</text>
                 </g>
               </svg>
             </div>
 
-            <!-- Subtab 1-3: Alarm Refinement & Operational Standardization -->
+            <!-- Subtab 1-3: Alarm Refinement, Auto-Strike & Daily Diff -->
             <div class="subdiagram-pane" id="zbx-3">
               <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
-                <g class="flow-node" data-desc="기존에는 무분별한 알람과 무시되던 반복성 알람이 다수 발생하고 일부 담당자만 Zabbix 설정을 관리했습니다.">
-                  <rect x="28" y="88" width="290" height="184" rx="11" fill="#FAF9F6" stroke="#C4C0B7" stroke-width="1.8"/>
-                  <text x="173" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2328">기존 운영의 문제점</text>
-                  <text x="173" y="176" text-anchor="middle" font-size="16" fill="#434950">• 무분별한 알람 과다 발생</text>
-                  <text x="173" y="206" text-anchor="middle" font-size="16" fill="#434950">• 반복성 알람 일상적 무시</text>
-                  <text x="173" y="236" text-anchor="middle" font-size="16" fill="#434950">• 일부 담당자 의존 관리</text>
+                <g class="flow-node" data-desc="기존에는 무분별한 알람과 반복성 노이즈가 많고, CMDB와 Zabbix 간 등록 불일치·통신 장애를 수동 점검해야 했습니다.">
+                  <rect x="28" y="70" width="290" height="196" rx="11" fill="#FAF9F6" stroke="#C4C0B7" stroke-width="1.8"/>
+                  <text x="173" y="114" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2328">기존 운영의 문제점</text>
+                  <text x="173" y="150" text-anchor="middle" font-size="16" fill="#434950">• 무분별한 알람 과다 발생</text>
+                  <text x="173" y="180" text-anchor="middle" font-size="16" fill="#434950">• 해결 알람 누적·시인성 저하</text>
+                  <text x="173" y="210" text-anchor="middle" font-size="16" fill="#434950">• CMDB·Zabbix 등록 불일치</text>
+                  <text x="173" y="240" text-anchor="middle" font-size="16" fill="#434950">• 일부 담당자 의존 관리</text>
                 </g>
 
-                <g class="flow-node" data-desc="Slack 알람 발생 규칙을 통일해 시인성을 높이고, 불필요 알람 삭제 및 반복성 알람 통합을 진행했습니다.">
-                  <rect x="374" y="88" width="310" height="184" rx="11" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
-                  <text x="529" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#2F5278">알람 정제 및 규칙 표준화</text>
-                  <text x="529" y="176" text-anchor="middle" font-size="16" fill="#1F2328">• Slack 알람 규칙·시인성 통일</text>
-                  <text x="529" y="206" text-anchor="middle" font-size="16" fill="#1F2328">• 불필요 노이즈 알람 통합/삭제</text>
-                  <text x="529" y="236" text-anchor="middle" font-size="16" fill="#1F2328">• CMDB 기반 직관적 수집 규칙</text>
+                <g class="flow-node" data-desc="Slack 알람 표준화, 10분 주기 해결 알람 자동 회수(Strike), 변경 시 Interactive 승인 워크플로우를 구축했습니다.">
+                  <rect x="374" y="70" width="310" height="196" rx="11" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="529" y="114" text-anchor="middle" font-size="19" font-weight="700" fill="#2F5278">알람 라이프사이클 자동화</text>
+                  <text x="529" y="150" text-anchor="middle" font-size="16" fill="#1F2328">• Slack 알람 규칙·상세 정보 통일</text>
+                  <text x="529" y="180" text-anchor="middle" font-size="16" fill="#1F2328">• 해결 Problem 자동 회수(Strike)</text>
+                  <text x="529" y="210" text-anchor="middle" font-size="16" fill="#1F2328">• 반복 알람 통합·노이즈 제거</text>
+                  <text x="529" y="240" text-anchor="middle" font-size="16" fill="#1F2328">• Slack Interactive 승인 반영</text>
                 </g>
 
-                <g class="flow-node" data-desc="알람 빈도를 기존의 60%로 줄여 대응 가능한 형태로 정리하고, 누구나 관리할 수 있도록 표준화했습니다.">
-                  <rect x="740" y="88" width="292" height="184" rx="11" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
-                  <text x="886" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#2E5E48">정제 및 표준화 성과</text>
-                  <text x="886" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">• 알람 빈도 기존 60%로 감축</text>
-                  <text x="886" y="206" text-anchor="middle" font-size="16" fill="#1F2328">• 반복 알람 통합 → 장기 통찰</text>
-                  <text x="886" y="236" text-anchor="middle" font-size="16" fill="#1F2328">• 팀 내 누구나 대응 가능 표준화</text>
+                <g class="flow-node" data-desc="알람 빈도를 기존 60% 수준으로 줄이고, 일일 정합성 검증 및 미해소 알람 리포트로 선제 운영 체계를 확립했습니다.">
+                  <rect x="740" y="70" width="292" height="196" rx="11" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="886" y="114" text-anchor="middle" font-size="19" font-weight="700" fill="#2E5E48">정제 · 거버넌스 성과</text>
+                  <text x="886" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5E48">• 알람 기존 60% 수준 감축</text>
+                  <text x="886" y="180" text-anchor="middle" font-size="16" fill="#1F2328">• 일일 미해소 알람 요약 발송</text>
+                  <text x="886" y="210" text-anchor="middle" font-size="16" fill="#1F2328">• 등록 누락·장애 상시 탐지</text>
+                  <text x="886" y="240" text-anchor="middle" font-size="16" fill="#1F2328">• 팀 내 누구나 대응 표준화</text>
                 </g>
 
-                <line x1="318" y1="180" x2="368" y2="180" stroke="#2F5278" stroke-width="2.2" marker-end="url(#arr-p1)"/>
-                <line x1="684" y1="180" x2="734" y2="180" stroke="#2E5E48" stroke-width="2.2" marker-end="url(#arr-p2)"/>
+                <line x1="318" y1="168" x2="368" y2="168" stroke="#2F5278" stroke-width="2.2" marker-end="url(#arr-p1)"/>
+                <line x1="684" y1="168" x2="734" y2="168" stroke="#2E5E48" stroke-width="2.2" marker-end="url(#arr-p2)"/>
 
                 <!-- Bottom Operational Flow -->
-                <rect x="28" y="330" width="1004" height="196" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
-                <text x="56" y="370" font-size="18" font-weight="700" fill="#26292E">부서별 제공 및 공통 운영 기반</text>
-                <text x="56" y="408" font-size="17" fill="#1F2328">• Grafana 대시보드 제공 : 운영팀·개발팀 각 부서 수집 요청에 맞춘 Grouping 규칙 추가 적용</text>
-                <text x="56" y="444" font-size="17" fill="#1F2328">• 관리 일반화 : 특정 담당자만 수행하던 Zabbix 수집·알람 관리를 CMDB 기준 규칙으로 일반화</text>
-                <text x="56" y="480" font-size="17" fill="#434950">• 공통 기반 : CMDB 자산 기준 정보 + 4개 국가 IDC · 5개 지역 Azure 약 3,000대 장비</text>
+                <rect x="28" y="316" width="1004" height="214" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
+                <text x="56" y="356" font-size="18" font-weight="700" fill="#26292E">일일 정합성 검증 리포트 및 부서별 대시보드 제공</text>
+                <text x="56" y="394" font-size="17" fill="#1F2328">• 일일 CMDB-Zabbix Diff : IP 중복 · Hostname 불일치 · 미등록/삭제 대상 · Agent Unreachable 자동 탐지</text>
+                <text x="56" y="430" font-size="17" fill="#1F2328">• 일일 미해소 알람 통계 : CPU/Memory/Disk Warning 집계 및 Critical 개별 상세 재고지</text>
+                <text x="56" y="466" font-size="17" fill="#1F2328">• Grafana 대시보드 제공 : 운영팀·개발팀 각 부서 수집 요청에 맞춘 Grouping 규칙 적용</text>
+                <text x="56" y="502" font-size="16" fill="#434950">• 공통 기반 : 4개국 IDC · 5개 지역 Azure 글로벌 19개 Proxy · 약 3,100대 Host · 47만여 Item</text>
+              </svg>
+            </div>
+
+            <!-- Subtab 1-4: Zabbix 8.0 LTS Clean Redesign (NEW) -->
+            <div class="subdiagram-pane" id="zbx-4">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top: Legacy Bottlenecks -->
+                <rect x="24" y="20" width="1012" height="168" rx="12" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                <text x="48" y="54" font-size="18" font-weight="700" fill="#7C5626">현행(6.2.9) 구조적 한계 (기각 대안: Template tag 바인딩 · Group 네이밍 · 다단계 Profile Template)</text>
+
+                <g class="flow-node" data-desc="CMDB 태그 조합으로 Hostgroup이 3,800여 개까지 폭증(실활용 ~300개)하며 예외 규칙 관리가 어려웠습니다.">
+                  <rect x="44" y="74" width="304" height="96" rx="9" fill="#FAF9F6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="196" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#7C5626">Hostgroup 3,800여 개 폭증</text>
+                  <text x="196" y="144" text-anchor="middle" font-size="16" fill="#434950">실활용 ~300개 · 예외 불가</text>
+                </g>
+
+                <g class="flow-node" data-desc="알람 채널별 MediaType과 Trigger Action을 분기하면서 Condition 조합이 폭발적으로 증가했습니다.">
+                  <rect x="378" y="74" width="304" height="96" rx="9" fill="#FAF9F6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="530" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#7C5626">채널별 Trigger Action 난립</text>
+                  <text x="530" y="144" text-anchor="middle" font-size="16" fill="#434950">Condition 조합 폭발</text>
+                </g>
+
+                <g class="flow-node" data-desc="Hostname 기반 Autoregistration은 IP 스왑이나 호스트명 재활용 시 등록 충돌 및 누락을 유발했습니다.">
+                  <rect x="712" y="74" width="304" height="96" rx="9" fill="#FAF9F6" stroke="#C9AA7E" stroke-width="1.6"/>
+                  <text x="864" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#7C5626">Hostname 기반 등록 충돌</text>
+                  <text x="864" y="144" text-anchor="middle" font-size="16" fill="#434950">IP 스왑 · 재활용 시 누락</text>
+                </g>
+
+                <!-- Downward Arrows -->
+                <line x1="196" y1="188" x2="196" y2="232" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="530" y1="188" x2="530" y2="232" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="864" y1="188" x2="864" y2="232" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+
+                <!-- Bottom: 8.0 LTS Clean Architecture -->
+                <rect x="24" y="240" width="1012" height="316" rx="12" fill="#FFFFFF" stroke="#94AECB" stroke-width="1.8"/>
+                <text x="48" y="276" font-size="18" font-weight="700" fill="#2F5278">차세대 Zabbix 8.0 LTS(Agent2) 클린 재설계 · 전용 FastAPI + PostgreSQL 핸들러 (진행 중)</text>
+
+                <g class="flow-node" data-desc="Host name = CI, Visible name = CMDB 호스트명으로 식별자를 일원화하고 Autoregistration 단일 진입 경로 및 미등록 자산 임시 CI 체계를 설계했습니다.">
+                  <rect x="44" y="298" width="304" height="150" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="196" y="334" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">CI 기반 단일 진입</text>
+                  <text x="196" y="366" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">Host name = CI 일원화</text>
+                  <text x="196" y="394" text-anchor="middle" font-size="16" fill="#434950">Visible = CMDB 호스트명</text>
+                  <text x="196" y="422" text-anchor="middle" font-size="16" fill="#434950">Autoreg 단일 경로·임시 CI</text>
+                </g>
+
+                <g class="flow-node" data-desc="전용 FastAPI 규칙 엔진에서 그룹 소속·Template 바인딩(bind)·알람 라우팅(route)·상태 제어(state)를 분리하고, OS Item←Trigger 1단계 상속과 점검 API 연동 Trigger 선별 제어를 설계했습니다.">
+                  <rect x="378" y="298" width="304" height="150" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="530" y="334" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">FastAPI 규칙 엔진 분리</text>
+                  <text x="530" y="366" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">bind · route · state 분리</text>
+                  <text x="530" y="394" text-anchor="middle" font-size="16" fill="#434950">1단계 Template 상속 표준</text>
+                  <text x="530" y="422" text-anchor="middle" font-size="16" fill="#434950">점검 API → Trigger 선별제어</text>
+                </g>
+
+                <g class="flow-node" data-desc="Zabbix Trigger Action 1개를 단일 Webhook 출구로 통합하고 비동기 큐·eventid 중복 제거·Host↔Channel 라우팅·복구 시 원 메시지 Strike 및 스레드 댓글을 처리합니다.">
+                  <rect x="712" y="298" width="304" height="150" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="864" y="334" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">단일 Webhook 알람 출구</text>
+                  <text x="864" y="366" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">Trigger Action 1개 통합</text>
+                  <text x="864" y="394" text-anchor="middle" font-size="16" fill="#434950">비동기 큐 · eventid 중복제거</text>
+                  <text x="864" y="422" text-anchor="middle" font-size="16" fill="#434950">복구 Strike + 스레드 댓글</text>
+                </g>
+
+                <!-- Governance Bar -->
+                <g class="flow-node" data-desc="전용 핸들러는 Zabbix와 DB·계정을 격리하고, 모든 API 변경 작업에 dry-run·감사 로그(audit)·API 메서드 allowlist를 적용합니다.">
+                  <rect x="44" y="468" width="972" height="68" rx="9" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.7"/>
+                  <text x="530" y="509" text-anchor="middle" font-size="17" font-weight="700" fill="#26292E">
+                    안전성 · 거버넌스 원칙 : Zabbix DB·계정 격리  |  변경 dry-run · 감사 로그(audit)  |  API 메서드 allowlist
+                  </text>
+                </g>
               </svg>
             </div>
           </div>
 
           <div class="inspector-bar">
             <span class="inspector-badge">노드 설명</span>
-            <p class="inspector-text" data-default-desc="상단 서브탭을 클릭해 CMDB 연동·Master 분리, TimescaleDB 벤치마크, 알람 정제 흐름을 전환할 수 있습니다.">
-              상단 서브탭을 클릭해 CMDB 연동·Master 분리, TimescaleDB 벤치마크, 알람 정제 흐름을 전환할 수 있습니다.
+            <p class="inspector-text" data-default-desc="상단 서브탭을 클릭해 CMDB 연동·Master 분리, TimescaleDB 압축, 알람 회수·정합성, 8.0 LTS 차세대 재설계 흐름을 확인하세요.">
+              상단 서브탭을 클릭해 CMDB 연동·Master 분리, TimescaleDB 압축, 알람 회수·정합성, 8.0 LTS 차세대 재설계 흐름을 확인하세요.
             </p>
           </div>
         </div>
@@ -1244,11 +1318,11 @@
         <!-- Right 35%: 1:1 Resume Content -->
         <aside class="resume-panel">
           <div class="panel-heading-box">
-            <h2 class="project-main-title">Zabbix 자동화된 모니터링 체계 및 알람 구축</h2>
-            <p class="project-meta-text">2023.03 - 2024.06 | 주 담당자로서 설계 및 구축 진행</p>
+            <h2 class="project-main-title">Zabbix 자동화된 모니터링 체계 및 알람 구축 · 8.0 LTS 재설계</h2>
+            <p class="project-meta-text">2023.03 - 현재 (1차 23.03~24.06 / 8.0 LTS 재설계 진행) | 주 담당</p>
             <div class="stack-badges">
-              <span class="stack-badge">Zabbix</span>
-              <span class="stack-badge">Python</span>
+              <span class="stack-badge">Zabbix (6.2→8.0 LTS)</span>
+              <span class="stack-badge">Python (FastAPI)</span>
               <span class="stack-badge">PostgreSQL</span>
               <span class="stack-badge">TimescaleDB</span>
               <span class="stack-badge">Grafana</span>
@@ -1258,27 +1332,26 @@
           <div class="resume-block">
             <h3 class="resume-block-title">1. 배경 및 목적</h3>
             <ul class="resume-bullets">
-              <li>4개 국가 IDC, 5개 지역 Azure 약 3,000대 장비 메트릭 수집</li>
-              <li>버전 업그레이드와 함께 수기 설정 불일치, 현행에 맞지 않는 Master/Proxy 구성, 무분별한 과다 알람 개선</li>
+              <li>4개국 IDC·5개 지역 Azure 글로벌 <strong>19개 Proxy, 약 3,100대 Host·47만여 Item</strong> 메트릭 수집 운영</li>
+              <li>수기 불일치·Master 비효율·과다 알람 개선 후, 비-LTS EOS·Group 폭증 한계 해소를 위해 8.0 LTS 클린 재설계 착수</li>
             </ul>
           </div>
 
           <div class="resume-block">
             <h3 class="resume-block-title">2. 설계 및 실행</h3>
             <ul class="resume-bullets">
-              <li>CMDB 중심 수집 규칙 작성 및 스케줄링된 Python 스크립트로 불일치 최소화</li>
-              <li>혼용된 N/W 인프라·OS 서버 메트릭을 Master 단위로 분리(ACL 분리·수집 최적화)</li>
-              <li>20개 장비·30초 단위·100개 난수 데이터 벤치마크(부하·축적량 계산) 후 TimescaleDB 도입</li>
-              <li>부서별 요청에 맞춘 Grouping 규칙 추가 및 운영팀·개발팀 Grafana 대시보드 제공</li>
+              <li>CMDB(CI·3단계 계층 태그) 기반 Python 동기화, Slack Interactive 승인 반영, N/W·OS Master 분리 및 가상 Host 통합 수집</li>
+              <li>해결 알람 자동 회수(Strike), 일일 CMDB 정합성 검증(Diff)·미해소 알람 리포트 구축 및 난수 벤치마크 후 TimescaleDB 도입</li>
+              <li><strong>8.0 LTS 클린 재설계 진행 중</strong>: Host name=CI 일원화, 전용 FastAPI 규칙 엔진(bind·route·state 분리), 1단계 Template 상속, 단일 Webhook 출구·dry-run/audit</li>
             </ul>
           </div>
 
           <div class="resume-block">
             <h3 class="resume-block-title">3. 성과</h3>
             <ul class="resume-bullets">
-              <li>일부 담당자 중심 관리를 일반화하여 누구나 대응 가능하도록 표준화</li>
-              <li>2년치 메트릭 데이터 기준 기존 <strong>12TB에서 3~4TB 수준으로 압축</strong></li>
-              <li>알람 빈도를 <strong>기존의 60%로 감축</strong>하고 반복성 알람을 통합해 장기 통찰 확보</li>
+              <li>특정 담당자 의존 관리를 CMDB·승인 체계로 일반화하여 운영 표준화</li>
+              <li>2년치 메트릭 데이터 기준 기존 <strong>12TB에서 3~4TB(약 70%) 압축</strong></li>
+              <li>알람 빈도 <strong>기존 60% 수준 감축</strong>, 자동 회수·일일 정합성 검증으로 등록 누락·Agent 장애 상시 탐지</li>
             </ul>
           </div>
 
@@ -1286,8 +1359,8 @@
             <h3 class="resume-block-title">4. 회고</h3>
             <div class="retro-surface">
               <ul class="resume-bullets">
-                <li>비-LTS(6.2.9) 업그레이드로 OS보다 빠른 EOS를 경험 → 기반 OS·미들웨어 LTS 지원 주기 사전 검증 기준 수립</li>
-                <li>별도 웹 콘솔 없이 자체 Group 로직만 활용하다 보니 불필요 Group 생성 및 변칙 요구 대응 한계 체감</li>
+                <li>비-LTS(6.2.9) 빠른 EOS와 자동 생성 Hostgroup <strong>3,800여 개 폭증</strong>(실활용 ~300개) 한계를 경험</li>
+                <li>기반 OS·미들웨어 LTS 주기 사전 검증 기준을 수립하고, 기각 대안 검증을 거쳐 8.0 LTS + 전용 FastAPI 핸들러로 구조적 해결 진행 중</li>
               </ul>
             </div>
           </div>
@@ -1299,134 +1372,220 @@
          TAB 2: KUBERNETES CLUSTER 구축 및 AI 커스텀 이미지 배포/서비스환경 구축
          =================================================================== -->
     <section class="tab-panel" data-tab-panel="2" data-theme-scope="p2">
-      <h2 class="print-only-heading">02. Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축</h2>
+      <h2 class="print-only-heading">02. 폐쇄망 Kubernetes 클러스터 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스 환경 구축</h2>
 
       <div class="workspace-grid">
         <div class="canvas-card">
           <div class="canvas-topbar">
             <div class="subtab-bar" role="tablist" aria-label="Kubernetes 서브 다이어그램">
-              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="k8s-1">관리·서비스 클러스터 분리 및 MCP 배포</button>
-              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="k8s-2">Cilium 단일 대표 IP 및 CMDB 호환 구조</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-subtab="k8s-1">폐쇄망 관리·서비스 분리 및 GitOps</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="k8s-2">Cilium 단일 대표 IP·VIP Binder</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="k8s-3">Vault·ESO 및 eBPF 관찰가능성</button>
             </div>
             <button type="button" class="expand-toggle-btn" data-expand-btn>다이어그램 확대</button>
           </div>
 
           <div class="svg-stage">
-            <!-- Subtab 2-1: Cluster Separation & MCP Delivery -->
+            <!-- Subtab 2-1: Air-gapped Cluster Separation & GitOps -->
             <div class="subdiagram-pane active" id="k8s-1">
               <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
                 <!-- Step 1: Vibe Coding + MCP -->
-                <g class="flow-node" data-desc="비개발 부서의 Vibe Coding 지원 요청을 수용하여 MCP를 통해 통일된 ImageBase 위에서 작업하도록 구성했습니다.">
-                  <rect x="24" y="56" width="268" height="156" rx="11" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
-                  <text x="158" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#4E447A">비개발 부서 Vibe Coding</text>
-                  <text x="158" y="134" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">MCP 통일 ImageBase</text>
-                  <text x="158" y="164" text-anchor="middle" font-size="16" fill="#434950">공통 보안조치 자동 대응</text>
-                  <text x="158" y="190" text-anchor="middle" font-size="16" fill="#434950">설정 분리 설계 적용</text>
+                <g class="flow-node" data-desc="비개발 부서의 Vibe Coding 지원 요청을 수용하여 MCP 통일 ImageBase와 표준 YAML 템플릿 기반 앱 저장소로 온보딩을 표준화했습니다.">
+                  <rect x="24" y="48" width="268" height="176" rx="11" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
+                  <text x="158" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#4E447A">비개발 부서 Vibe Coding</text>
+                  <text x="158" y="124" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">MCP 통일 ImageBase</text>
+                  <text x="158" y="154" text-anchor="middle" font-size="16" fill="#434950">표준 YAML 템플릿 생성</text>
+                  <text x="158" y="180" text-anchor="middle" font-size="16" fill="#434950">공통 보안조치 자동 반영</text>
+                  <text x="158" y="206" text-anchor="middle" font-size="16" fill="#434950">인프라·앱 저장소 분리</text>
+                </g>
+
+                <!-- Air-gapped Private Registry -->
+                <g class="flow-node" data-desc="외부 인터넷이 차단된 폐쇄망(Air-gapped) 환경에서 사내 프라이빗 OCI/이미지 레지스트리만으로 컨테이너 이미지와 Helm Chart를 조달합니다.">
+                  <rect x="24" y="252" width="268" height="136" rx="11" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.8"/>
+                  <text x="158" y="294" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">폐쇄망 (Air-gapped)</text>
+                  <text x="158" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2328">사내 프라이빗 OCI 레지스트리</text>
+                  <text x="158" y="354" text-anchor="middle" font-size="16" fill="#434950">이미지 · Helm Chart 내부 조달</text>
                 </g>
 
                 <!-- Step 2: Management Cluster -->
                 <rect x="342" y="36" width="320" height="352" rx="12" fill="#FFFFFF" stroke="#94AECB" stroke-width="1.8"/>
-                <text x="502" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">관리 클러스터 (Management K8s)</text>
-                <text x="502" y="98" text-anchor="middle" font-size="16" fill="#656C75">관리 시스템 전담 · 확장성 및 안정성 확보</text>
+                <text x="502" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">관리 클러스터 (MGT · 3노드 HA)</text>
+                <text x="502" y="98" text-anchor="middle" font-size="16" fill="#656C75">kube-vip VIP · Hub 통합 관리</text>
 
-                <g class="flow-node" data-desc="관리 클러스터의 ArgoCD가 서비스 클러스터로 일방(단방향) 자동 배포를 수행합니다.">
-                  <rect x="368" y="122" width="268" height="106" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
-                  <text x="502" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">ArgoCD 배포 관리</text>
-                  <text x="502" y="196" text-anchor="middle" font-size="16" fill="#1F2328">서비스 클러스터로 일방 배포</text>
+                <g class="flow-node" data-desc="ArgoCD App-of-Apps와 ApplicationSet으로 양 클러스터를 선언 관리하며, 폐쇄망 안전성을 위해 Manual Sync · No-Prune · ServerSideApply 원칙을 적용합니다.">
+                  <rect x="368" y="122" width="268" height="116" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="502" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">ArgoCD GitOps (Hub)</text>
+                  <text x="502" y="186" text-anchor="middle" font-size="16" fill="#1F2328">ApplicationSet 선언 관리</text>
+                  <text x="502" y="214" text-anchor="middle" font-size="16" font-weight="600" fill="#2F5278">Manual Sync · AppProject 격리</text>
                 </g>
 
-                <g class="flow-node" data-desc="SSL 키 등 민감 인증 정보를 관리 클러스터의 Vault 서비스에서 통합 담당합니다.">
-                  <rect x="368" y="252" width="268" height="106" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
-                  <text x="502" y="296" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">Vault 서비스</text>
-                  <text x="502" y="326" text-anchor="middle" font-size="16" fill="#1F2328">SSL 키 및 관리 시크릿 전담</text>
+                <g class="flow-node" data-desc="관리 클러스터의 Vault Raft HA(3노드)와 ESO AppRole을 통해 시크릿 및 공인 와일드카드 TLS 인증서를 양 클러스터에 자동 배포합니다.">
+                  <rect x="368" y="256" width="268" height="106" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="502" y="296" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">Vault HA (Raft 3노드)</text>
+                  <text x="502" y="326" text-anchor="middle" font-size="16" fill="#1F2328">ESO 연동 TLS · 시크릿 중앙화</text>
                 </g>
 
                 <!-- Step 3: Service Cluster -->
                 <rect x="714" y="36" width="322" height="352" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.8"/>
-                <text x="875" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">서비스 클러스터 (Service K8s)</text>
-                <text x="875" y="98" text-anchor="middle" font-size="16" fill="#656C75">일방 배포 수신 · 외부 서비스 전담</text>
+                <text x="875" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">서비스 클러스터 (SVC · 3노드)</text>
+                <text x="875" y="98" text-anchor="middle" font-size="16" fill="#656C75">승인 기반 단방향 배포 수신</text>
 
                 <g class="flow-node" data-desc="VM 제공 시 최대 3일 소요되던 환경을 수 시간 내 제공하며 현재 8개 사내 서비스를 안정 운영 중입니다.">
                   <rect x="740" y="122" width="270" height="122" rx="9" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
-                  <text x="875" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">외부 컨테이너 서비스 제공</text>
-                  <text x="875" y="194" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">최대 3일 → 수 시간 내 단축</text>
-                  <text x="875" y="222" text-anchor="middle" font-size="16" fill="#434950">현재 8개 서비스 운영 중</text>
+                  <text x="875" y="162" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">컨테이너 서비스 제공</text>
+                  <text x="875" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">최대 3일 → 수 시간 내 단축</text>
+                  <text x="875" y="220" text-anchor="middle" font-size="16" fill="#434950">현재 8개 서비스 운영 중</text>
                 </g>
 
-                <g class="flow-node" data-desc="변경 요구사항 발생 시 이미지 재빌드 없이 간편하게 설정 변경만으로 대응할 수 있도록 분리 설계했습니다.">
-                  <rect x="740" y="264" width="270" height="94" rx="9" fill="#FAF9F6" stroke="#8FB6A1" stroke-width="1.6"/>
-                  <text x="875" y="304" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">변경 요구사항 간편 대응</text>
-                  <text x="875" y="332" text-anchor="middle" font-size="16" fill="#434950">설정 변경만으로 즉시 반영</text>
+                <g class="flow-node" data-desc="AppProject RBAC으로 전용 네임스페이스·허용 리소스를 격리하고, 변경 요청은 설정 변경만으로 즉시 대응 가능하게 분리 설계했습니다.">
+                  <rect x="740" y="264" width="270" height="98" rx="9" fill="#FAF9F6" stroke="#8FB6A1" stroke-width="1.6"/>
+                  <text x="875" y="302" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2328">네임스페이스 격리 · 설정 분리</text>
+                  <text x="875" y="332" text-anchor="middle" font-size="16" fill="#434950">이미지 재빌드 없이 설정 반영</text>
                 </g>
 
-                <line x1="292" y1="156" x2="362" y2="156" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
-                <line x1="636" y1="175" x2="734" y2="175" stroke="#2E5E48" stroke-width="2.2" marker-end="url(#arr-p2)"/>
-                <path d="M 636 305 L 686 305 L 686 195 L 734 195" fill="none" stroke="#2F5278" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
+                <line x1="292" y1="146" x2="362" y2="146" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="292" y1="308" x2="336" y2="308" stroke="#7C5626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p3)"/>
+                <line x1="636" y1="178" x2="734" y2="178" stroke="#2E5E48" stroke-width="2.2" marker-end="url(#arr-p2)"/>
+                <path d="M 636 308 L 686 308 L 686 198 L 734 198" fill="none" stroke="#2F5278" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-p1)"/>
 
                 <!-- Bottom Resource Efficiency Bar -->
                 <g class="flow-node" data-desc="개별 VM(OS Base) 제공 대비 기본 소모 리소스 부담을 대폭 해소하고 반복되는 OS EOS 피로감을 줄였습니다.">
                   <rect x="24" y="424" width="1012" height="126" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.8"/>
-                  <text x="52" y="464" font-size="18" font-weight="700" fill="#26292E">VM(OS Base) 제공 대비 기본 소모 리소스 절감 및 OS EOS 해소</text>
+                  <text x="52" y="464" font-size="18" font-weight="700" fill="#26292E">VM(OS Base) 제공 대비 기본 소모 리소스 절감 및 반자동화 GitOps 표준화</text>
                   <text x="52" y="498" font-size="17" font-weight="700" fill="#2E5E48">• 기본 메모리 절약 : 4 GB → ~100 MB    |    기본 디스크 절약 : 60 GB → ~1 GB</text>
-                  <text x="52" y="528" font-size="16" fill="#434950">• 난립하던 서버 요청에 반자동화 형태로 대응하여 운영 업무 피로도 대폭 감소</text>
+                  <text x="52" y="528" font-size="16" fill="#434950">• 폐쇄망 환경에서 승인 기반 GitOps(Manual Sync)와 표준 템플릿으로 운영 피로도 및 변경 리스크 동시 해소</text>
                 </g>
               </svg>
             </div>
 
-            <!-- Subtab 2-2: Cilium Single IP & Legacy CMDB Compatibility -->
+            <!-- Subtab 2-2: Cilium Single IP, VLAN VIP Binder & Legacy CMDB Compatibility -->
             <div class="subdiagram-pane" id="k8s-2">
               <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
                 <!-- Top: Service Cluster Internal Pods (Hidden from CMDB) -->
-                <rect x="44" y="28" width="972" height="364" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.8"/>
-                <text x="72" y="64" font-size="18" font-weight="700" fill="#2E5E48">서비스 클러스터 내부 네트워크 설계 (기존 VM/물리서버 중심 CMDB 호환)</text>
+                <rect x="44" y="24" width="972" height="378" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.8"/>
+                <text x="72" y="60" font-size="18" font-weight="700" fill="#2E5E48">Cilium eBPF 네트워킹 · 자체 VIP Binder DaemonSet (기존 VM 중심 CMDB 호환)</text>
 
-                <g class="flow-node" data-desc="동적으로 생성·소멸하는 하위 Pod 및 세부 K8s 구성은 기존 CMDB에서 직접 관리하지 않도록 경계를 분리했습니다.">
-                  <rect x="74" y="96" width="276" height="156" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
-                  <text x="212" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">하위 Pod 및 내부 구성</text>
-                  <text x="212" y="178" text-anchor="middle" font-size="16" fill="#1F2328">동적 스케일링 컨테이너</text>
-                  <text x="212" y="208" text-anchor="middle" font-size="16" font-weight="600" fill="#434950">(CMDB 직접 관리 제외)</text>
+                <g class="flow-node" data-desc="동적으로 생성·소멸하는 하위 Pod 및 내부 구성은 기존 CMDB 관리 대상에서 분리하여 운영 복잡도를 제거했습니다.">
+                  <rect x="74" y="88" width="272" height="192" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="210" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">하위 Pod 및 내부 구성</text>
+                  <text x="210" y="170" text-anchor="middle" font-size="16" fill="#1F2328">Native Routing · eBPF</text>
+                  <text x="210" y="198" text-anchor="middle" font-size="16" fill="#1F2328">kube-proxy Replacement</text>
+                  <text x="210" y="232" text-anchor="middle" font-size="16" font-weight="600" fill="#434950">(CMDB 직접 관리 제외)</text>
                 </g>
 
-                <g class="flow-node" data-desc="인바운드 진입 트래픽을 Cilium LoadBalancer와 L2 Announcement로 수신합니다.">
-                  <rect x="404" y="92" width="286" height="84" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
-                  <text x="547" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">Cilium LoadBalancer</text>
-                  <text x="547" y="156" text-anchor="middle" font-size="16" fill="#1F2328">+ L2 Announcement (Ingress)</text>
+                <g class="flow-node" data-desc="Cilium LB-IPAM, L2 Announcement, Embedded Envoy dedicated Ingress로 서비스당 전용 인바운드 VIP를 할당합니다.">
+                  <rect x="396" y="88" width="298" height="88" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="545" y="124" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">Cilium LB · L2 · Envoy Ingress</text>
+                  <text x="545" y="154" text-anchor="middle" font-size="16" fill="#1F2328">서비스당 전용 VIP (dedicated)</text>
                 </g>
 
-                <g class="flow-node" data-desc="아웃바운드 트래픽을 Cilium Egress Gateway로 제어하여 외부 통신 출발 IP를 일치시켰습니다.">
-                  <rect x="404" y="196" width="286" height="84" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
-                  <text x="547" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">Cilium Egress Gateway</text>
-                  <text x="547" y="260" text-anchor="middle" font-size="16" fill="#1F2328">아웃바운드 출발 IP 고정 (Egress)</text>
+                <g class="flow-node" data-desc="Cilium Egress Gateway SNAT로 아웃바운드 출발 IP를 인바운드 VIP와 일치시켜 양방향 단일 IP를 보장합니다.">
+                  <rect x="396" y="192" width="298" height="88" rx="9" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="545" y="228" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5278">Cilium Egress Gateway</text>
+                  <text x="545" y="258" text-anchor="middle" font-size="16" fill="#1F2328">아웃바운드 SNAT 출발 IP 고정</text>
                 </g>
 
-                <g class="flow-node" data-desc="Ingress/Egress IP를 하나로 통일하여 사내 네트워크에서는 K8s 서비스가 하나의 일반 VM으로 보이도록 설계했습니다.">
-                  <rect x="744" y="96" width="244" height="184" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.9"/>
-                  <text x="866" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">Ingress / Egress</text>
-                  <text x="866" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">단일 대표 IP 통일</text>
-                  <text x="866" y="212" text-anchor="middle" font-size="16" fill="#1F2328">네트워크상 서비스가</text>
-                  <text x="866" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">하나의 VM으로 인식</text>
+                <g class="flow-node" data-desc="Ingress/Egress IP를 하나로 통일하여 사내 네트워크에서는 K8s 서비스가 하나의 일반 VM으로 인식됩니다.">
+                  <rect x="744" y="88" width="244" height="192" rx="10" fill="#F6F0E6" stroke="#C9AA7E" stroke-width="1.9"/>
+                  <text x="866" y="142" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">Ingress / Egress</text>
+                  <text x="866" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">단일 대표 VIP 통일</text>
+                  <text x="866" y="208" text-anchor="middle" font-size="16" fill="#1F2328">관리 · 앱 VLAN 분리</text>
+                  <text x="866" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2328">단일 VM처럼 인식</text>
                 </g>
 
-                <line x1="350" y1="142" x2="398" y2="134" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
-                <line x1="350" y1="210" x2="398" y2="234" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
-                <line x1="690" y1="134" x2="738" y2="162" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
-                <line x1="690" y1="238" x2="738" y2="210" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+                <!-- Custom VIP Binder DaemonSet callout -->
+                <g class="flow-node" data-desc="L2 Announcement 리더 노드에만 VLAN 인터페이스 VIP를 동적 바인딩·라벨 동기화하는 자체 DaemonSet을 구현해 ConfigMap 수정만으로 무재시작 VIP 확장이 가능합니다.">
+                  <rect x="74" y="302" width="914" height="78" rx="9" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.7"/>
+                  <text x="531" y="336" text-anchor="middle" font-size="17" font-weight="700" fill="#4E447A">자체 VIP Binder DaemonSet (관리용 VLAN · 앱 전용 VLAN 분리 바인딩)</text>
+                  <text x="531" y="364" text-anchor="middle" font-size="16" fill="#1F2328">L2 리더 노드 라벨 동기화 + ConfigMap 주기 감시로 재기동 없이 신규 서비스 VIP 동적 반영</text>
+                </g>
 
-                <text x="530" y="346" text-anchor="middle" font-size="16" fill="#434950">
-                  설계 의도 : Kubernetes 확장성을 담지 못하는 기존 CMDB 구조를 변경하지 않고 컨테이너 서비스를 수용
-                </text>
+                <line x1="346" y1="138" x2="390" y2="132" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="346" y1="226" x2="390" y2="236" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+                <line x1="694" y1="132" x2="738" y2="160" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
+                <line x1="694" y1="236" x2="738" y2="208" stroke="#7C5626" stroke-width="2" marker-end="url(#arr-p3)"/>
 
                 <!-- Arrow down to CMDB Foundation -->
-                <line x1="866" y1="280" x2="866" y2="438" stroke="#7C5626" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr-p3)"/>
+                <line x1="866" y1="280" x2="866" y2="440" stroke="#7C5626" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr-p3)"/>
 
                 <!-- Bottom Foundation: Legacy VM/Physical CMDB -->
                 <g class="flow-node" data-desc="기존 VM/물리서버 중심 CMDB에는 오직 서비스 대표 IP 하나만 등록하여 자산 존재를 명확히 인지·관리합니다.">
-                  <rect x="44" y="444" width="972" height="104" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.9"/>
-                  <text x="530" y="486" text-anchor="middle" font-size="18" font-weight="700" fill="#26292E">
+                  <rect x="44" y="446" width="972" height="104" rx="11" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.9"/>
+                  <text x="530" y="488" text-anchor="middle" font-size="18" font-weight="700" fill="#26292E">
                     기반 : 기존 VM / 물리서버 관리 중심 CMDB &amp; 사내 네트워크
                   </text>
-                  <text x="530" y="518" text-anchor="middle" font-size="17" font-weight="600" fill="#7C5626">
-                    하위 Pod 구성은 비관리  →  오직 서비스별 [대표 IP 1개]만 등록하여 단일 VM처럼 인지·호환
+                  <text x="530" y="520" text-anchor="middle" font-size="17" font-weight="600" fill="#7C5626">
+                    하위 Pod 구성은 비관리  →  오직 서비스별 [대표 VIP 1개]만 등록하여 단일 VM처럼 인지·호환
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Subtab 2-3: Vault/ESO Secrets & eBPF Observability (NEW) -->
+            <div class="subdiagram-pane" id="k8s-3">
+              <svg viewBox="0 0 1060 580" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top Track: Vault + ESO + cert-manager + Storage -->
+                <rect x="24" y="20" width="1012" height="224" rx="12" fill="#FFFFFF" stroke="#DEDBD4" stroke-width="1.6"/>
+                <text x="48" y="54" font-size="18" font-weight="700" fill="#2F5278">1. 시크릿 · TLS 인증서 자동화 및 스토리지 구성</text>
+
+                <g class="flow-node" data-desc="관리 클러스터에 Vault HA(Raft 3노드, Shamir 3/5)를 구성하고, 재기동 봉인 복구용 무권한(no-RBAC) Python auto-unseal 헬퍼를 설계·모의 검증했습니다.">
+                  <rect x="44" y="76" width="304" height="148" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.8"/>
+                  <text x="196" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">Vault HA (Raft 3노드)</text>
+                  <text x="196" y="144" text-anchor="middle" font-size="16" fill="#1F2328">Shamir 3/5 · Retain PV</text>
+                  <text x="196" y="172" text-anchor="middle" font-size="16" fill="#434950">클러스터별 read-only AppRole</text>
+                  <text x="196" y="200" text-anchor="middle" font-size="16" fill="#434950">무권한 Python auto-unseal</text>
+                </g>
+
+                <g class="flow-node" data-desc="External Secrets Operator(ESO)와 cert-manager(자체 Root CA)를 연동해 내부 mTLS와 공인 와일드카드 TLS 인증서를 양 클러스터에 자동 배포·주기 갱신합니다.">
+                  <rect x="378" y="76" width="304" height="148" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="530" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">ESO + cert-manager</text>
+                  <text x="530" y="144" text-anchor="middle" font-size="16" fill="#1F2328">자체 Root CA (내부 mTLS)</text>
+                  <text x="530" y="172" text-anchor="middle" font-size="16" fill="#434950">와일드카드 TLS 양 클러스터 배포</text>
+                  <text x="530" y="200" text-anchor="middle" font-size="16" fill="#434950">1시간 주기 자동 Refresh 동기화</text>
+                </g>
+
+                <g class="flow-node" data-desc="워크로드 특성에 맞춰 노드 고정형 local-path(Retain 정책 분리)와 사내 NAS 연동 NFS CSI를 병행 운용합니다.">
+                  <rect x="712" y="76" width="304" height="148" rx="10" fill="#FAF9F6" stroke="#C9AA7E" stroke-width="1.7"/>
+                  <text x="864" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#7C5626">이중 스토리지 정책</text>
+                  <text x="864" y="144" text-anchor="middle" font-size="16" fill="#1F2328">local-path (Delete / Retain)</text>
+                  <text x="864" y="172" text-anchor="middle" font-size="16" fill="#434950">사내 NAS 기반 NFS CSI</text>
+                  <text x="864" y="200" text-anchor="middle" font-size="16" fill="#434950">Vault·Prometheus 영속성 분리</text>
+                </g>
+
+                <line x1="348" y1="150" x2="372" y2="150" stroke="#2F5278" stroke-width="2" marker-end="url(#arr-p1)"/>
+
+                <!-- Bottom Track: eBPF Observability + Backlog -->
+                <rect x="24" y="264" width="1012" height="292" rx="12" fill="#FFFFFF" stroke="#8FB6A1" stroke-width="1.8"/>
+                <text x="48" y="300" font-size="18" font-weight="700" fill="#2E5E48">2. 폐쇄망 eBPF 기반 관찰가능성(Observability) 스택 구축 및 고도화 과제</text>
+
+                <g class="flow-node" data-desc="폐쇄망 전체 이미지를 내부 레지스트리에 매핑해 양 클러스터에 Coroot Operator(eBPF node-agent, cluster-agent, Prometheus, ClickHouse+Keeper HA)를 구축했습니다.">
+                  <rect x="44" y="320" width="304" height="140" rx="10" fill="#ECF3EF" stroke="#8FB6A1" stroke-width="1.8"/>
+                  <text x="196" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#2E5E48">Coroot (eBPF 관찰가능성)</text>
+                  <text x="196" y="388" text-anchor="middle" font-size="16" fill="#1F2328">eBPF node/cluster-agent</text>
+                  <text x="196" y="416" text-anchor="middle" font-size="16" fill="#434950">Prometheus · ClickHouse HA</text>
+                  <text x="196" y="442" text-anchor="middle" font-size="16" fill="#434950">폐쇄망 이미지 전수 매핑</text>
+                </g>
+
+                <g class="flow-node" data-desc="Cilium Hubble Relay 및 UI를 cert-manager mTLS 기반으로 활성화해 클러스터 내 L3/L4/L7 네트워크 플로우 가시성을 확보했습니다.">
+                  <rect x="378" y="320" width="304" height="140" rx="10" fill="#F0EEF7" stroke="#A9A1C9" stroke-width="1.8"/>
+                  <text x="530" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#4E447A">Cilium Hubble (mTLS)</text>
+                  <text x="530" y="388" text-anchor="middle" font-size="16" fill="#1F2328">Relay + UI (cert-manager)</text>
+                  <text x="530" y="416" text-anchor="middle" font-size="16" fill="#434950">L3 · L4 · L7 트래픽 추적</text>
+                  <text x="530" y="442" text-anchor="middle" font-size="16" fill="#434950">서비스 통신 실시간 가시화</text>
+                </g>
+
+                <g class="flow-node" data-desc="Headlamp 대시보드로 관리·서비스 클러스터 리소스 상태를 시각화하고, 운영 성숙도를 높이기 위한 후속 과제를 관리 중입니다.">
+                  <rect x="712" y="320" width="304" height="140" rx="10" fill="#EDF2F7" stroke="#94AECB" stroke-width="1.7"/>
+                  <text x="864" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#2F5278">Headlamp 운영 대시보드</text>
+                  <text x="864" y="388" text-anchor="middle" font-size="16" fill="#1F2328">MGT · SVC 클러스터 시각화</text>
+                  <text x="864" y="416" text-anchor="middle" font-size="16" fill="#434950">리소스·워크로드 상태 점검</text>
+                  <text x="864" y="442" text-anchor="middle" font-size="16" fill="#434950">양 클러스터 표준 UI 제공</text>
+                </g>
+
+                <g class="flow-node" data-desc="서비스 공개 이후 식별된 운영 고도화 과제(etcd·Vault 백업, auto-unseal 실적용, SSO, 알람, 커널 정합성)를 순차 보완 중입니다.">
+                  <rect x="44" y="478" width="972" height="60" rx="9" fill="#EAE8E3" stroke="#B5B1A8" stroke-width="1.7"/>
+                  <text x="530" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#26292E">
+                    진행 중인 고도화 과제 : etcd·Vault 스냅샷 백업 · auto-unseal 실적용 · UI SSO 인증 · 클러스터 알람 · 노드 커널 정합성
                   </text>
                 </g>
               </svg>
@@ -1435,8 +1594,8 @@
 
           <div class="inspector-bar">
             <span class="inspector-badge">노드 설명</span>
-            <p class="inspector-text" data-default-desc="관리·서비스 클러스터 분리 구조와 Cilium 기반 단일 대표 IP(CMDB 호환) 설계를 서브탭으로 전환해 볼 수 있습니다.">
-              관리·서비스 클러스터 분리 구조와 Cilium 기반 단일 대표 IP(CMDB 호환) 설계를 서브탭으로 전환해 볼 수 있습니다.
+            <p class="inspector-text" data-default-desc="폐쇄망 클러스터 분리·Manual Sync GitOps, Cilium 단일 VIP·VIP Binder, Vault·ESO 및 eBPF 관찰가능성(Coroot·Hubble)을 서브탭으로 확인하세요.">
+              폐쇄망 클러스터 분리·Manual Sync GitOps, Cilium 단일 VIP·VIP Binder, Vault·ESO 및 eBPF 관찰가능성(Coroot·Hubble)을 서브탭으로 확인하세요.
             </p>
           </div>
         </div>
@@ -1444,38 +1603,40 @@
         <!-- Right 35%: 1:1 Resume Content -->
         <aside class="resume-panel">
           <div class="panel-heading-box">
-            <h2 class="project-main-title">Kubernetes Cluster 구축 및 AI(Vibe Coding) 기반 커스텀 이미지 배포/서비스환경 구축</h2>
+            <h2 class="project-main-title">폐쇄망 Kubernetes 클러스터 구축 및 AI(Vibe Coding) 배포/서비스 환경 구축</h2>
             <p class="project-meta-text">2026.08 - 현재 | 주 담당자로서 설계·구축 (MCP 타 팀 협업)</p>
             <div class="stack-badges">
-              <span class="stack-badge">Kubernetes</span>
-              <span class="stack-badge">Cilium</span>
+              <span class="stack-badge">K8s (Air-gapped)</span>
+              <span class="stack-badge">Cilium · Hubble</span>
               <span class="stack-badge">ArgoCD</span>
-              <span class="stack-badge">Vault</span>
+              <span class="stack-badge">Vault · ESO</span>
+              <span class="stack-badge">Coroot (eBPF)</span>
             </div>
           </div>
 
           <div class="resume-block">
             <h3 class="resume-block-title">1. 배경 및 목적</h3>
             <ul class="resume-bullets">
-              <li>반복되는 OS EOS 피로감 해소 및 팀 내 시스템 HA·리소스 최적화</li>
-              <li>구축 도중 비개발 부서의 Vibe Coding 지원 긴급 요청을 목적에 추가 수용</li>
+              <li>반복되는 OS EOS 피로감 해소 및 팀 내 시스템 HA·리소스 최적화용 폐쇄망 K8s 클러스터 구축</li>
+              <li>구축 도중 비개발 부서의 Vibe Coding 앱 배포 긴급 요청을 수용해 플랫폼 목적 확장</li>
             </ul>
           </div>
 
           <div class="resume-block">
             <h3 class="resume-block-title">2. 설계 및 실행</h3>
             <ul class="resume-bullets">
-              <li>Cilium LoadBalancer, L2 Announcement, Egress Gateway로 Ingress/Egress IP를 단일화하여 대표 IP 하나만 기존 CMDB에 등록(단일 VM처럼 인식)</li>
-              <li>관리 클러스터(ArgoCD, Vault SSL 키 관리)와 서비스 클러스터를 분리해 일방 배포 및 안정성·확장성 확보</li>
+              <li>프라이빗 OCI 레지스트리 기반 관리(3노드 HA)·서비스(3노드) 분리, ArgoCD ApplicationSet·<strong>Manual Sync</strong> 및 AppProject 권한 격리</li>
+              <li>Cilium LB·L2·Egress GW 및 <strong>자체 VLAN VIP Binder DaemonSet</strong>으로 Ingress/Egress 단일 대표 IP 구현(CMDB 호환)</li>
+              <li>Vault Raft HA·ESO·cert-manager TLS 자동화 및 양 클러스터 <strong>eBPF 관찰가능성(Coroot·ClickHouse·Hubble)</strong> 구축</li>
             </ul>
           </div>
 
           <div class="resume-block">
             <h3 class="resume-block-title">3. 성과</h3>
             <ul class="resume-bullets">
-              <li>MCP 통일 ImageBase 자동 배포로 제공 시간을 <strong>최대 3일 → 수 시간 내 단축</strong>(현재 8개 서비스 운영 중)</li>
-              <li>변경 요구사항에 설정 변경만으로 대응 가능하도록 분리 설계</li>
-              <li>VM 대비 기본 리소스 절감(<strong>메모리 4GB → ~100MB, 디스크 60GB → ~1GB</strong>) 및 보안조치 자동 대응</li>
+              <li>MCP 표준 ImageBase·승인 기반 GitOps로 제공 시간 <strong>최대 3일 → 수 시간 단축</strong>(현재 8개 서비스 운영 중)</li>
+              <li>VM 대비 기본 리소스 절감(<strong>메모리 4GB → ~100MB, 디스크 60GB → ~1GB</strong>) 및 보안조치 자동화</li>
+              <li>폐쇄망 온프레미스에서 GitOps·시크릿·eBPF 메트릭/네트워크 관찰가능성 표준 스택 확보</li>
             </ul>
           </div>
 
@@ -1483,8 +1644,8 @@
             <h3 class="resume-block-title">4. 회고</h3>
             <div class="retro-surface">
               <ul class="resume-bullets">
-                <li>긴급 오픈 우선으로 장애 유형별 대응 표준이 초기 부족해 복구 리드타임이 길어졌으나, 현재 보완 완료 후 일반 사용자 공개 서비스 중</li>
-                <li>조직 내 첫 K8s 도입 단계로 기존 VM 중심 운영 체계와의 연동 기준 표준화 지속 추진</li>
+                <li>초기 배포·네트워크 안정화 이슈를 보완해 공개 서비스 전환 완료했으나, etcd·Vault 스냅샷 백업, auto-unseal 실적용, UI SSO 인증, 알람 연동, 노드 커널 정합성 등 운영 고도화 과제를 순차 보완 중</li>
+                <li>조직 내 첫 K8s 도입 단계로서 기존 VM 중심 운영 체계와의 연동 표준 지속 고도화</li>
               </ul>
             </div>
           </div>
@@ -1832,7 +1993,7 @@
                   <text x="56" y="378" font-size="18" font-weight="700" fill="#26292E">PoC 검증 결과 및 향후 K8s 연계 통합 방향</text>
                   <text x="56" y="418" font-size="17" fill="#1F2328">• 검증 완료 : Agent → Central 수집 구조와 dpkg 기반 표준 배포 아키텍처의 기술적 유효성 확인</text>
                   <text x="56" y="454" font-size="17" fill="#434950">• 현행 한계 : 기존 Zabbix와의 이중 운영 부담 및 사내 적용 기준 미정으로 일부 서비스 테스트 단계 유지</text>
-                  <text x="56" y="490" font-size="17" font-weight="700" fill="#4E447A">• 고도화 방향 : 향후 K8s 환경 확장과 연계해 기존 모니터링 체계와 통합 운영할 수 있는 방향으로 고도화</text>
+                  <text x="56" y="490" font-size="17" font-weight="700" fill="#4E447A">• 고도화 방향 : K8s eBPF 관찰가능성(Coroot·Hubble) 및 Zabbix 8.0 LTS와 연계한 통합 체계 고도화</text>
                 </g>
               </svg>
             </div>
@@ -1890,7 +2051,7 @@
             <div class="retro-surface">
               <ul class="resume-bullets">
                 <li>보조 참여로 초기 사이징·ILM 설계는 제한적이었으나 Rolling Upgrade와 Shard 추적으로 대용량 로그 운영 포인트 파악</li>
-                <li>Prometheus는 Zabbix 이중 운영 부담·기준 미정으로 테스트 단계이며, 향후 K8s 확장과 연계해 통합 고도화 필요</li>
+                <li>Prometheus는 Zabbix 이중 운영 부담·기준 미정으로 테스트 단계이며, 향후 K8s eBPF 관찰가능성(Coroot·Hubble) 및 Zabbix 8.0 LTS 재설계와 연계해 통합 고도화 계획</li>
               </ul>
             </div>
           </div>
@@ -2024,8 +2185,8 @@
 
       /* Keyboard Shortcuts */
       document.addEventListener('keydown', function (e) {
-        if (modal.classList.contains('open')) {
-          if (e.key === 'Escape') closeModal();
+        if (modal && modal.classList.contains('open')) {
+          if (e.key === 'Escape' && typeof closeModal === 'function') closeModal();
           return;
         }
         var tag = (document.activeElement && document.activeElement.tagName) || '';
